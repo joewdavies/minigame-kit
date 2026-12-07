@@ -534,11 +534,11 @@ export function StatsModal({ service }: { service: HistoryService }) {
       </Modal>
       <ActionIcon
         onClick={open}
-        size="lg"
+        size={30}
         variant="default"
         aria-label={t('Open stats')}
       >
-        <IconChartBar stroke={1.5} />
+        <IconChartBar size={18} stroke={1.5} />
       </ActionIcon>
     </>
   );

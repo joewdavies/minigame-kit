@@ -12,11 +12,15 @@ export function ClueCard({
   children: React.ReactNode;
 }) {
   return (
-    <Card w="100%" withBorder shadow="xs" p="md">
+    <Card w="100%" withBorder shadow="xs" p="sm">
       <Flex direction="column" gap={4}>
         <Flex align="center" justify="space-between">
           <Text fw={600}>{title}</Text>
-          {badge && <Badge variant="light">{badge}</Badge>}
+          {badge && (
+            <Badge variant="light" color="gray">
+              {badge}
+            </Badge>
+          )}
         </Flex>
         {children}
       </Flex>

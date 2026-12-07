@@ -1,10 +1,11 @@
 #root {
   max-width: var(--mgk-width);
   margin: 0 auto;
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  /* Clear of notches and home bars (needs viewport-fit=cover). */
+  padding: env(safe-area-inset-top, 0px)
+    max(var(--mgk-page-padding), env(safe-area-inset-right, 0px))
+    max(var(--mgk-page-padding), env(safe-area-inset-bottom, 0px))
+    max(var(--mgk-page-padding), env(safe-area-inset-left, 0px));
   text-align: center;
 }
 
@@ -16,8 +17,13 @@
   border-color: var(--mgk-christmas-border);
 }
 
-.christmas-mode .christmas-greeting {
-  color: var(--mgk-christmas-text);
+/* Links outside Mantine's components, such as credits. */
+a {
+  color: var(--mantine-color-anchor);
+}
+
+.mgk-navbar {
+  min-height: var(--mgk-header-height);
 }
 
 .christmas-snow {

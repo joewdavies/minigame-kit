@@ -26,9 +26,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Game over': 'Game over',
     'Game result': 'Game result',
     'Guess (noun)': 'Guess',
-    'Happy holidays!': 'Happy holidays!',
     'Help & About': 'Help & About',
-    'New puzzle at local midnight': 'New puzzle at local midnight',
     'Open stats': 'Open stats',
     'Reset saved stats?': 'Reset saved stats?',
     'Show seasonal decorations and effects.':
@@ -108,7 +106,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Guess the country in 6 guesses.': 'Adivina el país en 6 intentos.',
     "Guess today's country!": '¡Adivina el país de hoy!',
     Guesses: 'Intentos',
-    'Happy holidays!': '¡Felices fiestas!',
     'Help & About': 'Ayuda e información',
     'History is stored in this browser, not synced. Clearing site data or ending private browsing can delete it.':
       'El historial se guarda en este navegador y no se sincroniza. Borrar los datos del sitio o cerrar la navegación privada puede eliminarlo.',
@@ -117,8 +114,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Inspired by ': 'Inspirado en ',
     Lost: 'Derrota',
     'Max streak': 'Racha máxima',
-    'New puzzle at local midnight':
-      'Nuevo país cada día a medianoche, según tu hora local',
     'Next guess,': 'Siguiente intento,',
     'No countries left': 'No quedan países',
     'No country selected': 'Ningún país seleccionado',
@@ -248,7 +243,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Guess the country in 6 guesses.': 'Devinez le pays en 6 essais.',
     "Guess today's country!": 'Devinez le pays du jour !',
     Guesses: 'Essais',
-    'Happy holidays!': 'Joyeuses fêtes !',
     'Help & About': 'Aide et à propos',
     'History is stored in this browser, not synced. Clearing site data or ending private browsing can delete it.':
       'L’historique est enregistré dans ce navigateur et n’est pas synchronisé. Effacer les données du site ou quitter la navigation privée peut le supprimer.',
@@ -257,8 +251,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Inspired by ': 'Inspiré par ',
     Lost: 'Perdue',
     'Max streak': 'Meilleure série',
-    'New puzzle at local midnight':
-      'Nouveau pays chaque jour à minuit, heure locale',
     'Next guess,': 'Prochain essai,',
     'No countries left': 'Aucun pays restant',
     'No country selected': 'Aucun pays sélectionné',
@@ -389,7 +381,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Guess the country in 6 guesses.': 'Errate das Land in 6 Versuchen.',
     "Guess today's country!": 'Errate das heutige Land!',
     Guesses: 'Versuche',
-    'Happy holidays!': 'Schöne Feiertage!',
     'Help & About': 'Hilfe & Info',
     'History is stored in this browser, not synced. Clearing site data or ending private browsing can delete it.':
       'Der Verlauf wird in diesem Browser gespeichert und nicht synchronisiert. Das Löschen der Websitedaten oder das Beenden des privaten Surfens kann ihn entfernen.',
@@ -398,8 +389,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Inspired by ': 'Inspiriert von ',
     Lost: 'Verloren',
     'Max streak': 'Längste Serie',
-    'New puzzle at local midnight':
-      'Jeden Tag um Mitternacht Ortszeit ein neues Land',
     'Next guess,': 'Nächster Tipp,',
     'No countries left': 'Keine Länder mehr übrig',
     'No country selected': 'Kein Land ausgewählt',

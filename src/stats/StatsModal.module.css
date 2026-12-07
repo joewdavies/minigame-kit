@@ -43,7 +43,7 @@
 
 .barFill {
   height: 100%;
-  background: var(--mantine-color-blue-filled);
+  background: var(--mgk-chart-bar);
   border-radius: inherit;
 }
 

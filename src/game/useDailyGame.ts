@@ -113,7 +113,8 @@ export function useDailyGame({ answer, history, day }: Options) {
     if (
       top < 0 ||
       (top > 16 &&
-        (top > window.innerHeight * 0.3 ||
+        (top < 0 ||
+          top > window.innerHeight * 0.3 ||
           (canvas && canvas.bottom > window.innerHeight)))
     ) {
       result.scrollIntoView({

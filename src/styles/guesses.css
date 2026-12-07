@@ -28,8 +28,8 @@
    ------------------------- */
 
 .correct-cell {
-  background: var(--mantine-color-green-0);
-  border-color: var(--mantine-color-green-4) !important;
+  background: var(--mantine-color-lime-0);
+  border-color: var(--mantine-color-lime-6) !important;
   color: var(--mgk-success-fill);
   font-weight: 700;
   transition:

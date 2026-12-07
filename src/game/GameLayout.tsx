@@ -2,13 +2,14 @@ import { Flex, Text, useComputedColorScheme } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
 import Snowfall from 'react-snowfall';
 import { useChristmas } from '../christmas/ChristmasProvider';
-import { useLanguage } from '../i18n/LanguageProvider';
 import { colours } from '../tokens';
 
 type Props = {
   header: React.ReactNode;
   /** For example "Guess today's country!" (already translated). */
   prompt: string;
+  /** The prompt shows only until the game is over. */
+  playing: boolean;
   /**
    * In this order: the result (when over), the clues, the picker (while
    * playing), the guess list.
@@ -17,8 +18,7 @@ type Props = {
 };
 
 /** The one screen of a game. */
-export function GameLayout({ header, prompt, children }: Props) {
-  const { t } = useLanguage();
+export function GameLayout({ header, prompt, playing, children }: Props) {
   const { christmas } = useChristmas();
   const reducedMotion = useReducedMotion();
   const colorScheme = useComputedColorScheme('light');
@@ -27,19 +27,11 @@ export function GameLayout({ header, prompt, children }: Props) {
     <Flex
       align="center"
       direction="column"
-      gap={10}
+      gap="var(--mgk-gap)"
       className={christmas ? 'christmas-mode' : undefined}
     >
       {header}
-      <Text>{prompt}</Text>
-      <Text size="xs" c="dimmed">
-        {t('New puzzle at local midnight')}
-      </Text>
-      {christmas && (
-        <Text size="sm" className="christmas-greeting">
-          {t('Happy holidays!')}
-        </Text>
-      )}
+      {playing && <Text size="sm">{prompt}</Text>}
 
       {children}
 
