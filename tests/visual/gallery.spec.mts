@@ -48,3 +48,13 @@ for (const theme of ['light', 'dark'] as const) {
     });
   }
 }
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`${theme}: a toast sits at the bottom`, async ({ page }) => {
+    await open(page, theme);
+    await page.getByRole('button', { name: 'Guess', exact: true }).click();
+    await page.getByText('No country selected').waitFor();
+    await settle(page);
+    await shot(page, `${theme}-toast`, { fullPage: false });
+  });
+}

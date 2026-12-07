@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Box,
   Collapse,
@@ -105,13 +105,15 @@ function GuessItem({
 }) {
   const { colorScheme } = useMantineColorScheme();
   const [revealed, setRevealed] = useState(true);
+  const [wasNew, setWasNew] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  // reset when this becomes the active guess
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
+  // Hide a new guess during this render, not after it: an effect would let the
+  // finished row show for a frame before its reveal.
+  if (isNew !== wasNew) {
+    setWasNew(isNew);
     if (isNew && !endRevealDone) setRevealed(false);
-  }, [isNew, endRevealDone]);
+  }
 
   const bg =
     colorScheme === 'dark'

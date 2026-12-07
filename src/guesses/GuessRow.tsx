@@ -1,11 +1,8 @@
 import { Box, Text, useMantineColorScheme } from '@mantine/core';
 import { glyphs } from '../glyphs';
+import { DirectionArrow } from './DirectionArrow';
 import { useLanguage } from '../i18n/LanguageProvider';
-import {
-  directionMap,
-  formatDistanceKm,
-  type DirectionKey,
-} from '../logic/geo';
+import { formatDistanceKm, type DirectionKey } from '../logic/geo';
 import { BASE_CELL_STYLE, GUESS_GRID } from './grid';
 
 /** What one guess shows. The game decides how the numbers are worked out. */
@@ -22,7 +19,7 @@ export type GuessView = {
 /** The distance, direction and proximity of one guess. */
 export function GuessRow({ guess }: { guess: GuessView }) {
   const { colorScheme } = useMantineColorScheme();
-  const { t, language } = useLanguage();
+  const { language } = useLanguage();
   const { name, distanceKm, proximity, direction, correct } = guess;
 
   const border =
@@ -64,13 +61,11 @@ export function GuessRow({ guess }: { guess: GuessView }) {
       </Box>
 
       <Box style={cellStyle} className={cell}>
-        <Text size="sm">
-          {correct
-            ? glyphs.correct
-            : directionMap[direction]
-              ? t(directionMap[direction])
-              : glyphs.unknownDirection}
-        </Text>
+        {correct ? (
+          <Text size="sm">{glyphs.correct}</Text>
+        ) : (
+          <DirectionArrow direction={direction} />
+        )}
       </Box>
 
       <Box style={cellStyle} className={cell}>

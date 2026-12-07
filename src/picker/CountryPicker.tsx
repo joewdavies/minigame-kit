@@ -110,6 +110,10 @@ export function CountryPicker({
       return;
     }
     onGuess(selectedName);
+    // On touch screens close the keyboard, so the new clue is not under it.
+    if (window.matchMedia?.('(pointer: coarse)').matches) {
+      autoCompleteRef.current?.blur();
+    }
   }, [value, countries, language, t, guesses, onGuess]);
 
   useEffect(() => {
@@ -243,7 +247,6 @@ export function CountryPicker({
         }, 0);
 
         notifications.show({
-          position: 'top-center',
           color: 'blue',
           title: t('You rolled the dice!'),
           message: `${t('selection set to:')} ${localizedCountryName(countries, finalPick, language)}`,
@@ -265,7 +268,6 @@ export function CountryPicker({
       }, 0);
 
       notifications.show({
-        position: 'top-center',
         color: 'blue',
         title: t('You rolled the dice!'),
         message: `${t('selection set to:')} ${localizedCountryName(countries, finalPick, language)}`,

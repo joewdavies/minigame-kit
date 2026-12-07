@@ -12,6 +12,8 @@ export const durations = {
   /** Spacing of the names flickering past during a roll. */
   diceTick: 80,
   tooltipDelay: 100,
+  /** Messages for screen readers this close together are read as one. */
+  announce: 100,
   diceToast: 1800,
   clueTransition: 300,
   countUpSeconds: 0.8,

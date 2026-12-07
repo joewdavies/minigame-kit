@@ -22,7 +22,7 @@ The kit is not published to any registry. Each game installs one tagged release
 from this public repository:
 
 ```json
-"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.1.1"
+"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.1.2"
 ```
 
 Always name a tag, never a branch. The lockfile also records the commit. Do not
@@ -96,10 +96,23 @@ Helpers: `todayKeyLocal`, `daysSince`, `msUntilLocalReset`, `seeded`,
 `getCountryName`, `getFlagURL`, `useLanguage`, `useChristmas`.
 
 **Icons:** `@tabler/icons-react`. Header icons use `stroke={1.5}` inside
-`ActionIcon size="lg" variant="default"`; clue icons use `size={20}`. Emoji only
-come from `glyphs` (direction arrows, party, dice results) and the share text.
+`ActionIcon size="lg" variant="default"`; clue icons use `size={20}`. Directions
+are Tabler arrows (`DirectionArrow`, with a spoken name). Emoji only come from
+`glyphs` (the party on a right guess, statistics results) and the share text.
 
 ![Components](tests/visual/__screenshots__/win32/iphone/light-components.png)
+
+## Toasts and announcements
+
+- **Toasts are for things that went wrong or happened out of sight:** an invalid
+  guess, a copied result, the dice, a lost game, a failed backup.
+- **Winning has no toast.** The row's reveal and then the game-over screen are
+  the feedback.
+- **Always at the bottom centre** (`GameProviders` sets it; never pass
+  `position`), clear of the header and game area. They stay above the phone's
+  home bar and above the on-screen keyboard.
+- **Anything only seen must also be heard:** use `announce()`. The kit announces
+  a win.
 
 ## Screens and flows
 
@@ -108,8 +121,10 @@ Every game has these, in this form.
 - **Load:** header, "Guess today's country!", "New puzzle at local midnight",
   clue card, picker, six empty rows. Nothing opens by itself.
 - **Play:** a guess shows the reveal blocks, then its row; the clue card gains a
-  clue and its `n / 6` badge moves on. Bad input gives a red toast.
-- **Game over:** after the last reveal, a toast, then above everything else:
+  clue and its `n / 6` badge moves on. Bad input gives a red toast. On touch
+  screens the keyboard closes after a valid guess.
+- **Game over:** after the last reveal (and, on a loss, a toast), above
+  everything else:
   heading, celebration, flag (if won), answer badge, Wikipedia, Share, the
   game's reveal. The factsheet follows, then the guesses. No countdown.
 - **Stats:** from the header only.
@@ -165,7 +180,8 @@ all four. Short, plain, friendly; sentence case.
 - [ ] Every icon button has a translated `aria-label` and a tooltip.
 - [ ] The whole game works by keyboard; `/` reaches the picker.
 - [ ] Anything drawn (canvas, SVG) has a text label that says what it shows.
-- [ ] The result heading is announced (`role="status"`).
+- [ ] A win is announced; anything shown only by an animation or a picture is
+      also said with `announce()`.
 - [ ] `<html lang>` follows the language.
 - [ ] Reduced motion: no confetti, snow, flicker or count-up, and the game's own
       animations stop too.

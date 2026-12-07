@@ -22,6 +22,8 @@ export { default as useFocusOnKey } from './picker/useFocusOnKey';
 export { GuessList, type GuessSlot } from './guesses/GuessList';
 export { GuessRow, type GuessView } from './guesses/GuessRow';
 export { ProximityRevealBar } from './guesses/ProximityRevealBar';
+export { DirectionArrow, directionName } from './guesses/DirectionArrow';
+export { announce } from './a11y/announce';
 export { ClueCard } from './clues/ClueCard';
 export { ClueRow } from './clues/ClueRow';
 export { HowToPlay } from './header/HowToPlay';

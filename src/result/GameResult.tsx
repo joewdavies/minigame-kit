@@ -89,7 +89,7 @@ export const GameResultSection = forwardRef<HTMLElement, SectionProps>(
         style={{ width: '100%', scrollMarginTop: '1rem', position: 'relative' }}
         aria-label={t('Game result')}
       >
-        <Text component="h2" fw={700} role="status">
+        <Text component="h2" fw={700}>
           {gameStatus === 'won' ? t('You won!') : t('Game over')}
         </Text>
         {gameStatus === 'won' &&
