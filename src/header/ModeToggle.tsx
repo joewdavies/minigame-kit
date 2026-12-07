@@ -6,6 +6,7 @@ import {
   Group,
 } from '@mantine/core';
 import { IconSun, IconSnowflake, IconMoon } from '@tabler/icons-react';
+import { sizes } from '../tokens';
 import classes from './ModeToggle.module.css';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -25,7 +26,7 @@ export function ModeToggle() {
           setColorScheme(computedColorScheme === 'light' ? 'dark' : 'light')
         }
         variant="default"
-        size={30}
+        size={sizes.headerButton}
         aria-label={t('Toggle color scheme')}
       >
         <IconSun className={cx(classes.icon, classes.light)} stroke={1.5} />

@@ -22,7 +22,7 @@ The kit is not published to any registry. Each game installs one tagged release
 from this public repository:
 
 ```json
-"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.2.1"
+"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.2.2"
 ```
 
 Always name a tag, never a branch. The lockfile also records the commit. Do not
@@ -53,9 +53,10 @@ is Mantine's `primaryColor` (`brand`, ten shades in `tokens.ts`).
 | Written on it | white (`--mgk-on-brand`) | near-black (`--mgk-on-brand`) |
 
 - **Use it for** primary buttons, focus rings, links and switches that are on,
-  and the one pulse on a new clue.
-- **Never use it for** hints, proximity, results or data: not for badges, toasts,
-  charts or maps. Those are neutral, or say something with their own colour.
+  the one pulse on a new clue, and the player's own statistics: countries won on
+  the map (shade 8 in both themes, against its light grey) and the guess chart.
+- **Never use it for** hints, proximity or results: not for badges or toasts.
+  Those are neutral, or say something with their own colour.
 - **A right guess is leaf green** (`--mgk-correct-*`, `--mgk-success-fill`),
   kept well away from the teal.
 
@@ -130,8 +131,8 @@ Helpers: `todayKeyLocal`, `daysSince`, `msUntilLocalReset`, `seeded`,
 `getCompassDirection`, `formatDistanceKm`, `buildShareText`, `countries`,
 `getCountryName`, `getFlagURL`, `useLanguage`, `useChristmas`.
 
-**Icons:** `@tabler/icons-react`. Header icons are `size={18}`, `stroke={1.5}`,
-inside `ActionIcon size={30} variant="default"`; clue icons use `size={20}`. Directions
+**Icons:** `@tabler/icons-react`. Header icons are `sizes.headerIcon` (22), `stroke={1.5}`,
+inside `ActionIcon size={sizes.headerButton}` (36) `variant="default"`; clue icons use `size={20}`. Directions
 are Tabler arrows (`DirectionArrow`, with a spoken name). Emoji only come from
 `glyphs` (the party on a right guess, statistics results) and the share text.
 
@@ -187,7 +188,7 @@ Every game has these, in this form.
 
 How:
 
-- The header is `--mgk-header-height` (56px): 30px icon buttons, a 22px logo.
+- The header is `--mgk-header-height` (56px): 36px icon buttons, a 22px logo.
 - At most one line between header and game, and only during play. No taglines or
   greetings: the countdown says when the next puzzle comes, and at Christmas the
   hat and snow carry the season.

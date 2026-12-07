@@ -32,7 +32,7 @@ import {
   type HistoryService,
 } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
-import { durations } from '../tokens';
+import { durations, sizes } from '../tokens';
 import classes from './StatsModal.module.css';
 
 // The map and its geometry are large, so they load when first looked at. If
@@ -392,7 +392,7 @@ export function StatsModal({ service }: { service: HistoryService }) {
                         <WorldMap correctCodes={correctCodes} />
                       </Suspense>
                       <Text size="xs" c="dimmed">
-                        {t('Green: won · Grey: not yet won')}
+                        {t('Teal: won · Grey: not yet won')}
                       </Text>
                       <details className={classes.countryList}>
                         <summary>{t('View countries won')}</summary>
@@ -535,11 +535,11 @@ export function StatsModal({ service }: { service: HistoryService }) {
       </Modal>
       <ActionIcon
         onClick={open}
-        size={30}
+        size={sizes.headerButton}
         variant="default"
         aria-label={t('Open stats')}
       >
-        <IconChartBar size={18} stroke={1.5} />
+        <IconChartBar size={sizes.headerIcon} stroke={1.5} />
       </ActionIcon>
     </>
   );

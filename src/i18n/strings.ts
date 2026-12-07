@@ -100,7 +100,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       '¡Juego terminado, inténtalo de nuevo mañana!',
     'Game result': 'Resultado de la partida',
     'Games in backup:': 'Partidas en la copia:',
-    'Green: won · Grey: not yet won': 'Verde: acertado · Gris: aún no acertado',
+    'Teal: won · Grey: not yet won':
+      'Verde azulado: acertado · Gris: aún no acertado',
     Guess: 'Adivinar',
     'Guess (noun)': 'Intento',
     'Guess the country in 6 guesses.': 'Adivina el país en 6 intentos.',
@@ -236,8 +237,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Game over, try again tomorrow!': 'Partie terminée, réessayez demain !',
     'Game result': 'Résultat de la partie',
     'Games in backup:': 'Parties dans la sauvegarde :',
-    'Green: won · Grey: not yet won':
-      'Vert : trouvé · Gris : pas encore trouvé',
+    'Teal: won · Grey: not yet won':
+      'Bleu-vert : trouvé · Gris : pas encore trouvé',
     Guess: 'Valider',
     'Guess (noun)': 'Essai',
     'Guess the country in 6 guesses.': 'Devinez le pays en 6 essais.',
@@ -374,8 +375,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'Spiel vorbei, versuche es morgen erneut!',
     'Game result': 'Spielergebnis',
     'Games in backup:': 'Spiele in der Sicherung:',
-    'Green: won · Grey: not yet won':
-      'Grün: erraten · Grau: noch nicht erraten',
+    'Teal: won · Grey: not yet won':
+      'Türkis: erraten · Grau: noch nicht erraten',
     Guess: 'Raten',
     'Guess (noun)': 'Tipp',
     'Guess the country in 6 guesses.': 'Errate das Land in 6 Versuchen.',

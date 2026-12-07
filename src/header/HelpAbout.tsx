@@ -11,6 +11,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { IconBrandGithub, IconQuestionMark } from '@tabler/icons-react';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { useGameConfig } from '../game/config';
+import { sizes } from '../tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
 type Props = {
@@ -89,11 +90,11 @@ export function HelpAbout({ rules, about }: Props) {
       <Tooltip label={t('Help & About')} withArrow>
         <ActionIcon
           onClick={open}
-          size={30}
+          size={sizes.headerButton}
           variant="default"
           aria-label={t('Help & About')}
         >
-          <IconQuestionMark size={18} stroke={1.5} />
+          <IconQuestionMark size={sizes.headerIcon} stroke={1.5} />
         </ActionIcon>
       </Tooltip>
     </>
