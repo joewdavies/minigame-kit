@@ -5,6 +5,7 @@ import { IconBrandWikipedia } from '@tabler/icons-react';
 import ConfettiExplosion from 'react-confetti-explosion';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { getFlagURL } from '../countries/flags';
+import { MoreDailyGames } from '../games/MoreGames';
 import { useGameConfig } from '../game/config';
 import type { GameStatus } from '../game/status';
 import { glyphs } from '../glyphs';
@@ -23,7 +24,7 @@ type Answer = {
 
 /**
  * The result in one card (flag if won, heading, score, answer, Wikipedia), then
- * Share and the countdown.
+ * Share, the countdown and the family's other games.
  */
 export function AnswerCard({
   answer,
@@ -92,6 +93,8 @@ export function AnswerCard({
       {share}
 
       <NextPuzzleCountdown />
+
+      <MoreDailyGames />
     </Flex>
   );
 }

@@ -11,6 +11,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { IconBrandGithub, IconQuestionMark } from '@tabler/icons-react';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { useGameConfig } from '../game/config';
+import { MoreGamesList } from '../games/MoreGames';
 import { sizes } from '../tokens';
 import { useLanguage } from '../i18n/LanguageProvider';
 
@@ -59,6 +60,7 @@ export function HelpAbout({ rules, about }: Props) {
           <Divider />
           <Text fw={600}>{t('About')}</Text>
           {about}
+          <MoreGamesList />
           <Text ta="center">
             <a
               href="https://www.buymeacoffee.com/joewdavies"

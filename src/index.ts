@@ -31,6 +31,15 @@ export { ResultShare, type Measure } from './share/ResultShare';
 
 export { AnswerCard, GameResultSection } from './result/GameResult';
 export { ShareButton } from './share/ShareButton';
+export { MoreDailyGames, MoreGamesList } from './games/MoreGames';
+export {
+  bundledGames,
+  otherGames,
+  parseGames,
+  progressFor,
+  type ListedGame,
+  type Progress,
+} from './games/list';
 export {
   attemptLine,
   buildShareText,

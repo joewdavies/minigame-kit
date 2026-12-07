@@ -185,3 +185,106 @@ for (const [language, open_, title] of [
     expect(sizes.map((size) => size.lines)).toEqual([1, 1, 1, 1]);
   });
 }
+
+// Both other games are launched by this day.
+const LATER = '2026-12-20';
+
+async function openLater(
+  page: Page,
+  theme: 'light' | 'dark',
+  saved: Record<string, string>,
+) {
+  await prepare(page, { day: `${LATER}T12:00:00+01:00`, theme });
+  await page.addInitScript((values) => {
+    for (const [key, value] of Object.entries(values)) {
+      localStorage.setItem(key, value);
+    }
+  }, saved);
+  await page.goto('./');
+  const section = page
+    .getByRole('region', { name: 'More daily games' })
+    .first();
+  await section.waitFor();
+  await settle(page);
+  return section;
+}
+
+test("more games: each shows today's state, those not played first", async ({
+  page,
+}) => {
+  const section = await openLater(page, 'light', {
+    [`statle:daily:${LATER}:state`]: '{"guessCount":3}',
+    [`statle:daily:${LATER}:finished`]: 'won',
+  });
+  const links = section.getByRole('link');
+  await expect(links).toHaveText(['Play', 'Done ✓ 3/6']);
+  await expect(links.first()).toHaveAccessibleName('Play: Trainle');
+  await expect(links.first()).toHaveAttribute('href', '/trainle/');
+
+  // A game played since the page was drawn shows when it is come back to.
+  await page.evaluate((day) => {
+    localStorage.setItem(`trainle:daily:${day}:state`, '{"guessCount":1}');
+    window.dispatchEvent(new PageTransitionEvent('pageshow'));
+  }, LATER);
+  await expect(links).toHaveText(['Continue', 'Done ✓ 3/6']);
+});
+
+test('more games: the list comes from games.json', async ({ page }) => {
+  await prepare(page, { day: `${LATER}T12:00:00+01:00`, theme: 'light' });
+  const game = {
+    id: 'riverle',
+    name: 'Riverle',
+    tagline: { en: 'Guess the river.' },
+    url: '/riverle/',
+    icon: '/riverle.png',
+    storageKey: 'riverle',
+    launchDate: LATER,
+    maxGuesses: 5,
+  };
+  await page.route('**/games.json', (route) =>
+    route.fulfill({
+      json: {
+        games: [game, { ...game, id: 'later', launchDate: '2027-01-01' }],
+      },
+    }),
+  );
+  await page.route('**/riverle.png', (route) => route.fulfill({ body: '' }));
+  await page.goto('./');
+  const section = page
+    .getByRole('region', { name: 'More daily games' })
+    .first();
+  await expect(section.getByRole('link')).toHaveAccessibleName('Play: Riverle');
+});
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`${theme}: more games`, async ({ page }) => {
+    const section = await openLater(page, theme, {
+      [`statle:daily:${LATER}:state`]: '{"guessCount":6}',
+      [`statle:daily:${LATER}:finished`]: 'lost',
+    });
+    await expect(section).toHaveScreenshot(`${theme}-more-games.png`);
+  });
+
+  test(`${theme}: more games in Help & About`, async ({ page }) => {
+    await openLater(page, theme, {});
+    await page.getByRole('button', { name: 'Help & About' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Help & About' });
+    await dialog.getByText('More games').scrollIntoViewIfNeeded();
+    await dialog
+      .getByRole('button', { name: 'GitHub' })
+      .scrollIntoViewIfNeeded();
+    await settle(page);
+    await expect(dialog).toHaveScreenshot(`${theme}-help-more-games.png`);
+  });
+
+  test(`${theme}: recent games show flags`, async ({ page }) => {
+    await open(page, theme);
+    await page.getByRole('button', { name: 'Open stats' }).click();
+    await page.locator('path.country').first().waitFor();
+    const recent = page.getByRole('dialog').locator('ul[class*="history"]');
+    await recent.scrollIntoViewIfNeeded();
+    await expect(recent.locator('img')).toHaveCount(2);
+    await settle(page);
+    await expect(recent).toHaveScreenshot(`${theme}-recent-games.png`);
+  });
+}

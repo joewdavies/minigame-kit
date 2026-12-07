@@ -69,7 +69,10 @@
   font-size: var(--mantine-font-size-xs);
 }
 
-.historyItem strong {
+.historyCountry {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   overflow-wrap: anywhere;
 }
 

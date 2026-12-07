@@ -47,8 +47,14 @@ export const colours = {
   mapOther: '#e0e0e0',
 };
 
-/** The header's icon buttons, in pixels. */
+/** Sizes that scripts need, in pixels. */
 export const sizes = {
   headerButton: 36,
   headerIcon: 22,
+  /** "More daily games": its icons and the width its buttons share. */
+  gameIcon: 36,
+  gameIconSmall: 24,
+  gameButton: 104,
+  /** The flag beside a country in the recent games. */
+  historyFlag: 20,
 };
