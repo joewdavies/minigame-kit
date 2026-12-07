@@ -43,6 +43,12 @@ export const colours = {
   snowDark: '#ffffffbb',
   snowLight: '#56789a99',
   /** The statistics world map. */
-  mapWon: '#4caf50',
+  mapWon: brandShades[8],
   mapOther: '#e0e0e0',
+};
+
+/** The header's icon buttons, in pixels. */
+export const sizes = {
+  headerButton: 36,
+  headerIcon: 22,
 };

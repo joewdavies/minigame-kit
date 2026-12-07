@@ -3,6 +3,7 @@ import { IconLanguage } from '@tabler/icons-react';
 import { useGameConfig } from '../game/config';
 import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { sizes } from '../tokens';
 import { Logo } from './Logo';
 import { ModeToggle } from './ModeToggle';
 
@@ -45,11 +46,11 @@ export function Header({ help, stats }: Props) {
           <Menu.Target>
             <Tooltip label={t('Change language')} withArrow>
               <ActionIcon
-                size={30}
+                size={sizes.headerButton}
                 variant="default"
                 aria-label={t('Change language')}
               >
-                <IconLanguage size={18} stroke={1.5} />
+                <IconLanguage size={sizes.headerIcon} stroke={1.5} />
               </ActionIcon>
             </Tooltip>
           </Menu.Target>

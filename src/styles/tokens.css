@@ -50,17 +50,17 @@
 
   /* A green that white text can be read on (Mantine's are too light or teal). */
   --mgk-success-fill: #3d7a0e;
-  --mgk-chart-bar: #3d7a0e;
+  --mgk-chart-bar: var(--mgk-brand);
 }
 
 [data-mantine-color-scheme='dark'] {
   --mgk-brand: #2bb3a0;
+  --mgk-chart-bar: var(--mgk-brand);
   --mgk-on-brand: #08221d;
   --mgk-pulse-ring: #2bb3a099;
   --mgk-pulse-glow: #2bb3a04d;
   --mgk-correct-halo-from: rgba(116, 184, 22, 0.35);
   --mgk-correct-halo-to: rgba(116, 184, 22, 0.1);
-  --mgk-chart-bar: #74b816;
 }
 
 /* Not light-dark(): some minifiers rewrite it in a way that breaks. */
