@@ -12,7 +12,14 @@ import {
 } from '@mantine/core';
 import { useDisclosure, useReducedMotion } from '@mantine/hooks';
 import { IconChartBar } from '@tabler/icons-react';
-import { useMemo, useRef, useState } from 'react';
+import {
+  lazy,
+  Suspense,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentType,
+} from 'react';
 import CountUp from 'react-countup';
 import { countriesMap, getCountryName } from '../countries/countries';
 import { useGameConfig } from '../game/config';
@@ -26,8 +33,16 @@ import {
 } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
 import { durations } from '../tokens';
-import { WorldMap } from './WorldMap';
 import classes from './StatsModal.module.css';
+
+// The map and its geometry are large, so they load when first looked at. If
+// that fails (offline, or a new version was deployed) the list still works.
+const WorldMap = lazy<ComponentType<{ correctCodes: string[] }>>(() =>
+  import('./WorldMap').then(
+    (module) => ({ default: module.WorldMap }),
+    () => ({ default: () => null }),
+  ),
+);
 
 const RECENT_LIMIT = 5;
 const MAX_BACKUP_SIZE = 10 * 1024 * 1024;
@@ -372,7 +387,9 @@ export function StatsModal({ service }: { service: HistoryService }) {
                     </Text>
                   ) : (
                     <>
-                      <WorldMap correctCodes={correctCodes} />
+                      <Suspense fallback={<div className={classes.mapSpace} />}>
+                        <WorldMap correctCodes={correctCodes} />
+                      </Suspense>
                       <Text size="xs" c="dimmed">
                         {t('Green: won · Grey: not yet won')}
                       </Text>

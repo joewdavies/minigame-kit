@@ -77,6 +77,7 @@ export function HelpAbout({ rules, about }: Props) {
               <ActionIcon
                 size={'xl'}
                 variant="default"
+                aria-label="GitHub"
                 onClick={() => window.open(repoUrl, '_blank')}
               >
                 <IconBrandGithub stroke={1.5} />

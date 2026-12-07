@@ -3,6 +3,8 @@ import type { Language } from './types';
 
 export const kitStrings: Record<Language, Record<string, string>> = {
   en: {
+    Close: 'Close',
+    'Next puzzle in': 'Next puzzle in',
     north: 'north',
     'north-east': 'north-east',
     east: 'east',
@@ -39,6 +41,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'This is not a valid {game} history backup.',
   },
   es: {
+    Close: 'Cerrar',
+    'Next puzzle in': 'Próximo juego en',
     north: 'norte',
     'north-east': 'noreste',
     east: 'este',
@@ -177,6 +181,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} intentos: {wins} victorias',
   },
   fr: {
+    Close: 'Fermer',
+    'Next puzzle in': 'Prochain jeu dans',
     north: 'nord',
     'north-east': 'nord-est',
     east: 'est',
@@ -315,6 +321,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} essais : {wins} victoires',
   },
   de: {
+    Close: 'Schließen',
+    'Next puzzle in': 'Nächstes Spiel in',
     north: 'Norden',
     'north-east': 'Nordosten',
     east: 'Osten',

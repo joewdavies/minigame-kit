@@ -19,8 +19,8 @@ export function attemptLine(
 export type ShareTextInput = {
   /** Game name. */
   name: string;
-  /** Already formatted for the player's language. */
-  date: string;
+  /** Which puzzle; a number reads the same in every language. */
+  puzzle: number;
   guessCount: number;
   maxGuesses: number;
   /** Best proximity; 100 if won. */
@@ -34,7 +34,7 @@ export type ShareTextInput = {
 export function buildShareText(input: ShareTextInput): string {
   const tries = `${Math.max(1, input.guessCount)}/${input.maxGuesses}`;
   return [
-    `${input.name} (${input.date}) ${tries} (${input.percent}%)`,
+    `${input.name} #${input.puzzle} ${tries} (${input.percent}%)`,
     `🔥 ${input.streakLabel}: ${input.streak}`,
     ...input.lines,
     '',

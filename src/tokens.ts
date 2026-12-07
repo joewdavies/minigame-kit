@@ -15,6 +15,7 @@ export const durations = {
   /** Messages for screen readers this close together are read as one. */
   announce: 100,
   diceToast: 1800,
+  countdownTick: 1000,
   clueTransition: 300,
   countUpSeconds: 0.8,
   copied: 1500,

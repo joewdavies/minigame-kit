@@ -118,6 +118,7 @@ createRoot(document.getElementById('root')!).render(
         id: 'gallery',
         name: 'Gallery',
         maxGuesses: 6,
+        firstPuzzle: '2026-01-01',
         url: 'https://example.org',
         repoUrl: 'https://github.com/joewdavies/minigame-kit',
         logo: { light: icon, dark: icon },

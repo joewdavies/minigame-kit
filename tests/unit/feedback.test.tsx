@@ -9,7 +9,10 @@ import { countries } from '../../src/countries/countries';
 import { GuessList } from '../../src/guesses/GuessList';
 import type { GuessView } from '../../src/guesses/GuessRow';
 import { LanguageProvider } from '../../src/i18n/LanguageProvider';
+import { COUNTRY_ALIASES } from '../../src/picker/aliases';
 import { CountryPicker } from '../../src/picker/CountryPicker';
+import { normalize } from '../../src/picker/filter';
+import { durations } from '../../src/tokens';
 
 let touch = false;
 
@@ -110,7 +113,7 @@ for (const [device, coarse] of [
     touch = coarse;
     const onGuess = vi.fn();
     render(wrap(<Picker onGuess={onGuess} />));
-    const input = screen.getByRole('textbox', { name: 'Country' });
+    const input = screen.getByRole('combobox', { name: 'Country' });
     await userEvent.type(input, 'Chad{Enter}');
     expect(onGuess).toHaveBeenCalledWith('Chad');
     expect(document.activeElement === input).toBe(!coarse);
@@ -126,4 +129,55 @@ test('messages close together are announced as one', () => {
     vi.runAllTimers();
   });
   expect(screen.getByRole('status').textContent).toBe('One. Two.');
+});
+
+for (const [typed, name] of [
+  ['UK', 'United Kingdom'],
+  ['usa', 'United States'],
+  ['Holland', 'Netherlands'],
+  ['Ivory Coast', 'Côte d’Ivoire'],
+  ['Niger', 'Niger'],
+] as const) {
+  test(`typing "${typed}" guesses ${name}`, async () => {
+    const onGuess = vi.fn();
+    render(wrap(<Picker onGuess={onGuess} />));
+    await userEvent.type(
+      screen.getByRole('combobox', { name: 'Country' }),
+      `${typed}{Enter}`,
+    );
+    expect(onGuess).toHaveBeenCalledWith(name);
+  });
+}
+
+test('every alias belongs to a listed country and to only one', () => {
+  const names = new Set(countries.map((country) => country.name));
+  for (const name of Object.keys(COUNTRY_ALIASES))
+    expect(names).toContain(name);
+  const all = [...names, ...Object.values(COUNTRY_ALIASES).flat()].map(
+    normalize,
+  );
+  expect(new Set(all).size).toBe(all.length);
+});
+
+test('a guess is announced once its reveal ends', () => {
+  vi.useFakeTimers();
+  const list = (slots: (GuessView | null)[], guessCount: number) =>
+    wrap(
+      <>
+        <Announcer />
+        <GuessList
+          slots={slots}
+          guessCount={guessCount}
+          gameStatus="playing"
+          endRevealDone={false}
+        />
+      </>,
+    );
+  const { rerender } = render(list([null], 0));
+  rerender(list([view], 1));
+  expect(screen.getByRole('status').textContent).toBe('');
+  act(() => void vi.advanceTimersByTime(durations.reveal * 2));
+  expect(screen.getByRole('status').textContent).toBe(
+    'Chad, 100 km, north-east, 90%.',
+  );
 });

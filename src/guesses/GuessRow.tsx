@@ -1,4 +1,4 @@
-import { Box, Text, useMantineColorScheme } from '@mantine/core';
+import { Box, Text, useComputedColorScheme } from '@mantine/core';
 import { glyphs } from '../glyphs';
 import { DirectionArrow } from './DirectionArrow';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -18,7 +18,9 @@ export type GuessView = {
 
 /** The distance, direction and proximity of one guess. */
 export function GuessRow({ guess }: { guess: GuessView }) {
-  const { colorScheme } = useMantineColorScheme();
+  const colorScheme = useComputedColorScheme('light', {
+    getInitialValueInEffect: false,
+  });
   const { language } = useLanguage();
   const { name, distanceKm, proximity, direction, correct } = guess;
 

@@ -1,0 +1,23 @@
+/** Other names a player may type. They are never shown in place of the name. */
+export const COUNTRY_ALIASES: Record<string, string[]> = {
+  'Bosnia and Herzegovina': ['Bosnia'],
+  'Cabo Verde': ['Cape Verde'],
+  Congo: ['Republic of the Congo', 'Congo-Brazzaville'],
+  'Côte d’Ivoire': ['Ivory Coast'],
+  Czechia: ['Czech Republic', 'Cesko'],
+  'Democratic Republic of the Congo': ['DRC', 'DR Congo', 'Congo-Kinshasa'],
+  Eswatini: ['Swaziland'],
+  'Micronesia (Federated States of)': ['Micronesia'],
+  Myanmar: ['Burma'],
+  Netherlands: ['Holland', 'The Netherlands'],
+  'North Macedonia': ['Macedonia'],
+  Russia: ['Russian Federation'],
+  Slovakia: ['Slovak Republic'],
+  'South Korea': ['Republic of Korea'],
+  'Timor-Leste': ['East Timor'],
+  Türkiye: ['Turkey', 'Republic of Türkiye'],
+  'United Arab Emirates': ['UAE', 'Emirates'],
+  'United Kingdom': ['UK', 'Great Britain', 'Britain'],
+  'United States': ['USA', 'US', 'United States of America', 'America'],
+  'Vatican City': ['Vatican', 'Holy See'],
+};

@@ -7,6 +7,8 @@ export type GameConfig = {
   /** "Statle" */
   name: string;
   maxGuesses: number;
+  /** The day of puzzle #1, "YYYY-MM-DD". Never move it. */
+  firstPuzzle: string;
   /** Where it is published, as it appears in share text. */
   url: string;
   repoUrl: string;

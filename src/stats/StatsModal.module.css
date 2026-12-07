@@ -78,3 +78,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Holds the world map's place while it loads. */
+.mapSpace {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+}

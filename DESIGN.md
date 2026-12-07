@@ -22,7 +22,7 @@ The kit is not published to any registry. Each game installs one tagged release
 from this public repository:
 
 ```json
-"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.1.2"
+"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.2.0"
 ```
 
 Always name a tag, never a branch. The lockfile also records the commit. Do not
@@ -39,21 +39,38 @@ test: { server: { deps: { inline: [/minigame-kit/, /react-confetti-explosion/, /
 ## Tokens
 
 Neutrals, the blue accent, fonts, type scale, spacing, radii and shadows are
-**Mantine's defaults**, never overridden. The kit adds these.
+**Mantine's defaults**. The one exception is contrast: where a default misses
+WCAG AA (4.5:1), the kit's theme (`src/theme.ts`) moves it along Mantine's own
+scale. A game never overrides any of them.
 
-| Group     | Tokens (`src/styles/tokens.css`)                                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Layout    | `--mgk-width` 680px, `--mgk-gap` 10px                                                                                                             |
-| Rows      | `--mgk-cell-height` 30px, `--mgk-placeholder-height` 32px                                                                                         |
-| Radii     | `--mgk-radius-cell`, `-block`, `-row`, `-halo`                                                                                                    |
-| Layers    | `--mgk-z-snow` 1, `--mgk-z-celebration` 2                                                                                                         |
-| Durations | `--mgk-duration-dice` 700ms, `-pulse` 1.2s, `-row-pop` 420ms, `-emoji` 500ms (after 120ms), `-cell` 180ms, `-festive` 1.8s, `-enter` 400ms        |
-| Easings   | `--mgk-ease-pulse`, `--mgk-ease-dice`                                                                                                             |
-| Colours   | `--mgk-pulse-*` (a new clue), `--mgk-correct-*` (a right guess), `--mgk-christmas-*`, `--mgk-flag-shadow`; dark values under the scheme attribute |
+| What                          | Mantine's default | Here                    |
+| ----------------------------- | ----------------- | ----------------------- |
+| Filled buttons, links (light) | blue 6            | blue 8 (`primaryShade`) |
+| Dimmed text                   | gray 6, dark 2    | gray 7, dark 1          |
+| Light and subtle text (light) | blue 6, red 6     | blue 9, red 9           |
+| White on green, winning row   | green 8, green 9  | `--mgk-success-fill`    |
+| Toast message                 | its own grey      | dimmed                  |
+
+The kit adds these.
+
+| Group     | Tokens (`src/styles/tokens.css`)                                                                                                                                        |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layout    | `--mgk-width` 680px, `--mgk-gap` 10px                                                                                                                                   |
+| Rows      | `--mgk-cell-height` 30px, `--mgk-placeholder-height` 32px                                                                                                               |
+| Radii     | `--mgk-radius-cell`, `-block`, `-row`, `-halo`                                                                                                                          |
+| Layers    | `--mgk-z-snow` 1, `--mgk-z-celebration` 2                                                                                                                               |
+| Durations | `--mgk-duration-dice` 700ms, `-pulse` 1.2s, `-row-pop` 420ms, `-emoji` 500ms (after 120ms), `-cell` 180ms, `-festive` 1.8s, `-enter` 400ms                              |
+| Easings   | `--mgk-ease-pulse`, `--mgk-ease-dice`                                                                                                                                   |
+| Colours   | `--mgk-pulse-*` (a new clue), `--mgk-correct-*` (a right guess), `--mgk-christmas-*`, `--mgk-flag-shadow`, `--mgk-success-fill`; dark values under the scheme attribute |
 
 `tokens.ts` holds what scripts need: `durations` (proximity reveal 1100ms, dice,
-count-up, "Copied" 1500ms, tooltip delay) and `colours` (snow and the statistics
+count-up, countdown tick, "Copied" 1500ms, tooltip delay) and `colours` (snow and the statistics
 map).
+
+**Theme:** on a first visit the game follows the system's light or dark. Once the
+player uses the theme button, their saved choice always wins. In code, ask
+`useComputedColorScheme`, never `useMantineColorScheme().colorScheme`, which can
+be `auto`.
 
 Do not use CSS `light-dark()`: some minifiers rewrite it wrongly. Put dark values
 under `:root[data-mantine-color-scheme='dark']`.
@@ -83,10 +100,11 @@ A game's own colours belong to its game area only, in its own `tokens.css`.
 | `Header`                               | Help & About, Stats · logo · Language, Theme. Nothing else.                   |
 | `HelpAbout`, `HowToPlay`               | The only explanation, opened by the `?` button                                |
 | `StatsModal`                           | Played, win rate, streaks, world map, distribution, recent games, backup      |
+| `@joewdavies/minigame-kit/world-map`   | The map alone; loaded only when statistics open, so not in the main export    |
 | `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                   |
-| `CountryPicker`                        | Autocomplete, aliases, typos, dice, `/` to focus, error toasts                |
+| `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                    |
 | `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details    |
-| `GameResultSection`, `AnswerCard`      | Heading, celebration, flag, answer, Wikipedia, share                          |
+| `GameResultSection`, `AnswerCard`      | Heading, celebration, flag, answer, Wikipedia, share, countdown               |
 | `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                     |
 | `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight                   |
 | `createHistoryService`, `useUserStats` | History, streaks and statistics                                               |
@@ -112,7 +130,8 @@ are Tabler arrows (`DirectionArrow`, with a spoken name). Emoji only come from
   `position`), clear of the header and game area. They stay above the phone's
   home bar and above the on-screen keyboard.
 - **Anything only seen must also be heard:** use `announce()`. The kit announces
-  a win.
+  each guess when its reveal ends (name, distance, direction, proximity) and a
+  win.
 
 ## Screens and flows
 
@@ -125,8 +144,9 @@ Every game has these, in this form.
   screens the keyboard closes after a valid guess.
 - **Game over:** after the last reveal (and, on a loss, a toast), above
   everything else:
-  heading, celebration, flag (if won), answer badge, Wikipedia, Share, the
-  game's reveal. The factsheet follows, then the guesses. No countdown.
+  heading, celebration, flag (if won), answer badge, Wikipedia, Share,
+  countdown to the next puzzle, the game's reveal. The factsheet follows, then
+  the guesses.
 - **Stats:** from the header only.
 - **Share:** the button on the result; "Copied" feedback or a copy dialog.
 - **How to play:** inside Help & About: rules, three example rows, credits,
@@ -142,7 +162,7 @@ Every game has these, in this form.
 Built by `buildShareText`; do not write your own.
 
 ```
-Statle (07/12/2026) 3/6 (100%)
+Statle #400 3/6 (100%)
 🔥 Current Win Streak: 4
 🟩🟩🟩🟩⬜⬆️
 🟩🟩🟩🟩🟩↗️
@@ -151,8 +171,10 @@ Statle (07/12/2026) 3/6 (100%)
 https://joewdavies.github.io/statle
 ```
 
-Each square is 20 % of proximity; the arrow points to the answer. A loss shows
-`6/6`. Never name the answer.
+`#400` is the puzzle's number: `GameConfig.firstPuzzle` is the day of #1 (Statle:
+3 November 2025; Trainle: 7 December 2026). Never move it. Each square is 20 % of
+proximity; the arrow points to the answer. A loss shows `6/6`. Never name the
+answer.
 
 ## Storage keys
 
@@ -186,8 +208,8 @@ all four. Short, plain, friendly; sentence case.
 - [ ] Reduced motion: no confetti, snow, flicker or count-up, and the game's own
       animations stop too.
 - [ ] No sideways scrolling at 320px.
-- [ ] An axe check passes, apart from the rules Statle itself misses (colour
-      contrast, scrollable suggestion list).
+- [ ] An axe check (WCAG 2.1 AA) passes with no rule switched off, in light and
+      dark. It cannot judge text over a gradient or picture: check that by hand.
 
 ## New-game checklist
 
@@ -206,7 +228,8 @@ colour, animations or shared words.
 To start:
 
 - [ ] Copy [`template/`](template) into a new repository.
-- [ ] Set `id`, `name`, `url`, `repoUrl` and the logos in `src/game.ts`.
+- [ ] Set `id`, `name`, `firstPuzzle`, `url`, `repoUrl` and the logos in
+      `src/game.ts`.
 - [ ] Replace the game area and the way the daily answer is chosen.
 - [ ] Add the game's words in four languages.
 - [ ] Update `index.html` (title, description, Open Graph, JSON-LD) and icons.

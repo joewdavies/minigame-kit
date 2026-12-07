@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import {
   daysSince,
   msUntilLocalReset,
+  puzzleNumberFor,
   todayKeyLocal,
 } from '../../src/logic/daily';
 import { createHistoryService } from '../../src/logic/history';
@@ -17,6 +18,12 @@ describe('the daily puzzle', () => {
     expect(todayKeyLocal(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05');
     expect(daysSince('2026-01-01', new Date(2026, 0, 5, 1))).toBe(4);
     expect(msUntilLocalReset(new Date(2026, 5, 1, 23, 0))).toBe(3_600_000);
+  });
+
+  test('puzzles are numbered from the first, which is 1', () => {
+    expect(puzzleNumberFor('2025-11-03', '2025-11-03')).toBe(1);
+    expect(puzzleNumberFor('2025-11-03', '2026-12-07')).toBe(400);
+    expect(puzzleNumberFor('2026-12-07', '2026-12-06')).toBe(1);
   });
 
   test('a seed always gives the same number from 0 to 1', () => {
@@ -48,7 +55,7 @@ test('the share text', () => {
   expect(
     buildShareText({
       name: 'Demo',
-      date: '05/01/2026',
+      puzzle: 64,
       guessCount: 2,
       maxGuesses: 6,
       percent: 100,
@@ -59,7 +66,7 @@ test('the share text', () => {
     }),
   ).toBe(
     [
-      'Demo (05/01/2026) 2/6 (100%)',
+      'Demo #64 2/6 (100%)',
       '🔥 Current Win Streak: 3',
       '🟩🟩⬜⬜⬜⬆',
       '🟩🟩🟩🟩🟩🎉',
