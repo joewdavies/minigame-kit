@@ -145,3 +145,26 @@ test('the result card shows the flag as a thumbnail', async ({ page }) => {
     .boundingBox();
   expect(box!.width).toBe(72);
 });
+
+test('the four figures share one row on a small phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  // German has the longest labels.
+  await page.addInitScript(() => localStorage.setItem('gallery-lang', 'de'));
+  await prepare(page, { day: DAY, theme: 'light' });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Statistik öffnen' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Statistik' });
+  const cards = dialog.locator('[class*="summary"] > *');
+  await expect(cards).toHaveCount(4);
+  await settle(page);
+  const boxes = await cards.evaluateAll((all) =>
+    all.map((card) => ({
+      top: card.getBoundingClientRect().top,
+      overflows: [...card.querySelectorAll('p')].some(
+        (text) => text.scrollWidth > text.clientWidth,
+      ),
+    })),
+  );
+  expect(new Set(boxes.map((box) => box.top)).size).toBe(1);
+  expect(boxes.filter((box) => box.overflows)).toEqual([]);
+});

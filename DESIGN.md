@@ -166,7 +166,8 @@ Every game has these, in this form.
   2. a full-width Share button;
   3. the countdown to the next puzzle;
   4. the game's reveal, as wide as the page; then the factsheet and the guesses.
-- **Stats:** from the header only.
+- **Stats:** from the header only, titled "Statistics", with played, win rate and
+  both streaks in one row, also on a small phone.
 - **Share:** the button on the result; "Copied" feedback or a copy dialog.
 - **How to play:** inside Help & About: rules, three example rows, credits,
   "Buy Me A Coffee", GitHub. In December and early January, the decorations

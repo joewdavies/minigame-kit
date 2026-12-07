@@ -150,7 +150,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'Consejo: selecciona y pulsa Ctrl/Cmd+C si no funciona el botón de copiar.',
     'Toggle color scheme': 'Cambiar el tema de color',
     'Unique countries won:': 'Países distintos acertados:',
-    'User Stats': 'Tus estadísticas',
+    Statistics: 'Estadísticas',
     'View countries won': 'Ver países acertados',
     'Wikipedia page': 'Página de Wikipedia',
     'Win a game to start your map.': 'Gana una partida para empezar tu mapa.',
@@ -286,7 +286,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'Conseil : sélectionnez le texte et appuyez sur Ctrl/Cmd+C si le bouton Copier ne fonctionne pas.',
     'Toggle color scheme': 'Changer le thème de couleur',
     'Unique countries won:': 'Pays différents trouvés :',
-    'User Stats': 'Statistiques',
+    Statistics: 'Statistiques',
     'View countries won': 'Voir les pays trouvés',
     'Wikipedia page': 'Page Wikipédia',
     'Win a game to start your map.':
@@ -424,7 +424,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'Tipp: Markiere den Text und drücke Strg/Cmd+C, falls die Kopieren-Schaltfläche nicht funktioniert.',
     'Toggle color scheme': 'Farbschema umschalten',
     'Unique countries won:': 'Verschiedene erratene Länder:',
-    'User Stats': 'Spielstatistik',
+    Statistics: 'Statistik',
     'View countries won': 'Erratene Länder anzeigen',
     'Wikipedia page': 'Wikipedia-Seite',
     'Win a game to start your map.':

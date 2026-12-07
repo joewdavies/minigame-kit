@@ -106,9 +106,10 @@ function StatCard({
     ) + suffix;
   const finalValue = value === null ? '—' : format(value);
 
+  // Narrow sides: four of these share a row on a small phone.
   return (
-    <Card withBorder p="xs">
-      <Flex direction="column" align="center" justify="center" gap={4} h="100%">
+    <Card withBorder px={4} py="xs">
+      <Flex direction="column" align="center" gap={4}>
         <Text size="xl" fw={700}>
           <VisuallyHidden>{finalValue}</VisuallyHidden>
           <span aria-hidden="true">
@@ -263,7 +264,7 @@ export function StatsModal({ service }: { service: HistoryService }) {
             ? t('Reset saved stats?')
             : view === 'restore'
               ? t('Restore history?')
-              : t('User Stats')
+              : t('Statistics')
         }
         centered
         size="lg"
