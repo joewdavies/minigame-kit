@@ -43,7 +43,7 @@
 
 .barFill {
   height: 100%;
-  background: var(--mantine-color-blue-filled);
+  background: var(--mgk-chart-bar);
   border-radius: inherit;
 }
 
@@ -71,12 +71,6 @@
 
 .historyItem strong {
   overflow-wrap: anywhere;
-}
-
-@media (max-width: 35em) {
-  .summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 /* Holds the world map's place while it loads. */

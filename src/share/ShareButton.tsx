@@ -61,7 +61,11 @@ export function ShareButton({ text }: { text: string }) {
   return (
     <>
       <Tooltip label={t('Share or copy result')} withArrow>
-        <Button onClick={share} leftSection={<IconShare3 size={18} />}>
+        <Button
+          fullWidth
+          onClick={share}
+          leftSection={<IconShare3 size={18} />}
+        >
           {t('Share result')}
         </Button>
       </Tooltip>

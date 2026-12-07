@@ -18,20 +18,20 @@ export function Logo() {
       <Image
         src={logo.light}
         alt={`${name} logo`}
-        width={28}
-        height={28}
+        width={22}
+        height={22}
         darkHidden
         style={{ pointerEvents: 'none' }}
       />
       <Image
         src={logo.dark}
         alt={`${name} logo`}
-        width={28}
-        height={28}
+        width={22}
+        height={22}
         lightHidden
         style={{ pointerEvents: 'none', opacity: 0.8 }}
       />
-      <Title fw={700} order={2} c="var(--mantine-white)">
+      <Title fw={700} order={3} c="var(--mantine-white)">
         {name.toUpperCase()}
       </Title>
       {christmas && (
@@ -39,12 +39,12 @@ export function Logo() {
           src={logo.santaHat ?? santaHat}
           alt=""
           aria-hidden="true"
-          width={25}
-          height={25}
+          width={18}
+          height={18}
           style={{
             position: 'absolute',
-            right: -5,
-            top: -5,
+            right: -4,
+            top: -4,
             pointerEvents: 'none',
           }}
         />

@@ -1,5 +1,5 @@
 // Every shared component on one page, for reference and screenshot tests.
-import { Button, Group } from '@mantine/core';
+import { Anchor, Button, Group, Switch } from '@mantine/core';
 import { IconTrain, IconUser } from '@tabler/icons-react';
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -52,6 +52,7 @@ function Gallery() {
       <AnswerCard
         answer={{ code: 'BY', name: 'Belarus', label: 'Belarus' }}
         gameStatus={status}
+        guessCount={status === GameStatus.Won ? 3 : 6}
         share={<ShareButton text={'Gallery 3/6\nhttps://example.org'} />}
       />
     </GameResultSection>
@@ -76,6 +77,7 @@ function Gallery() {
         />
       }
       prompt="Guess today's country!"
+      playing
     >
       <ClueCard title="Clues" badge="2 / 6">
         <ClueRow icon={<IconUser size={20} />} label="Population">
@@ -104,6 +106,8 @@ function Gallery() {
         <Button variant="default">Default</Button>
         <Button variant="subtle">Subtle</Button>
         <Button disabled>Disabled</Button>
+        <Anchor href="https://example.org">A link</Anchor>
+        <Switch label="A switch that is on" defaultChecked />
       </Group>
       {result(GameStatus.Won)}
       {result(GameStatus.Lost)}

@@ -1,10 +1,11 @@
 import { forwardRef } from 'react';
-import { Badge, Button, Flex, Image, Text, Tooltip } from '@mantine/core';
+import { Anchor, Badge, Card, Flex, Image, Text } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
 import { IconBrandWikipedia } from '@tabler/icons-react';
 import ConfettiExplosion from 'react-confetti-explosion';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { getFlagURL } from '../countries/flags';
+import { useGameConfig } from '../game/config';
 import type { GameStatus } from '../game/status';
 import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -20,53 +21,75 @@ type Answer = {
   label: string;
 };
 
-/** The answer: flag if won, name, Wikipedia and share. */
+/**
+ * The result in one card (flag if won, heading, score, answer, Wikipedia), then
+ * Share and the countdown.
+ */
 export function AnswerCard({
   answer,
   gameStatus,
+  guessCount,
   share,
 }: {
   answer: Answer;
   gameStatus: GameStatus;
+  guessCount: number;
   share: React.ReactNode;
 }) {
   const { t } = useLanguage();
+  const { maxGuesses } = useGameConfig();
   const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(answer.name)}`;
+  const won = gameStatus === 'won';
 
   return (
-    <Flex direction="column" gap={8} align="center">
-      {gameStatus === 'won' && (
-        <Image
-          src={getFlagURL(answer.code)}
-          alt={`${answer.label} flag`}
-          radius="sm"
-          style={{
-            boxShadow: '0 2px 6px var(--mgk-flag-shadow)',
-            width: '120px',
-          }}
-        />
-      )}
+    <Flex direction="column" gap="var(--mgk-gap)" align="stretch" w="100%">
+      <Card withBorder shadow="xs" p="sm" ta="left">
+        <Flex gap="sm" align="center">
+          {won && (
+            <Image
+              src={getFlagURL(answer.code)}
+              alt={`${answer.label} flag`}
+              radius="sm"
+              w={72}
+              style={{
+                // Mantine's image has `flex: 0`, which would flatten it here.
+                flex: 'none',
+                boxShadow: '0 2px 6px var(--mgk-flag-shadow)',
+              }}
+            />
+          )}
+          <Flex direction="column" gap={4} flex={1} miw={0} align="flex-start">
+            <Flex w="100%" justify="space-between" align="baseline" gap="xs">
+              <Text component="h2" fw={700} m={0}>
+                {won ? t('You won!') : t('Game over')}
+              </Text>
+              <Text fw={700}>
+                {guessCount}/{maxGuesses}
+              </Text>
+            </Flex>
+            <Badge color={won ? 'green' : 'red'} variant="filled" maw="100%">
+              {t('Country:')} {answer.label}
+            </Badge>
+            <Anchor
+              href={wikiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="sm"
+              // A link in a line of its own needs no underline to be found.
+              underline="hover"
+            >
+              <IconBrandWikipedia
+                size={15}
+                aria-hidden
+                style={{ verticalAlign: 'text-bottom' }}
+              />{' '}
+              {t('Wikipedia page')}
+            </Anchor>
+          </Flex>
+        </Flex>
+      </Card>
 
-      <Badge color={gameStatus === 'won' ? 'green' : 'red'} variant="filled">
-        {t('Country:')} {answer.label}
-      </Badge>
-
-      <Tooltip label={t('Read more on Wikipedia')} withArrow>
-        <Button
-          component="a"
-          href={wikiUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          variant="light"
-        >
-          {t('Wikipedia page')}{' '}
-          <IconBrandWikipedia size={17} style={{ marginLeft: 4 }} />
-        </Button>
-      </Tooltip>
-
-      <Flex direction="column" align="center" gap={6}>
-        {share}
-      </Flex>
+      {share}
 
       <NextPuzzleCountdown />
     </Flex>
@@ -79,7 +102,7 @@ type SectionProps = {
   children: React.ReactNode;
 };
 
-/** The game-over section: heading, celebration and content. */
+/** The game-over section: celebration and content. */
 export const GameResultSection = forwardRef<HTMLElement, SectionProps>(
   function GameResultSection({ gameStatus, children }, ref) {
     const { t } = useLanguage();
@@ -89,12 +112,14 @@ export const GameResultSection = forwardRef<HTMLElement, SectionProps>(
     return (
       <section
         ref={ref}
-        style={{ width: '100%', scrollMarginTop: '1rem', position: 'relative' }}
+        style={{
+          width: '100%',
+          // Scrolled to, the result sits just under the header.
+          scrollMarginTop: 'calc(var(--mgk-header-height) + var(--mgk-gap))',
+          position: 'relative',
+        }}
         aria-label={t('Game result')}
       >
-        <Text component="h2" fw={700}>
-          {gameStatus === 'won' ? t('You won!') : t('Game over')}
-        </Text>
         {gameStatus === 'won' &&
           !reducedMotion &&
           (christmas ? (

@@ -1,6 +1,6 @@
 .icon {
-  width: calc(1.375rem * var(--mantine-scale));
-  height: calc(1.375rem * var(--mantine-scale));
+  width: calc(1.125rem * var(--mantine-scale));
+  height: calc(1.125rem * var(--mantine-scale));
 }
 
 [data-mantine-color-scheme='dark'] .dark {

@@ -35,21 +35,21 @@ export function Header({ help, stats }: Props) {
         alignItems: 'center',
       }}
     >
-      <Flex gap={8} justify="flex-start">
+      <Flex gap={6} justify="flex-start">
         {help}
         {stats}
       </Flex>
       <Logo />
-      <Flex gap={8} justify="flex-end">
+      <Flex gap={6} justify="flex-end">
         <Menu position="bottom-end" withinPortal>
           <Menu.Target>
             <Tooltip label={t('Change language')} withArrow>
               <ActionIcon
-                size="lg"
+                size={30}
                 variant="default"
                 aria-label={t('Change language')}
               >
-                <IconLanguage stroke={1.5} />
+                <IconLanguage size={18} stroke={1.5} />
               </ActionIcon>
             </Tooltip>
           </Menu.Target>

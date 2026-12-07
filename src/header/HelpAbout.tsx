@@ -89,11 +89,11 @@ export function HelpAbout({ rules, about }: Props) {
       <Tooltip label={t('Help & About')} withArrow>
         <ActionIcon
           onClick={open}
-          size={'lg'}
+          size={30}
           variant="default"
           aria-label={t('Help & About')}
         >
-          <IconQuestionMark stroke={1.5} />
+          <IconQuestionMark size={18} stroke={1.5} />
         </ActionIcon>
       </Tooltip>
     </>

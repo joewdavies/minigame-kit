@@ -64,6 +64,17 @@ export async function prepare(page, { day, theme }) {
 
 export const settle = (page) => page.waitForTimeout(900);
 
+/** The smallest phone every screen must work on without scrolling. */
+export const SMALL_PHONE = { width: 360, height: 640 };
+
+/** Each element is wholly on screen with the page at its top. */
+export async function expectWithoutScrolling(page, ...elements) {
+  await page.evaluate(() => window.scrollTo(0, 0));
+  for (const element of elements) {
+    await expect(element).toBeInViewport({ ratio: 1 });
+  }
+}
+
 /** Toasts would otherwise vary with timing. */
 export const hideToasts = (page) =>
   page.addStyleTag({

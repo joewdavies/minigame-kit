@@ -21,6 +21,23 @@ export const durations = {
   copied: 1500,
 };
 
+/**
+ * The family's brand colour, from the logos and each manifest's theme colour, as
+ * a Mantine scale. Light mode uses shade 8 (#006e5c), dark mode shade 4.
+ */
+export const brandShades = [
+  '#e6f7f4',
+  '#ccede8',
+  '#99dcd2',
+  '#62c8ba',
+  '#2bb3a0',
+  '#1c9c8a',
+  '#0f8a77',
+  '#067b68',
+  '#006e5c',
+  '#005546',
+] as const;
+
 /** Colours drawn on a canvas, where CSS variables do not reach. */
 export const colours = {
   snowDark: '#ffffffbb',

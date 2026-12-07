@@ -106,6 +106,7 @@ export function App() {
         />
       }
       prompt={t("Guess today's country!")}
+      playing={!over}
     >
       {revealed && (
         <GameResultSection ref={resultRef} gameStatus={gameStatus}>
@@ -116,6 +117,7 @@ export function App() {
               label: getCountryName(answer, language),
             }}
             gameStatus={gameStatus}
+            guessCount={guessCount}
             share={
               <ResultShare
                 history={history}

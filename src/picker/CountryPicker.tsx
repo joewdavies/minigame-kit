@@ -250,7 +250,7 @@ export function CountryPicker({
         }, 0);
 
         notifications.show({
-          color: 'blue',
+          color: 'gray',
           title: t('You rolled the dice!'),
           message: `${t('selection set to:')} ${localizedCountryName(countries, finalPick, language)}`,
           autoClose: durations.diceToast,
@@ -271,7 +271,7 @@ export function CountryPicker({
       }, 0);
 
       notifications.show({
-        color: 'blue',
+        color: 'gray',
         title: t('You rolled the dice!'),
         message: `${t('selection set to:')} ${localizedCountryName(countries, finalPick, language)}`,
         autoClose: durations.diceToast,

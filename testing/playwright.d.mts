@@ -1,5 +1,10 @@
-import type { Page, PlaywrightTestConfig } from '@playwright/test';
+import type { Locator, Page, PlaywrightTestConfig } from '@playwright/test';
 
+export declare const SMALL_PHONE: { width: number; height: number };
+export declare function expectWithoutScrolling(
+  page: Page,
+  ...elements: Locator[]
+): Promise<void>;
 export function visualConfig(options: {
   port: number;
   path?: string;
