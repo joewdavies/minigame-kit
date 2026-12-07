@@ -356,7 +356,7 @@ export function StatsModal({ service }: { service: HistoryService }) {
                 language={language}
               />
               <StatCard
-                label={t('Max streak')}
+                label={t('Best')}
                 value={userStats.maxStreak}
                 language={language}
               />
