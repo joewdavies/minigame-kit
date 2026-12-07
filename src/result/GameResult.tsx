@@ -52,7 +52,8 @@ export function AnswerCard({
               radius="sm"
               w={72}
               style={{
-                flexShrink: 0,
+                // Mantine's image has `flex: 0`, which would flatten it here.
+                flex: 'none',
                 boxShadow: '0 2px 6px var(--mgk-flag-shadow)',
               }}
             />

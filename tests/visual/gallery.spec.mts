@@ -137,3 +137,11 @@ test('the first visit follows the system; a chosen theme wins', async ({
   await page.reload();
   await expect(html).toHaveAttribute('data-mantine-color-scheme', 'light');
 });
+
+test('the result card shows the flag as a thumbnail', async ({ page }) => {
+  await open(page, 'light');
+  const box = await page
+    .getByRole('img', { name: 'Belarus flag' })
+    .boundingBox();
+  expect(box!.width).toBe(72);
+});
