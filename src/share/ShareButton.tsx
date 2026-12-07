@@ -22,7 +22,6 @@ export function ShareButton({ text }: { text: string }) {
     notifications.show({
       color: 'green',
       message: t('Copied results to clipboard!'),
-      position: 'top-center',
     });
 
   const share = async () => {

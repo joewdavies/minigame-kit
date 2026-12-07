@@ -1,8 +1,9 @@
 import { Flex, Text } from '@mantine/core';
+import { DirectionArrow } from '../guesses/DirectionArrow';
 import { GuessRow, type GuessView } from '../guesses/GuessRow';
 import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
-import { directionMap, formatDistanceKm } from '../logic/geo';
+import { formatDistanceKm } from '../logic/geo';
 
 type Props = {
   /** Sentences explaining the game, already translated. */
@@ -35,8 +36,8 @@ export function HowToPlay({ intro, examples }: Props) {
           {t(
             'km away from the target location, the target location is in the',
           )}{' '}
-          {t(directionMap[first.direction])} {t('direction and you have')}{' '}
-          {Math.round(first.proximity)}
+          <DirectionArrow direction={first.direction} inline />{' '}
+          {t('direction and you have')} {Math.round(first.proximity)}
           {t('% of proximity!')}
         </Text>
       </Flex>
@@ -46,8 +47,8 @@ export function HowToPlay({ intro, examples }: Props) {
         {t('Your second guess')} <Text span fw={500} />
         {second.name} {t('is getting closer!')}{' '}
         {formatDistanceKm(second.distanceKm, language)}
-        {t('km away,')} {t(directionMap[second.direction])} {t('and')}{' '}
-        {Math.round(second.proximity)}%!
+        {t('km away,')} <DirectionArrow direction={second.direction} inline />{' '}
+        {t('and')} {Math.round(second.proximity)}%!
       </Text>
 
       <GuessRow guess={answer} />

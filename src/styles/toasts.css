@@ -1,0 +1,8 @@
+/* Toasts sit at the bottom: above the phone's home bar, and above the
+   on-screen keyboard when it is open. */
+.mantine-Notifications-root[data-position='bottom-center'] {
+  bottom: calc(
+    max(var(--mantine-spacing-md), env(safe-area-inset-bottom, 0px)) +
+      var(--mgk-keyboard-inset, 0px)
+  );
+}

@@ -3,6 +3,15 @@ import type { Language } from './types';
 
 export const kitStrings: Record<Language, Record<string, string>> = {
   en: {
+    north: 'north',
+    'north-east': 'north-east',
+    east: 'east',
+    'south-east': 'south-east',
+    south: 'south',
+    'south-west': 'south-west',
+    west: 'west',
+    'north-west': 'north-west',
+    'unknown direction': 'unknown direction',
     About: 'About',
     Cancel: 'Cancel',
     'Change language': 'Change language',
@@ -30,6 +39,15 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'This is not a valid {game} history backup.',
   },
   es: {
+    north: 'norte',
+    'north-east': 'noreste',
+    east: 'este',
+    'south-east': 'sureste',
+    south: 'sur',
+    'south-west': 'suroeste',
+    west: 'oeste',
+    'north-west': 'noroeste',
+    'unknown direction': 'dirección desconocida',
     '% of proximity!': '% de proximidad!',
     ", it's the location to guess! Congrats! 🎉":
       ', ¡es el lugar a adivinar! ¡Felicidades! 🎉',
@@ -98,7 +116,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'New puzzle at local midnight':
       'Nuevo país cada día a medianoche, según tu hora local',
     'Next guess,': 'Siguiente intento,',
-    'Nice job!': '¡Buen trabajo!',
     'No countries left': 'No quedan países',
     'No country selected': 'Ningún país seleccionado',
     'No games yet.': 'No hay partidas aún.',
@@ -160,6 +177,15 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} intentos: {wins} victorias',
   },
   fr: {
+    north: 'nord',
+    'north-east': 'nord-est',
+    east: 'est',
+    'south-east': 'sud-est',
+    south: 'sud',
+    'south-west': 'sud-ouest',
+    west: 'ouest',
+    'north-west': 'nord-ouest',
+    'unknown direction': 'direction inconnue',
     '% of proximity!': '% !',
     ", it's the location to guess! Congrats! 🎉":
       ', c’est le lieu à deviner ! Bravo ! 🎉',
@@ -228,7 +254,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'New puzzle at local midnight':
       'Nouveau pays chaque jour à minuit, heure locale',
     'Next guess,': 'Prochain essai,',
-    'Nice job!': 'Bien joué !',
     'No countries left': 'Aucun pays restant',
     'No country selected': 'Aucun pays sélectionné',
     'No games yet.': 'Aucune partie pour le moment.',
@@ -290,6 +315,15 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} essais : {wins} victoires',
   },
   de: {
+    north: 'Norden',
+    'north-east': 'Nordosten',
+    east: 'Osten',
+    'south-east': 'Südosten',
+    south: 'Süden',
+    'south-west': 'Südwesten',
+    west: 'Westen',
+    'north-west': 'Nordwesten',
+    'unknown direction': 'unbekannte Richtung',
     '% of proximity!': '%!',
     ", it's the location to guess! Congrats! 🎉":
       ', das ist der gesuchte Ort! Glückwunsch! 🎉',
@@ -359,7 +393,6 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'New puzzle at local midnight':
       'Jeden Tag um Mitternacht Ortszeit ein neues Land',
     'Next guess,': 'Nächster Tipp,',
-    'Nice job!': 'Gut gemacht!',
     'No countries left': 'Keine Länder mehr übrig',
     'No country selected': 'Kein Land ausgewählt',
     'No games yet.': 'Noch keine Spiele.',

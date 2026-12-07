@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
+import { announce } from '../a11y/announce';
 import { useLanguage } from '../i18n/LanguageProvider';
 import {
   finishedKeyFor,
@@ -163,22 +164,19 @@ export function useDailyGame({ answer, history, day }: Options) {
     return () => clearTimeout(timer);
   }, []);
 
+  // A win shows itself: the row's reveal, then the result. Screen readers see
+  // neither, so say it, but not again when a finished game is reopened.
   useEffect(() => {
-    if (gameStatus === GameStatus.Won && endRevealDone) {
-      notifications.show({
-        color: 'green',
-        message: t('Nice job!'),
-        position: 'top-center',
-      });
+    if (gameStatus === GameStatus.Won && endRevealDone && !restoredFinished) {
+      announce(t('You won!'));
     }
-  }, [gameStatus, endRevealDone, t]);
+  }, [gameStatus, endRevealDone, restoredFinished, t]);
 
   useEffect(() => {
     if (gameStatus === GameStatus.Lost && endRevealDone) {
       notifications.show({
         color: 'red',
         message: t('Game over, try again tomorrow!'),
-        position: 'top-center',
       });
     }
   }, [gameStatus, endRevealDone, t]);
