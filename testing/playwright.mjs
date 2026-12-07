@@ -54,6 +54,10 @@ export function visualConfig({ port, path = '/', command, testDir }) {
 /** Fix the clock and the theme, and stub images from other sites. */
 export async function prepare(page, { day, theme }) {
   await page.clock.setFixedTime(new Date(day));
+  // An empty list makes the kit show the one it ships with.
+  await page.route('**/games.json', (route) =>
+    route.fulfill({ json: { games: [] } }),
+  );
   await page.route(/flagcdn\.com|buymeacoffee\.com/, (route) =>
     route.fulfill({ contentType: 'image/png', body: PIXEL }),
   );

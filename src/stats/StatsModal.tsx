@@ -6,6 +6,7 @@ import {
   FileButton,
   Flex,
   Group,
+  Image,
   Modal,
   Text,
   VisuallyHidden,
@@ -22,6 +23,7 @@ import {
 } from 'react';
 import CountUp from 'react-countup';
 import { countriesMap, getCountryName } from '../countries/countries';
+import { getFlagURL } from '../countries/flags';
 import { useGameConfig } from '../game/config';
 import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -458,7 +460,15 @@ export function StatsModal({ service }: { service: HistoryService }) {
                         <time dateTime={game.date}>
                           {formatDate(game.date, language)}
                         </time>
-                        <strong>
+                        <strong className={classes.historyCountry}>
+                          {/* Decorative: the name is beside it. */}
+                          <Image
+                            src={getFlagURL(game.countryCode)}
+                            alt=""
+                            loading="lazy"
+                            w={sizes.historyFlag}
+                            style={{ flex: 'none' }}
+                          />
                           {getHistoryCountryName(
                             game.countryCode,
                             game.countryName,

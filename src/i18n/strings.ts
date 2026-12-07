@@ -3,6 +3,11 @@ import type { Language } from './types';
 
 export const kitStrings: Record<Language, Record<string, string>> = {
   en: {
+    Continue: 'Continue',
+    Done: 'Done',
+    'More daily games': 'More daily games',
+    'More games': 'More games',
+    Play: 'Play',
     Close: 'Close',
     'Next puzzle in': 'Next puzzle in',
     north: 'north',
@@ -39,6 +44,11 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'This is not a valid {game} history backup.',
   },
   es: {
+    Continue: 'Continuar',
+    Done: 'Hecho',
+    'More daily games': 'Más juegos diarios',
+    'More games': 'Más juegos',
+    Play: 'Jugar',
     Close: 'Cerrar',
     'Next puzzle in': 'Próximo juego en',
     north: 'norte',
@@ -177,6 +187,11 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} intentos: {wins} victorias',
   },
   fr: {
+    Continue: 'Continuer',
+    Done: 'Terminé',
+    'More daily games': 'Plus de jeux quotidiens',
+    'More games': 'Plus de jeux',
+    Play: 'Jouer',
     Close: 'Fermer',
     'Next puzzle in': 'Prochain jeu dans',
     north: 'nord',
@@ -314,6 +329,11 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} essais : {wins} victoires',
   },
   de: {
+    Continue: 'Weiter',
+    Done: 'Fertig',
+    'More daily games': 'Mehr tägliche Spiele',
+    'More games': 'Mehr Spiele',
+    Play: 'Spielen',
     Close: 'Schließen',
     'Next puzzle in': 'Nächstes Spiel in',
     north: 'Norden',

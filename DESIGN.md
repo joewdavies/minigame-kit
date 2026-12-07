@@ -22,7 +22,7 @@ The kit is not published to any registry. Each game installs one tagged release
 from this public repository:
 
 ```json
-"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.2.2"
+"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.3.0"
 ```
 
 Always name a tag, never a branch. The lockfile also records the commit. Do not
@@ -166,17 +166,64 @@ Every game has these, in this form.
      over", the score (`3/6`), the answer badge and a small Wikipedia link;
   2. a full-width Share button;
   3. the countdown to the next puzzle;
-  4. the game's reveal, as wide as the page; then the factsheet and the guesses.
+  4. "More daily games" (below);
+  5. the game's reveal, as wide as the page; then the factsheet and the guesses.
 - **Stats:** from the header only, titled "Statistics", with played, win rate and
   both streaks in one row, also on a small phone.
 - **Share:** the button on the result; "Copied" feedback or a copy dialog.
 - **How to play:** inside Help & About: rules, three example rows, credits,
-  "Buy Me A Coffee", GitHub. In December and early January, the decorations
+  "More games", "Buy Me A Coffee", GitHub. In December and early January, the decorations
   switch.
 
 | Help                                                              | Statistics (dark)                                                  |
 | ----------------------------------------------------------------- | ------------------------------------------------------------------ |
 | ![Help](tests/visual/__screenshots__/win32/iphone/light-help.png) | ![Stats](tests/visual/__screenshots__/win32/iphone/dark-stats.png) |
+
+## The family's games
+
+Games point to each other in two places only: **after a game ends** and in Help &
+About. Never in the header or during play. Both leave out the current game, and
+`AnswerCard` and `HelpAbout` already include them.
+
+- **"More daily games"**, below Share and the countdown: icon, name, tagline and a
+  button that opens the game in the same tab. The button reads today's saved
+  progress (the games share one origin): "Play", "Continue" once a guess is made,
+  or "Done ✓ 3/6" ("X/6" if lost). Games not yet played come first.
+- **"More games"** in Help & About: names and taglines, with no state.
+
+The list is [`games.json`](https://joewdavies.github.io/games.json), in the
+joewdavies.github.io repository. If it cannot be read, the kit shows the copy in
+`src/games/list.ts`: keep the two in step.
+
+```json
+{
+  "games": [
+    {
+      "id": "trainle",
+      "name": "Trainle",
+      "tagline": { "en": "Guess the country from its railways.", "es": "…" },
+      "url": "/trainle/",
+      "icon": "/images/minigames/trainle.png",
+      "storageKey": "trainle",
+      "launchDate": "2026-12-07",
+      "maxGuesses": 6
+    }
+  ]
+}
+```
+
+| Field        | Meaning                                                           |
+| ------------ | ----------------------------------------------------------------- |
+| `id`         | The game's `GameConfig.id`, used to leave it out of its own list  |
+| `name`       | As shown                                                          |
+| `tagline`    | One short sentence by language; `en` is required                  |
+| `url`        | A path on the site, or an `https://` address                      |
+| `icon`       | 112px square, white line art on transparency                      |
+| `storageKey` | The prefix of its [storage keys](#storage-keys)                   |
+| `launchDate` | `YYYY-MM-DD`; hidden before it. Use `2099-01-01` until it is live |
+| `maxGuesses` | For the result of a finished game                                 |
+
+An entry missing a field is left out.
 
 ## Using the screen well
 
@@ -271,7 +318,7 @@ A game **may** customise:
 - colours inside its own game area.
 
 It **must not** change: header, buttons, picker, guess rows, modals, toasts,
-statistics, game-over layout, share text, storage keys, fonts, spacing, accent
+statistics, game-over layout, the other games' list, share text, storage keys, fonts, spacing, accent
 colour, animations or shared words.
 
 To start:
@@ -286,6 +333,7 @@ To start:
 - [ ] Fix a test day, then record screenshots with `npm run test:visual --
 --update-snapshots`.
 - [ ] Turn on GitHub Pages with "GitHub Actions" as its source.
+- [ ] Once it is live, add it to `games.json` (and `src/games/list.ts`).
 
 ## Checks every game runs
 
