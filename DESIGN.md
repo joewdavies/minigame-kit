@@ -22,7 +22,7 @@ The kit is not published to any registry. Each game installs one tagged release
 from this public repository:
 
 ```json
-"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.2.0"
+"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.2.1"
 ```
 
 Always name a tag, never a branch. The lockfile also records the commit. Do not
@@ -237,6 +237,9 @@ All games share one origin, so every key starts with the game's id.
 Never rename a key without migrating it.
 
 ## Words
+
+Statistic labels are one short word or two: each stays on one line on a 360px
+phone, in all four languages.
 
 Keys are the English sentence: `t("Guess today's country!")`. The kit has the
 shared ones in English, Spanish, French and German; a game adds only its own, in

@@ -146,25 +146,42 @@ test('the result card shows the flag as a thumbnail', async ({ page }) => {
   expect(box!.width).toBe(72);
 });
 
-test('the four figures share one row on a small phone', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 640 });
-  // German has the longest labels.
-  await page.addInitScript(() => localStorage.setItem('gallery-lang', 'de'));
-  await prepare(page, { day: DAY, theme: 'light' });
-  await page.goto('./');
-  await page.getByRole('button', { name: 'Statistik öffnen' }).click();
-  const dialog = page.getByRole('dialog', { name: 'Statistik' });
-  const cards = dialog.locator('[class*="summary"] > *');
-  await expect(cards).toHaveCount(4);
-  await settle(page);
-  const boxes = await cards.evaluateAll((all) =>
-    all.map((card) => ({
-      top: card.getBoundingClientRect().top,
-      overflows: [...card.querySelectorAll('p')].some(
-        (text) => text.scrollWidth > text.clientWidth,
-      ),
-    })),
-  );
-  expect(new Set(boxes.map((box) => box.top)).size).toBe(1);
-  expect(boxes.filter((box) => box.overflows)).toEqual([]);
-});
+// German, Spanish and French have longer words than English.
+for (const [language, open_, title] of [
+  ['en', 'Open stats', 'Statistics'],
+  ['es', 'Abrir estadísticas', 'Estadísticas'],
+  ['fr', 'Ouvrir les statistiques', 'Statistiques'],
+  ['de', 'Statistik öffnen', 'Statistik'],
+] as const) {
+  test(`${language}: the four figures line up on a small phone`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.addInitScript(
+      (value) => localStorage.setItem('gallery-lang', value),
+      language,
+    );
+    await prepare(page, { day: DAY, theme: 'light' });
+    await page.goto('./');
+    await page.getByRole('button', { name: open_ }).click();
+    const cards = page
+      .getByRole('dialog', { name: title })
+      .locator('[class*="summary"] > *');
+    await expect(cards).toHaveCount(4);
+    await settle(page);
+    const sizes = await cards.evaluateAll((all) =>
+      all.map((card) => {
+        const label = card.querySelectorAll('p')[1]!;
+        return {
+          top: card.getBoundingClientRect().top,
+          lines: Math.round(
+            label.getBoundingClientRect().height /
+              parseFloat(getComputedStyle(label).lineHeight),
+          ),
+        };
+      }),
+    );
+    expect(new Set(sizes.map((size) => size.top)).size).toBe(1);
+    expect(sizes.map((size) => size.lines)).toEqual([1, 1, 1, 1]);
+  });
+}

@@ -351,7 +351,7 @@ export function StatsModal({ service }: { service: HistoryService }) {
                 language={language}
               />
               <StatCard
-                label={t('Current streak')}
+                label={t('Streak')}
                 value={userStats.currentStreak}
                 language={language}
               />
