@@ -164,7 +164,7 @@ export function CountryPicker({
       .filter((n) => !guesses.includes(n));
     if (remaining.length === 0) return null;
     const idx = Math.floor(Math.random() * remaining.length);
-    return remaining[idx];
+    return remaining[idx]!;
   }
 
   function handleRollClick() {
@@ -212,14 +212,14 @@ export function CountryPicker({
       const shuffled = remaining.slice();
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        [shuffled[i], shuffled[j]] = [shuffled[j]!, shuffled[i]!];
       }
 
       const tickMs = durations.diceTick;
       let pos = 0;
 
       flickIntervalRef.current = window.setInterval(() => {
-        setValue(shuffled[pos % shuffled.length]);
+        setValue(shuffled[pos % shuffled.length]!);
         pos += 1;
       }, tickMs);
 
@@ -325,7 +325,11 @@ export function CountryPicker({
           limit={200}
           rightSectionWidth={44} // reserve space for the dice icon
           rightSection={
-            <Tooltip label={t('Roll suggestion')} withArrow openDelay={100}>
+            <Tooltip
+              label={t('Roll suggestion')}
+              withArrow
+              openDelay={durations.tooltipDelay}
+            >
               <ActionIcon
                 size="lg"
                 variant="outline"

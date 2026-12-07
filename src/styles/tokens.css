@@ -40,6 +40,7 @@
   --mgk-correct-shadow: rgba(46, 204, 113, 0.15);
 
   --mgk-flag-shadow: rgba(0, 0, 0, 0.15);
+  --mgk-christmas-flake: #2677a0;
 }
 
 [data-mantine-color-scheme='dark'] {
@@ -47,13 +48,22 @@
   --mgk-correct-halo-to: rgba(46, 204, 113, 0.1);
 }
 
+/* Not light-dark(): some minifiers rewrite it in a way that breaks. */
 .christmas-mode {
-  --mgk-christmas-border: light-dark(#b6d2c2, #386355);
-  --mgk-christmas-text: light-dark(#246c54, #91d4b8);
+  --mgk-christmas-border: #b6d2c2;
+  --mgk-christmas-text: #246c54;
+}
+
+:root[data-mantine-color-scheme='dark'] .christmas-mode {
+  --mgk-christmas-border: #386355;
+  --mgk-christmas-text: #91d4b8;
+}
+
+:root[data-mantine-color-scheme='dark'] {
+  --mgk-christmas-flake: #9bd6f0;
 }
 
 :root {
-  --mgk-christmas-flake: light-dark(#2677a0, #9bd6f0);
   --mgk-correct-dark-fill: rgba(46, 204, 113, 0.12);
   --mgk-correct-dark-border: rgba(46, 204, 113, 0.6);
   --mgk-correct-dark-text: #e9fff3;

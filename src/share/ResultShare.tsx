@@ -5,7 +5,7 @@ import { directionMap, type DirectionKey } from '../logic/geo';
 import type { GameResult, HistoryService } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
 import { ShareButton } from './ShareButton';
-import { attemptLine, buildShareText } from './shareText';
+import { attemptLine, buildShareText, UNKNOWN_LINE } from './shareText';
 
 export type Measure = (
   guess: string,
@@ -27,15 +27,16 @@ export function ResultShare({
   const last = userStats?.lastGame;
 
   const text = useMemo(() => {
-    let best = 0;
-    const lines = (last?.guesses ?? []).map((guess, i) => {
+    const attempts = (last?.guesses ?? []).map((guess, i) => {
       const measured = measure(guess, last!);
-      if (!measured) return '⬜⬜⬜⬜⬜';
+      if (!measured) return { line: UNKNOWN_LINE, proximity: 0 };
       const proximity = Math.max(0, Math.min(100, measured.proximity));
-      best = Math.max(best, proximity);
       const won = last!.result === 'won' && i === last!.guessCount - 1;
-      return attemptLine(proximity, directionMap[measured.direction], won);
+      const arrow = directionMap[measured.direction];
+      return { line: attemptLine(proximity, arrow, won), proximity };
     });
+    const best = Math.max(0, ...attempts.map((a) => a.proximity));
+    const lines = attempts.map((a) => a.line);
 
     return buildShareText({
       name,

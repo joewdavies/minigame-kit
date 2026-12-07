@@ -153,7 +153,7 @@ export function createHistoryService(game: string, name: string) {
       const idx = f.items.findIndex((g) => equalGameContent(g, game));
       if (idx >= 0) {
         // keep the one with the newer finishedAt
-        if (game.finishedAt > f.items[idx].finishedAt) {
+        if (game.finishedAt > f.items[idx]!.finishedAt) {
           f.items[idx] = game;
         }
         writeRaw(f);

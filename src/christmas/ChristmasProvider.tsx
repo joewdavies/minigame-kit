@@ -83,7 +83,6 @@ export function ChristmasProvider({
   );
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export function useChristmas() {
   const context = useContext(ChristmasContext);
   if (!context)

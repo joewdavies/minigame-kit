@@ -11,6 +11,7 @@ export const durations = {
   reducedRoll: 180,
   /** Spacing of the names flickering past during a roll. */
   diceTick: 80,
+  tooltipDelay: 100,
   diceToast: 1800,
   clueTransition: 300,
   countUpSeconds: 0.8,

@@ -41,3 +41,6 @@ export function buildShareText(input: ShareTextInput): string {
     input.url,
   ].join('\n');
 }
+
+/** The line for a guess that can no longer be measured. */
+export const UNKNOWN_LINE = '⬜⬜⬜⬜⬜';

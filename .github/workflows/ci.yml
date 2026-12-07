@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check:tokens
+      - run: npm run typecheck
+      - run: npm test
+      # The starter must keep building against this kit.
+      - name: Build the template
+        run: |
+          npm pack
+          cp -r template "$RUNNER_TEMP/game"
+          cd "$RUNNER_TEMP/game"
+          npm install "$GITHUB_WORKSPACE"/*.tgz
+          npm install
+          npm run lint
+          npm run build
+      - run: npx playwright install --with-deps chromium
+      # With no screenshots for Linux yet, record them instead of comparing.
+      - name: Visual tests
+        run: |
+          if [ -d tests/visual/__screenshots__/linux ]; then
+            npm run test:visual
+          else
+            npm run test:visual -- --update-snapshots
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            test-results
+            tests/visual/__screenshots__/linux
+          if-no-files-found: ignore

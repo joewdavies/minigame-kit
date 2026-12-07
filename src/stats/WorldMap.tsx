@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 // World map of the countries won, from Statle.
 import { select } from 'd3-selection';
 import { geoNaturalEarth1, geoPath } from 'd3-geo';
@@ -28,7 +27,7 @@ export function WorldMap({ correctCodes }: { correctCodes: string[] }) {
         (worldTopoJSON as any).objects.CNTR_RG_60M_2024_4326,
       );
 
-      // 🧊 Remove Antarctica (ISO = "AQ")
+      // Remove Antarctica (ISO = "AQ")
       worldGeoJSON.features = worldGeoJSON.features.filter(
         (f: any) => f.id !== 'AQ' && f.properties.ISO3_CODE !== 'ATA',
       );
