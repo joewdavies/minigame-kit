@@ -11,7 +11,7 @@
     "test:visual": "playwright test"
   },
   "dependencies": {
-    "@joewdavies/minigame-kit": "https://github.com/joewdavies/minigame-kit/archive/refs/tags/v0.1.0.tar.gz",
+    "@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.1.1",
     "@mantine/core": "^7.17.8",
     "@mantine/hooks": "^7.17.8",
     "@mantine/notifications": "^7.17.8",

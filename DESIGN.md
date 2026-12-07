@@ -18,9 +18,16 @@ rest.
 
 ## Install
 
+The kit is not published to any registry. Each game installs one tagged release
+from this public repository:
+
 ```json
-"@joewdavies/minigame-kit": "https://github.com/joewdavies/minigame-kit/archive/refs/tags/v0.1.0.tar.gz"
+"@joewdavies/minigame-kit": "github:joewdavies/minigame-kit#v0.1.1"
 ```
+
+Always name a tag, never a branch. The lockfile also records the commit. Do not
+add a `build`, `prepare` or `install` script to the kit: npm would then install
+all its development tools into every game.
 
 The kit ships TypeScript source, so a game needs this in `vite.config.ts`:
 
@@ -204,6 +211,7 @@ To start:
 
 1. Change it here and run `npm run check:tokens`, `npm test` and
    `npm run test:visual`.
-2. Bump the version and push a matching `v` tag.
+2. Bump the version, push a matching `v` tag and make a GitHub release from it.
+   Never move a tag.
 3. Move each game to the new tag and check its screenshots. A difference is
    either intended, and re-recorded, or a bug.
