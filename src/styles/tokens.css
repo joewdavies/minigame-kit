@@ -41,6 +41,9 @@
 
   --mgk-flag-shadow: rgba(0, 0, 0, 0.15);
   --mgk-christmas-flake: #2677a0;
+
+  /* Green that white text can be read on (Mantine's greens are too light). */
+  --mgk-success-fill: #237032;
 }
 
 [data-mantine-color-scheme='dark'] {

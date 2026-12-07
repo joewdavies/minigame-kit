@@ -16,6 +16,12 @@ export function daysSince(epoch: string, d = new Date()): number {
   return Math.floor((to - from) / MS_PER_DAY);
 }
 
+/** The number of the puzzle for a day, counting the first as 1. */
+export function puzzleNumberFor(first: string, day: string): number {
+  const [y, m, d] = day.split('-').map(Number) as [number, number, number];
+  return Math.max(1, daysSince(first, new Date(y, m - 1, d, 12)) + 1);
+}
+
 export function msUntilLocalReset(d = new Date()): number {
   const next = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
   return next.getTime() - d.getTime();

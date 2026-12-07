@@ -39,7 +39,8 @@ export {
 } from './share/shareText';
 
 export { StatsModal } from './stats/StatsModal';
-export { WorldMap } from './stats/WorldMap';
+// The world map is `@joewdavies/minigame-kit/world-map`, to keep it out of a
+// game's first download.
 
 export { LanguageProvider, useLanguage } from './i18n/LanguageProvider';
 export type { Language, Translations } from './i18n/types';

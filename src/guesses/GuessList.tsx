@@ -5,10 +5,13 @@ import {
   Flex,
   Text,
   UnstyledButton,
-  useMantineColorScheme,
+  useComputedColorScheme,
 } from '@mantine/core';
+import { announce } from '../a11y/announce';
 import type { GameStatus } from '../game/status';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { formatDistanceKm } from '../logic/geo';
+import { directionName } from './DirectionArrow';
 import { BASE_CELL_STYLE, GUESS_GRID } from './grid';
 import { GuessRow, type GuessView } from './GuessRow';
 import { ProximityRevealBar } from './ProximityRevealBar';
@@ -103,10 +106,21 @@ function GuessItem({
   onRevealDone?: () => void;
   details?: () => React.ReactNode;
 }) {
-  const { colorScheme } = useMantineColorScheme();
+  const colorScheme = useComputedColorScheme('light', {
+    getInitialValueInEffect: false,
+  });
   const [revealed, setRevealed] = useState(true);
   const [wasNew, setWasNew] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const { t, language } = useLanguage();
+
+  const describe = (guess: GuessSlot) => {
+    const proximity = `${Math.round(guess.proximity)}%`;
+    if (guess.correct) return `${guess.name}, ${proximity}.`;
+    const distance = `${formatDistanceKm(guess.distanceKm, language)} km`;
+    const direction = t(directionName(guess.direction) ?? 'unknown direction');
+    return `${guess.name}, ${distance}, ${direction}, ${proximity}.`;
+  };
 
   // Hide a new guess during this render, not after it: an effect would let the
   // finished row show for a frame before its reveal.
@@ -140,6 +154,8 @@ function GuessItem({
         proximity={slot.revealProximity ?? slot.proximity}
         onDone={() => {
           setRevealed(true);
+          // The row only shows what happened, so say it too.
+          announce(describe(slot));
           onRevealDone?.();
         }}
       />

@@ -30,7 +30,7 @@
 .correct-cell {
   background: var(--mantine-color-green-0);
   border-color: var(--mantine-color-green-4) !important;
-  color: var(--mantine-color-green-9);
+  color: var(--mgk-success-fill);
   font-weight: 700;
   transition:
     background var(--mgk-duration-cell) ease,

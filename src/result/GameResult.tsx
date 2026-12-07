@@ -9,6 +9,7 @@ import type { GameStatus } from '../game/status';
 import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { ShareButton } from '../share/ShareButton';
+import { NextPuzzleCountdown } from './NextPuzzleCountdown';
 
 type Answer = {
   /** ISO 3166-1 alpha-2, for the flag. */
@@ -66,6 +67,8 @@ export function AnswerCard({
       <Flex direction="column" align="center" gap={6}>
         {share}
       </Flex>
+
+      <NextPuzzleCountdown />
     </Flex>
   );
 }

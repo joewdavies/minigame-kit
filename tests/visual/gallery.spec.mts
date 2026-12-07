@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { prepare, settle, shot } from '../../testing/playwright.mjs';
 
@@ -26,7 +27,7 @@ async function open(page: Page, theme: 'light' | 'dark') {
     JSON.stringify(HISTORY),
   );
   await page.goto('./');
-  await page.getByRole('textbox', { name: 'Country' }).waitFor();
+  await page.getByRole('combobox', { name: 'Country' }).waitFor();
   await settle(page);
 }
 
@@ -43,6 +44,8 @@ for (const theme of ['light', 'dark'] as const) {
     test(`${theme}: ${name}`, async ({ page }) => {
       await open(page, theme);
       await page.getByRole('button', { name: button }).click();
+      if (name === 'stats')
+        await page.locator('path.country').first().waitFor();
       await settle(page);
       await shot(page, `${theme}-${name}`);
     });
@@ -78,4 +81,59 @@ test('a toast stays above the on-screen keyboard', async ({ page }) => {
   const height = await page.evaluate(() => window.innerHeight);
   expect(box.y + box.height).toBeLessThanOrEqual(height - 300);
   expect(box.y + box.height).toBeGreaterThan(height - 340);
+});
+
+const violations = async (page: Page) =>
+  (
+    await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+  ).violations.flatMap((v) =>
+    v.nodes.map((n) => `${v.id}: ${n.target.join(' ')} ${n.failureSummary}`),
+  );
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`${theme}: passes an accessibility check`, async ({ page }) => {
+    await open(page, theme);
+    // The gallery is a catalogue, not a page of a game.
+    expect(await violations(page)).toEqual([]);
+    await page.getByRole('combobox', { name: 'Country' }).fill('a');
+    await settle(page);
+    expect(await violations(page)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Guess', exact: true }).click();
+    await settle(page);
+    expect(await violations(page)).toEqual([]);
+    for (const button of ['Help & About', 'Open stats']) {
+      await page.getByRole('button', { name: button }).click();
+      await settle(page);
+      expect(await violations(page)).toEqual([]);
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({ state: 'hidden' });
+    }
+  });
+}
+
+test('arrow keys scroll through the whole suggestion list', async ({
+  page,
+}) => {
+  await open(page, 'light');
+  const input = page.getByRole('combobox', { name: 'Country' });
+  await input.click();
+  await expect(input).toHaveAttribute('aria-expanded', 'true');
+  for (let i = 0; i < 20; i++) await input.press('ArrowDown');
+  await expect(page.getByRole('option', { selected: true })).toBeInViewport();
+});
+
+test('the first visit follows the system; a chosen theme wins', async ({
+  page,
+}) => {
+  const html = page.locator('html');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('./');
+  await expect(html).toHaveAttribute('data-mantine-color-scheme', 'dark');
+  await page.getByRole('button', { name: 'Toggle color scheme' }).click();
+  await expect(html).toHaveAttribute('data-mantine-color-scheme', 'light');
+  await page.reload();
+  await expect(html).toHaveAttribute('data-mantine-color-scheme', 'light');
 });

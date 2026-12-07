@@ -95,5 +95,8 @@ export function fuzzyCountryFilter({ options, search, limit }: any) {
     return allMatched;
   });
 
-  return filtered.slice(0, limit);
+  // A name or alias typed in full comes first: "UK" is not Ukraine.
+  const whole = normalize(qRaw);
+  const exact = (item: any) => (item.terms?.includes(whole) ? 0 : 1);
+  return filtered.sort((a: any, b: any) => exact(a) - exact(b)).slice(0, limit);
 }

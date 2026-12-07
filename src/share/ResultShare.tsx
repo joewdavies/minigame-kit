@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useGameConfig } from '../game/config';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { puzzleNumberFor, todayKeyLocal } from '../logic/daily';
 import { directionMap, type DirectionKey } from '../logic/geo';
 import type { GameResult, HistoryService } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
@@ -21,9 +22,9 @@ export function ResultShare({
   /** How near a stored guess was; the game's own rules. */
   measure: Measure;
 }) {
-  const { name, url, maxGuesses } = useGameConfig();
+  const { name, url, maxGuesses, firstPuzzle } = useGameConfig();
   const { userStats } = useUserStats(history, maxGuesses);
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const last = userStats?.lastGame;
 
   const text = useMemo(() => {
@@ -40,7 +41,7 @@ export function ResultShare({
 
     return buildShareText({
       name,
-      date: new Intl.DateTimeFormat(language).format(new Date()),
+      puzzle: puzzleNumberFor(firstPuzzle, last?.date ?? todayKeyLocal()),
       guessCount: last?.guessCount ?? maxGuesses,
       maxGuesses,
       percent: last?.result === 'won' ? 100 : Math.round(best),
@@ -49,7 +50,7 @@ export function ResultShare({
       lines,
       url,
     });
-  }, [last, userStats, language, t, name, url, maxGuesses, measure]);
+  }, [last, userStats, t, name, url, maxGuesses, firstPuzzle, measure]);
 
   return <ShareButton text={text} />;
 }

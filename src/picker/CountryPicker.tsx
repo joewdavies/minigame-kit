@@ -1,16 +1,17 @@
 import { ActionIcon, Autocomplete, Button, Flex, Tooltip } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconDice5Filled, IconSearch } from '@tabler/icons-react';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Country, getCountryName } from '../countries/countries';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { durations } from '../tokens';
+import { COUNTRY_ALIASES } from './aliases';
 import {
   animateDiceRoll,
   cleanupDiceRollTimer,
   DICE_ANIMATION_DURATION,
 } from './dice';
-import { fuzzyCountryFilter } from './filter';
+import { fuzzyCountryFilter, normalize } from './filter';
 import useFocusOnKey from './useFocusOnKey';
 
 export type CountryPickerProps = {
@@ -25,23 +26,24 @@ export type CountryPickerProps = {
   onRoll?: () => void;
 };
 
-// Put these near the top of the file (outside the component)
-const normalize = (s: string) =>
-  s
-    .normalize('NFD') // split accents
-    .replace(/[\u0300-\u036f]/g, '') // remove accents
-    .toLowerCase();
-
 function findCountryByName(
   countries: Country[],
   value: string,
   language: Parameters<typeof getCountryName>[1],
 ) {
   const normalized = normalize(value);
-  return countries.find((country) =>
-    [country.name, getCountryName(country, language)].some(
-      (name) => normalize(name) === normalized,
-    ),
+  // A real name wins over another country's alias.
+  return (
+    countries.find((country) =>
+      [country.name, getCountryName(country, language)].some(
+        (name) => normalize(name) === normalized,
+      ),
+    ) ??
+    countries.find((country) =>
+      COUNTRY_ALIASES[country.name]?.some(
+        (alias) => normalize(alias) === normalized,
+      ),
+    )
   );
 }
 
@@ -53,14 +55,6 @@ function localizedCountryName(
   const country = countries.find((item) => item.name === name);
   return country ? getCountryName(country, language) : name;
 }
-
-// Optional: aliases you want matched by typing (doesn't change what’s displayed/selected)
-const COUNTRY_ALIASES: Record<string, string[]> = {
-  Türkiye: ['Turkey', 'Turkiye', 'Republic of Türkiye'],
-  Czechia: ['Czech Republic', 'Cesko'],
-  Slovakia: ['Slovak Republic'],
-  // add more as you like…
-};
 
 export function CountryPicker({
   countries,
@@ -76,6 +70,13 @@ export function CountryPicker({
   const flickIntervalRef = useRef<number | null>(null);
   const flickTimeoutRef = useRef<number | null>(null);
   const { t, language } = useLanguage();
+  const [listOpen, setListOpen] = useState(false);
+
+  // Mantine says whether the list is open only in a data attribute, and
+  // overwrites an aria-expanded passed as a prop.
+  useEffect(() => {
+    autoCompleteRef.current?.setAttribute('aria-expanded', String(listOpen));
+  }, [listOpen]);
 
   const handleCountrySubmit = useCallback(() => {
     const trimmed = value.trim();
@@ -154,6 +155,8 @@ export function CountryPicker({
       value: displayName, // what gets inserted on select
       // Mantine drops extra fields (like keywords) from items that have no label
       label: displayName,
+      // whole names, so that typing one exactly puts it first
+      terms: [displayName, c.name, ...aliases].map(normalize),
       // a hidden searchable field with normalized name + aliases + code
       keywords: [displayName, c.name, ...aliases, c.code ?? '']
         .map(normalize)
@@ -309,6 +312,10 @@ export function CountryPicker({
         <Autocomplete
           data={autoItems}
           aria-label={t('Country')}
+          role="combobox"
+          aria-autocomplete="list"
+          onDropdownOpen={() => setListOpen(true)}
+          onDropdownClose={() => setListOpen(false)}
           placeholder={t('Select country')}
           radius="md"
           size="md"
@@ -317,7 +324,10 @@ export function CountryPicker({
           onChange={setValue}
           ref={autoCompleteRef}
           withScrollArea={false}
-          styles={{ dropdown: { maxHeight: 200, overflowY: 'auto' } }}
+          // The list itself scrolls, not the box around it: the list is what the
+          // combobox points at, so keyboard and screen reader users reach it.
+          // 190 + the box's padding and border keeps it 200px high.
+          styles={{ options: { maxHeight: 190, overflowY: 'auto' } }}
           flex={2}
           inputSize="md"
           leftSection={<IconSearch size={18} />}
