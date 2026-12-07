@@ -10,7 +10,7 @@
 
 /* soft halo behind the row */
 .correct-row::before {
-  content: "";
+  content: '';
   position: absolute;
   inset: -4px;
   border-radius: var(--mgk-radius-halo);
@@ -75,13 +75,13 @@
    Dark mode tuning
    ------------------------- */
 
-[data-mantine-color-scheme="dark"] .correct-cell {
+[data-mantine-color-scheme='dark'] .correct-cell {
   background: var(--mgk-correct-dark-fill);
   border-color: var(--mgk-correct-dark-border) !important;
   color: var(--mgk-correct-dark-text);
 }
 
-[data-mantine-color-scheme="dark"] .correct-row::before {
+[data-mantine-color-scheme='dark'] .correct-row::before {
   background: linear-gradient(
     135deg,
     var(--mgk-correct-halo-from),
@@ -95,7 +95,13 @@
 }
 
 @keyframes emoji-bounce {
-  0% { transform: scale(0.8); }
-  60% { transform: scale(1.2); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
 }

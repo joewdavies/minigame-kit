@@ -4,7 +4,7 @@ import { durations } from '../tokens';
 import { BASE_CELL_STYLE } from './grid';
 
 type Props = {
-  proximity: number;          // 0–100
+  proximity: number; // 0–100
   blocks?: number;
   durationMs?: number;
   onDone: () => void;
@@ -43,8 +43,13 @@ export function ProximityRevealBar({
   const visible = Math.round(progress * blocks);
 
   return (
-    <Flex w="100%" direction="column" gap={6} px={12} style={{ height: 30, justifyContent: 'center' }}>
-
+    <Flex
+      w="100%"
+      direction="column"
+      gap={6}
+      px={12}
+      style={{ height: 30, justifyContent: 'center' }}
+    >
       {/* Blocks */}
       <Flex h={25} gap={6} align="center">
         {Array.from({ length: blocks }).map((_, i) => {

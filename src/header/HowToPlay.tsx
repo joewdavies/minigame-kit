@@ -1,0 +1,63 @@
+import { Flex, Text } from '@mantine/core';
+import { GuessRow, type GuessView } from '../guesses/GuessRow';
+import { glyphs } from '../glyphs';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { directionMap, formatDistanceKm } from '../logic/geo';
+
+type Props = {
+  /** Sentences explaining the game, already translated. */
+  intro: string[];
+  /** A far guess, a closer one and the answer. */
+  examples: [GuessView, GuessView, GuessView];
+};
+
+/** The "How to play" part of Help & About. */
+export function HowToPlay({ intro, examples }: Props) {
+  const { t, language } = useLanguage();
+  const [first, second, answer] = examples;
+
+  return (
+    <Flex direction={'column'} gap={16}>
+      <Text fw={600}>{t('How to play')}</Text>
+      {intro.map((sentence) => (
+        <Text key={sentence} size="sm">
+          {sentence}
+        </Text>
+      ))}
+      <Text fw={500} size="sm">
+        {t('Examples:')}
+      </Text>
+      <Flex direction={'column'} gap={24}>
+        <GuessRow guess={first} />
+        <Text size="sm">
+          {t('Your guess')} {first.name} is{' '}
+          {formatDistanceKm(first.distanceKm, language)}
+          {t(
+            'km away from the target location, the target location is in the',
+          )}{' '}
+          {t(directionMap[first.direction])} {t('direction and you have')}{' '}
+          {Math.round(first.proximity)}
+          {t('% of proximity!')}
+        </Text>
+      </Flex>
+
+      <GuessRow guess={second} />
+      <Text size="sm">
+        {t('Your second guess')} <Text span fw={500} />
+        {second.name} {t('is getting closer!')}{' '}
+        {formatDistanceKm(second.distanceKm, language)}
+        {t('km away,')} {t(directionMap[second.direction])} {t('and')}{' '}
+        {Math.round(second.proximity)}%!
+      </Text>
+
+      <GuessRow guess={answer} />
+      <Text size="sm">
+        {t('Next guess,')}{' '}
+        <Text span fw={500}>
+          {answer.name}
+        </Text>
+        {t(`, it's the location to guess! Congrats! ${glyphs.correct}`)}
+      </Text>
+    </Flex>
+  );
+}

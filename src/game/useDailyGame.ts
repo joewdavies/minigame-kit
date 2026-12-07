@@ -73,7 +73,15 @@ export function useDailyGame({ answer, history, day }: Options) {
       userInterruptedReveal.current = true;
     };
     const onKeyDown = (event: KeyboardEvent) => {
-      const keys = ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '];
+      const keys = [
+        'ArrowDown',
+        'ArrowUp',
+        'PageDown',
+        'PageUp',
+        'Home',
+        'End',
+        ' ',
+      ];
       if (keys.includes(event.key)) interrupt();
     };
     window.addEventListener('wheel', interrupt, { passive: true });
@@ -134,7 +142,17 @@ export function useDailyGame({ answer, history, day }: Options) {
         guesses: guesses.filter(Boolean).slice(0, guessCount),
       }),
     );
-  }, [gameStatus, guessCount, guesses, answer.code, answer.name, upsert, history, today, finishedKey]);
+  }, [
+    gameStatus,
+    guessCount,
+    guesses,
+    answer.code,
+    answer.name,
+    upsert,
+    history,
+    today,
+    finishedKey,
+  ]);
 
   // A new puzzle at local midnight.
   useEffect(() => {

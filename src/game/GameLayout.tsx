@@ -47,9 +47,16 @@ export function GameLayout({ header, prompt, children }: Props) {
         <div className="christmas-snow" aria-hidden="true">
           <Snowfall
             snowflakeCount={45}
-            color={colorScheme === 'dark' ? colours.snowDark : colours.snowLight}
+            color={
+              colorScheme === 'dark' ? colours.snowDark : colours.snowLight
+            }
             radius={[0.5, 2]}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+            }}
           />
         </div>
       )}

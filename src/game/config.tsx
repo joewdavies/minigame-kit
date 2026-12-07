@@ -11,7 +11,12 @@ export type GameConfig = {
   url: string;
   repoUrl: string;
   /** Header icons, 28px high, for light and dark. */
-  logo: { light: string; dark: string };
+  logo: {
+    light: string;
+    dark: string;
+    /** Defaults to the kit's own picture. */
+    santaHat?: string;
+  };
 };
 
 export const GameConfigContext = createContext<GameConfig | undefined>(

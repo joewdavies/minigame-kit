@@ -5,7 +5,11 @@ import { useCallback, useEffect, useRef } from 'react';
 import { Country, getCountryName } from '../countries/countries';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { durations } from '../tokens';
-import { animateDiceRoll, cleanupDiceRollTimer, DICE_ANIMATION_DURATION } from './dice';
+import {
+  animateDiceRoll,
+  cleanupDiceRollTimer,
+  DICE_ANIMATION_DURATION,
+} from './dice';
 import { fuzzyCountryFilter } from './filter';
 import useFocusOnKey from './useFocusOnKey';
 
@@ -24,18 +28,28 @@ export type CountryPickerProps = {
 // Put these near the top of the file (outside the component)
 const normalize = (s: string) =>
   s
-    .normalize('NFD')                // split accents
+    .normalize('NFD') // split accents
     .replace(/[\u0300-\u036f]/g, '') // remove accents
     .toLowerCase();
 
-function findCountryByName(countries: Country[], value: string, language: Parameters<typeof getCountryName>[1]) {
+function findCountryByName(
+  countries: Country[],
+  value: string,
+  language: Parameters<typeof getCountryName>[1],
+) {
   const normalized = normalize(value);
   return countries.find((country) =>
-    [country.name, getCountryName(country, language)].some((name) => normalize(name) === normalized)
+    [country.name, getCountryName(country, language)].some(
+      (name) => normalize(name) === normalized,
+    ),
   );
 }
 
-function localizedCountryName(countries: Country[], name: string, language: Parameters<typeof getCountryName>[1]) {
+function localizedCountryName(
+  countries: Country[],
+  name: string,
+  language: Parameters<typeof getCountryName>[1],
+) {
   const country = countries.find((item) => item.name === name);
   return country ? getCountryName(country, language) : name;
 }
@@ -69,24 +83,23 @@ export function CountryPicker({
 
     if (!trimmed) {
       notifications.show({
-        color: "red",
-        title: t("No country selected"),
-        message: t("Please select a country"),
+        color: 'red',
+        title: t('No country selected'),
+        message: t('Please select a country'),
       });
       return;
     }
 
     if (!match) {
       notifications.show({
-        color: "red",
-        title: t("Country not found"),
-        message: t("Please select a valid country"),
+        color: 'red',
+        title: t('Country not found'),
+        message: t('Please select a valid country'),
       });
       return;
     }
 
     const selectedName = match.name; // always the canonical name
-
 
     if (guesses.includes(selectedName)) {
       notifications.show({
@@ -120,7 +133,6 @@ export function CountryPicker({
     };
   }, [value, countries, language, handleCountrySubmit, setValue]);
 
-
   useFocusOnKey('/', autoCompleteRef);
 
   function handleKeyboardOptionSubmit(newValue: string) {
@@ -139,7 +151,9 @@ export function CountryPicker({
       // Mantine drops extra fields (like keywords) from items that have no label
       label: displayName,
       // a hidden searchable field with normalized name + aliases + code
-      keywords: [displayName, c.name, ...aliases, c.code ?? ''].map(normalize).join(' '),
+      keywords: [displayName, c.name, ...aliases, c.code ?? '']
+        .map(normalize)
+        .join(' '),
     };
   });
 
@@ -155,7 +169,7 @@ export function CountryPicker({
 
   function handleRollClick() {
     // If button already animating, do nothing
-    if (diceRef.current?.dataset.rolling === "true") return;
+    if (diceRef.current?.dataset.rolling === 'true') return;
 
     // trigger the visual roll animation you already have
     animateDiceRoll(diceRef.current);
@@ -166,9 +180,9 @@ export function CountryPicker({
 
     if (remaining.length === 0) {
       notifications.show({
-        color: "yellow",
-        title: t("No countries left"),
-        message: t("You have guessed everything!"),
+        color: 'yellow',
+        title: t('No countries left'),
+        message: t('You have guessed everything!'),
       });
       return;
     }
@@ -179,9 +193,9 @@ export function CountryPicker({
 
     // Respect reduced-motion: avoid flicking if user prefers reduced motion
     const prefersReduced =
-      typeof window !== "undefined" &&
+      typeof window !== 'undefined' &&
       window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // clear any previous flicking
     if (flickIntervalRef.current) {
@@ -229,10 +243,10 @@ export function CountryPicker({
         }, 0);
 
         notifications.show({
-          position: "top-center",
-          color: "blue",
-          title: t("You rolled the dice!"),
-          message: `${t("selection set to:")} ${localizedCountryName(countries, finalPick, language)}`,
+          position: 'top-center',
+          color: 'blue',
+          title: t('You rolled the dice!'),
+          message: `${t('selection set to:')} ${localizedCountryName(countries, finalPick, language)}`,
           autoClose: durations.diceToast,
         });
 
@@ -251,10 +265,10 @@ export function CountryPicker({
       }, 0);
 
       notifications.show({
-        position: "top-center",
-        color: "blue",
-        title: t("You rolled the dice!"),
-        message: `${t("selection set to:")} ${localizedCountryName(countries, finalPick, language)}`,
+        position: 'top-center',
+        color: 'blue',
+        title: t('You rolled the dice!'),
+        message: `${t('selection set to:')} ${localizedCountryName(countries, finalPick, language)}`,
         autoClose: durations.diceToast,
       });
 
@@ -283,11 +297,17 @@ export function CountryPicker({
 
   return (
     <>
-      <Flex gap={10} align={'center'} justify={'center'} direction={'row'} w={'100%'}>
+      <Flex
+        gap={10}
+        align={'center'}
+        justify={'center'}
+        direction={'row'}
+        w={'100%'}
+      >
         <Autocomplete
           data={autoItems}
-          aria-label={t("Country")}
-          placeholder={t("Select country")}
+          aria-label={t('Country')}
+          placeholder={t('Select country')}
           radius="md"
           size="md"
           onOptionSubmit={handleKeyboardOptionSubmit}
@@ -303,19 +323,19 @@ export function CountryPicker({
           filter={fuzzyCountryFilter}
           // (Optional) show more hits
           limit={200}
-          rightSectionWidth={44}                       // reserve space for the dice icon
+          rightSectionWidth={44} // reserve space for the dice icon
           rightSection={
-            <Tooltip label={t("Roll suggestion")} withArrow openDelay={100}>
+            <Tooltip label={t('Roll suggestion')} withArrow openDelay={100}>
               <ActionIcon
                 size="lg"
                 variant="outline"
                 onClick={handleRollClick}
                 ref={diceRef}
-                aria-label={t("Roll suggestion")}
-                title={t("Roll suggestion")}
+                aria-label={t('Roll suggestion')}
+                title={t('Roll suggestion')}
                 tabIndex={0}
                 style={{
-                  border: 'none'
+                  border: 'none',
                 }}
                 onMouseDown={(e) => e.preventDefault()} // prevent input blur on click
               >
@@ -334,7 +354,6 @@ export function CountryPicker({
           {t('Guess')}
         </Button>
       </Flex>
-
     </>
   );
 }

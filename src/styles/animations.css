@@ -110,3 +110,28 @@
     transform: translate(calc(-50% + var(--x)), var(--y)) scale(1);
   }
 }
+
+/* A clue row arriving. */
+.mgk-enter {
+  animation: mgk-enter var(--mgk-duration-enter) ease-out both;
+}
+
+.mgk-enter.new-clue {
+  animation:
+    mgk-enter var(--mgk-duration-enter) ease-out both,
+    mgk-pulse var(--mgk-duration-pulse) var(--mgk-ease-pulse) forwards;
+}
+
+@keyframes mgk-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mgk-enter,
+  .mgk-enter.new-clue {
+    animation: none;
+  }
+}

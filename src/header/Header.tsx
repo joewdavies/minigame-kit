@@ -1,5 +1,6 @@
 import { ActionIcon, Box, Flex, Menu, Tooltip } from '@mantine/core';
 import { IconLanguage } from '@tabler/icons-react';
+import { useGameConfig } from '../game/config';
 import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { Logo } from './Logo';
@@ -22,11 +23,12 @@ type Props = {
 /** Help, stats · logo · language, theme. No other items. */
 export function Header({ help, stats }: Props) {
   const { language, setLanguage, t } = useLanguage();
+  const { id } = useGameConfig();
 
   return (
     <Box
       w="100%"
-      className="mgk-navbar"
+      className={`mgk-navbar ${id}-navbar`}
       style={{
         display: 'grid',
         gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',

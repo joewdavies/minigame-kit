@@ -20,7 +20,7 @@ export function getRhumbBearing(a: Coord, b: Coord): number {
   const φ2 = toRad(b.latitude);
   let Δλ = toRad(b.longitude - a.longitude);
   const Δψ = Math.log(
-    Math.tan(Math.PI / 4 + φ2 / 2) / Math.tan(Math.PI / 4 + φ1 / 2)
+    Math.tan(Math.PI / 4 + φ2 / 2) / Math.tan(Math.PI / 4 + φ1 / 2),
   );
 
   // handle crossing the anti-meridian
@@ -33,26 +33,38 @@ export function getRhumbBearing(a: Coord, b: Coord): number {
 }
 
 // Use rhumb bearing for your compass bucket
-export function getCompassDirection(
-  a: Coord,
-  b: Coord,
-  points: 8 | 16 = 8
-) {
+export function getCompassDirection(a: Coord, b: Coord, points: 8 | 16 = 8) {
   const bearing = getRhumbBearing(a, b); // rhumb: the intuitive compass direction
 
   const dirs8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
-  const dirs16 = ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE', 'SE', 'SSE', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'] as const;
+  const dirs16 = [
+    'N',
+    'NNE',
+    'NE',
+    'ENE',
+    'E',
+    'ESE',
+    'SE',
+    'SSE',
+    'S',
+    'SSW',
+    'SW',
+    'WSW',
+    'W',
+    'WNW',
+    'NW',
+    'NNW',
+  ] as const;
 
-  return (points === 16
+  return points === 16
     ? dirs16[Math.round(bearing / 22.5) % 16]
-    : dirs8[Math.round(bearing / 45) % 8]
-  );
+    : dirs8[Math.round(bearing / 45) % 8];
 }
 
 export function sharesLandBorder(
   guessCode: string,
   targetCode: string,
-  stats: BorderDataset
+  stats: BorderDataset,
 ) {
   const getBorders = (code: string): string[] => {
     const country = Reflect.get(stats, code);
@@ -73,7 +85,7 @@ export function sharesLandBorder(
 export function getGuessFeedback(
   guess: CountryLocation,
   target: CountryLocation,
-  stats: BorderDataset
+  stats: BorderDataset,
 ) {
   const isCorrect = guess.code === target.code;
   const isBordering = sharesLandBorder(guess.code, target.code, stats);
@@ -85,10 +97,10 @@ export function getGuessFeedback(
           convertDistance(
             getDistance(
               { latitude: guess.latitude, longitude: guess.longitude },
-              { latitude: target.latitude, longitude: target.longitude }
+              { latitude: target.latitude, longitude: target.longitude },
             ),
-            'km'
-          )
+            'km',
+          ),
         );
   const proximity = isCorrect
     ? 100

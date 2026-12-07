@@ -4,9 +4,7 @@ import { useLanguage } from '../i18n/LanguageProvider';
 
 /** 1 December to 6 January. */
 export function isChristmas(now = new Date()): boolean {
-  return (
-    now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6)
-  );
+  return now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
 }
 
 type ChristmasContextValue = {

@@ -23,6 +23,9 @@ export { GuessList, type GuessSlot } from './guesses/GuessList';
 export { GuessRow, type GuessView } from './guesses/GuessRow';
 export { ProximityRevealBar } from './guesses/ProximityRevealBar';
 export { ClueCard } from './clues/ClueCard';
+export { ClueRow } from './clues/ClueRow';
+export { HowToPlay } from './header/HowToPlay';
+export { ResultShare, type Measure } from './share/ResultShare';
 
 export { AnswerCard, GameResultSection } from './result/GameResult';
 export { ShareButton } from './share/ShareButton';

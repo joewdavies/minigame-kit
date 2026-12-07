@@ -36,7 +36,7 @@ export function Logo() {
       </Title>
       {christmas && (
         <Image
-          src={santaHat}
+          src={logo.santaHat ?? santaHat}
           alt=""
           aria-hidden="true"
           width={25}

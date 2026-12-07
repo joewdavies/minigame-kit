@@ -21,4 +21,7 @@ export const durations = {
 export const colours = {
   snowDark: '#ffffffbb',
   snowLight: '#56789a99',
+  /** The statistics world map. */
+  mapWon: '#4caf50',
+  mapOther: '#e0e0e0',
 };

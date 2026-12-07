@@ -16,7 +16,7 @@ export const ABBREV_EXPANSIONS: Record<string, string> = {
 
 function levenshtein(a: string, b: string) {
   const dp = Array.from({ length: a.length + 1 }, () =>
-    Array(b.length + 1).fill(0)
+    Array(b.length + 1).fill(0),
   );
   for (let i = 0; i <= a.length; i++) dp[i][0] = i;
   for (let j = 0; j <= b.length; j++) dp[0][j] = j;
@@ -48,8 +48,10 @@ function tokenMatches(queryToken: string, targetTokens: string[]): boolean {
   // small fuzzy tolerance for short tokens
   if (queryToken.length <= 3) {
     if (
-      targetTokens.some((t) =>
-        levenshtein(queryToken, t.slice(0, Math.max(queryToken.length, 3))) <= 1
+      targetTokens.some(
+        (t) =>
+          levenshtein(queryToken, t.slice(0, Math.max(queryToken.length, 3))) <=
+          1,
       )
     ) {
       return true;
@@ -65,19 +67,18 @@ export function fuzzyCountryFilter({ options, search, limit }: any) {
   if (!qRaw) return options.slice(0, limit);
 
   // split query into tokens, normalize each
-  const qTokens = qRaw
-    .split(/\s+/)
-    .map(normalize)
-    .filter(Boolean);
+  const qTokens = qRaw.split(/\s+/).map(normalize).filter(Boolean);
 
   // build expanded candidates for each token (token + expansion if present)
-  const qTokenCandidates: string[][] = qTokens.map((t:any) =>
-    ABBREV_EXPANSIONS[t] ? [t, ABBREV_EXPANSIONS[t]] : [t]
+  const qTokenCandidates: string[][] = qTokens.map((t: any) =>
+    ABBREV_EXPANSIONS[t] ? [t, ABBREV_EXPANSIONS[t]] : [t],
   );
 
   const filtered = options.filter((item: any) => {
     const nameTokens = normalize(item.value).split(/\s+/).filter(Boolean);
-    const keywordTokens = normalize(item.keywords || '').split(/\s+/).filter(Boolean);
+    const keywordTokens = normalize(item.keywords || '')
+      .split(/\s+/)
+      .filter(Boolean);
 
     // aggregate all searchable tokens
     const targetTokens = Array.from(new Set([...nameTokens, ...keywordTokens]));
@@ -85,7 +86,9 @@ export function fuzzyCountryFilter({ options, search, limit }: any) {
     // require that every query token has at least one match in the target tokens
     const allMatched = qTokenCandidates.every((candidatesForToken) =>
       // a token's candidate matches if any candidate matches any target token
-      candidatesForToken.some((candidate) => tokenMatches(candidate, targetTokens))
+      candidatesForToken.some((candidate) =>
+        tokenMatches(candidate, targetTokens),
+      ),
     );
 
     return allMatched;

@@ -3,17 +3,16 @@
   "version": "0.1.0",
   "description": "The shared interface and game logic of Joe W Davies' daily minigames, with Statle as the reference.",
   "license": "Apache-2.0",
-  "type": "module",
   "repository": "github:joewdavies/minigame-kit",
   "exports": {
     ".": "./src/index.ts",
     "./styles.css": "./src/styles/index.css",
     "./tokens.css": "./src/styles/tokens.css",
-    "./playwright": "./testing/playwright.js",
+    "./playwright": "./testing/playwright.mjs",
     "./package.json": "./package.json"
   },
   "bin": {
-    "minigame-check": "bin/check.js"
+    "minigame-check": "bin/check.mjs"
   },
   "files": [
     "src",
@@ -28,7 +27,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "check:tokens": "node bin/check.js src gallery template/src",
+    "check:tokens": "node bin/check.mjs src gallery template/src",
     "test:visual": "npm run build && playwright test"
   },
   "dependencies": {

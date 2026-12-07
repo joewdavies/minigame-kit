@@ -1,4 +1,4 @@
-import { useEffect, RefObject } from "react";
+import { useEffect, RefObject } from 'react';
 
 const useFocusOnKey = (key: string, inputRef: RefObject<HTMLInputElement>) => {
   useEffect(() => {
@@ -9,10 +9,10 @@ const useFocusOnKey = (key: string, inputRef: RefObject<HTMLInputElement>) => {
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [key, inputRef]);
 };

@@ -1,5 +1,12 @@
 import { useState } from 'react';
-import { Button, Tooltip, Modal, Textarea, CopyButton, Group } from '@mantine/core';
+import {
+  Button,
+  Tooltip,
+  Modal,
+  Textarea,
+  CopyButton,
+  Group,
+} from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconShare3, IconClipboard, IconCheck } from '@tabler/icons-react';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -54,16 +61,16 @@ export function ShareButton({ text }: { text: string }) {
 
   return (
     <>
-      <Tooltip label={t("Share or copy result")} withArrow>
+      <Tooltip label={t('Share or copy result')} withArrow>
         <Button onClick={share} leftSection={<IconShare3 size={18} />}>
-          {t("Share result")}
+          {t('Share result')}
         </Button>
       </Tooltip>
 
       <Modal
         opened={modalOpen}
         onClose={() => setModalOpen(false)}
-        title={t("Copy your result")}
+        title={t('Copy your result')}
         size="md"
         centered
       >
@@ -77,7 +84,9 @@ export function ShareButton({ text }: { text: string }) {
         />
         <Group justify="space-between" mt="sm">
           <div style={{ fontSize: 12, opacity: 0.7 }}>
-            {t("Tip: Select and press Ctrl/Cmd+C if the Copy button doesn’t work.")}
+            {t(
+              'Tip: Select and press Ctrl/Cmd+C if the Copy button doesn’t work.',
+            )}
           </div>
           <CopyButton value={text} timeout={durations.copied}>
             {({ copied, copy }) => (
@@ -87,7 +96,9 @@ export function ShareButton({ text }: { text: string }) {
                   showCopiedToast();
                 }}
                 variant="light"
-                leftSection={copied ? <IconCheck size={16} /> : <IconClipboard size={16} />}
+                leftSection={
+                  copied ? <IconCheck size={16} /> : <IconClipboard size={16} />
+                }
               >
                 {copied ? t('Copied') : t('Copy')}
               </Button>
