@@ -1,0 +1,81 @@
+import { Box, Text, useMantineColorScheme } from '@mantine/core';
+import { glyphs } from '../glyphs';
+import { useLanguage } from '../i18n/LanguageProvider';
+import {
+  directionMap,
+  formatDistanceKm,
+  type DirectionKey,
+} from '../logic/geo';
+import { BASE_CELL_STYLE, GUESS_GRID } from './grid';
+
+/** What one guess shows. The game decides how the numbers are worked out. */
+export type GuessView = {
+  /** Country name in the player's language. */
+  name: string;
+  distanceKm: number;
+  /** 0 to 100. */
+  proximity: number;
+  direction: DirectionKey;
+  correct: boolean;
+};
+
+/** The distance, direction and proximity of one guess. */
+export function GuessRow({ guess }: { guess: GuessView }) {
+  const { colorScheme } = useMantineColorScheme();
+  const { t, language } = useLanguage();
+  const { name, distanceKm, proximity, direction, correct } = guess;
+
+  const border =
+    colorScheme === 'dark'
+      ? 'var(--mantine-color-dark-4)'
+      : 'var(--mantine-color-gray-2)';
+
+  const cellStyle = {
+    ...BASE_CELL_STYLE,
+    border: `1px solid ${border}`,
+    background: 'transparent',
+    fontWeight: 600,
+    whiteSpace: 'nowrap' as const,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  };
+  const cell = correct ? 'guess-cell correct-cell' : 'guess-cell';
+
+  return (
+    <Box
+      w="100%"
+      className={correct ? 'guess-row correct-row' : 'guess-row'}
+      style={{
+        display: 'grid',
+        gridTemplateColumns: GUESS_GRID,
+        columnGap: 0,
+        boxSizing: 'border-box',
+        minWidth: 0,
+      }}
+    >
+      <Box style={cellStyle} className={cell}>
+        <Text size="sm" truncate>
+          {name}
+        </Text>
+      </Box>
+
+      <Box style={cellStyle} className={cell}>
+        <Text size="sm">{formatDistanceKm(distanceKm, language)}km</Text>
+      </Box>
+
+      <Box style={cellStyle} className={cell}>
+        <Text size="sm">
+          {correct
+            ? glyphs.correct
+            : directionMap[direction]
+              ? t(directionMap[direction])
+              : glyphs.unknownDirection}
+        </Text>
+      </Box>
+
+      <Box style={cellStyle} className={cell}>
+        <Text size="sm">{Math.round(proximity)}%</Text>
+      </Box>
+    </Box>
+  );
+}

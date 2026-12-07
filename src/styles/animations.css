@@ -1,0 +1,112 @@
+/* A new clue draws the eye once. */
+.new-clue,
+.new-guess {
+  position: relative;
+  animation: mgk-pulse var(--mgk-duration-pulse) var(--mgk-ease-pulse) forwards;
+}
+
+@keyframes mgk-pulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--mgk-pulse-ring);
+    transform: scale(1.02);
+    background-color: var(--mgk-pulse-fill);
+  }
+  40% {
+    box-shadow: 0 0 10px 4px var(--mgk-pulse-glow);
+  }
+  100% {
+    box-shadow: 0 0 0 0 var(--mgk-pulse-end);
+    transform: scale(1);
+    background-color: transparent;
+  }
+}
+
+/* The dice button. */
+.dice-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 20ms ease; /* token-ok: below one frame */
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.dice-wrapper.rolling {
+  animation: dice-roll var(--roll-duration, var(--mgk-duration-dice))
+    var(--mgk-ease-dice) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-wrapper.rolling {
+    animation: none;
+    transform: rotateZ(10deg);
+  }
+}
+
+/* Christmas win: flakes instead of confetti. */
+.christmas-celebration {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  z-index: var(--mgk-z-celebration);
+  pointer-events: none;
+}
+
+.christmas-celebration span {
+  position: absolute;
+  color: var(--mgk-christmas-flake);
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: festive-snowflake var(--mgk-duration-festive) ease-out forwards;
+}
+
+.christmas-celebration span:nth-child(1) {
+  --x: -120px;
+  --y: 45px;
+}
+.christmas-celebration span:nth-child(2) {
+  --x: -85px;
+  --y: 85px;
+}
+.christmas-celebration span:nth-child(3) {
+  --x: -45px;
+  --y: 40px;
+}
+.christmas-celebration span:nth-child(4) {
+  --x: 0px;
+  --y: 90px;
+}
+.christmas-celebration span:nth-child(5) {
+  --x: 45px;
+  --y: 40px;
+}
+.christmas-celebration span:nth-child(6) {
+  --x: 85px;
+  --y: 85px;
+}
+.christmas-celebration span:nth-child(7) {
+  --x: 120px;
+  --y: 45px;
+}
+
+@keyframes festive-snowflake {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), var(--y)) scale(1);
+  }
+}

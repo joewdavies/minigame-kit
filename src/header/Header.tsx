@@ -1,0 +1,71 @@
+import { ActionIcon, Box, Flex, Menu, Tooltip } from '@mantine/core';
+import { IconLanguage } from '@tabler/icons-react';
+import { glyphs } from '../glyphs';
+import { useLanguage } from '../i18n/LanguageProvider';
+import { Logo } from './Logo';
+import { ModeToggle } from './ModeToggle';
+
+const languages = [
+  { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+  { code: 'fr', label: 'Français' },
+  { code: 'de', label: 'Deutsch' },
+] as const;
+
+type Props = {
+  /** The Help & About button and modal. */
+  help: React.ReactNode;
+  /** The statistics button and modal. */
+  stats: React.ReactNode;
+};
+
+/** Help, stats · logo · language, theme. No other items. */
+export function Header({ help, stats }: Props) {
+  const { language, setLanguage, t } = useLanguage();
+
+  return (
+    <Box
+      w="100%"
+      className="mgk-navbar"
+      style={{
+        display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)',
+        alignItems: 'center',
+      }}
+    >
+      <Flex gap={8} justify="flex-start">
+        {help}
+        {stats}
+      </Flex>
+      <Logo />
+      <Flex gap={8} justify="flex-end">
+        <Menu position="bottom-end" withinPortal>
+          <Menu.Target>
+            <Tooltip label={t('Change language')} withArrow>
+              <ActionIcon
+                size="lg"
+                variant="default"
+                aria-label={t('Change language')}
+              >
+                <IconLanguage stroke={1.5} />
+              </ActionIcon>
+            </Tooltip>
+          </Menu.Target>
+          <Menu.Dropdown>
+            {languages.map(({ code, label }) => (
+              <Menu.Item
+                key={code}
+                onClick={() => setLanguage(code)}
+                rightSection={language === code ? glyphs.selected : null}
+                aria-current={language === code ? 'true' : undefined}
+              >
+                {label}
+              </Menu.Item>
+            ))}
+          </Menu.Dropdown>
+        </Menu>
+        <ModeToggle />
+      </Flex>
+    </Box>
+  );
+}

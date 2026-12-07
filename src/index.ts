@@ -1,0 +1,67 @@
+// The public surface of the kit. See DESIGN.md.
+export { GameProviders } from './GameProviders';
+export {
+  GameConfigContext,
+  useGameConfig,
+  type GameConfig,
+} from './game/config';
+export { GameLayout } from './game/GameLayout';
+export { GameStatus } from './game/status';
+export { useDailyGame } from './game/useDailyGame';
+
+export { Header } from './header/Header';
+export { HelpAbout } from './header/HelpAbout';
+export { Logo } from './header/Logo';
+export { ModeToggle } from './header/ModeToggle';
+
+export { CountryPicker, type CountryPickerProps } from './picker/CountryPicker';
+export { fuzzyCountryFilter, normalize } from './picker/filter';
+export * from './picker/dice';
+export { default as useFocusOnKey } from './picker/useFocusOnKey';
+
+export { GuessList, type GuessSlot } from './guesses/GuessList';
+export { GuessRow, type GuessView } from './guesses/GuessRow';
+export { ProximityRevealBar } from './guesses/ProximityRevealBar';
+export { ClueCard } from './clues/ClueCard';
+
+export { AnswerCard, GameResultSection } from './result/GameResult';
+export { ShareButton } from './share/ShareButton';
+export {
+  attemptLine,
+  buildShareText,
+  proximityBar,
+  type ShareTextInput,
+} from './share/shareText';
+
+export { StatsModal } from './stats/StatsModal';
+export { WorldMap } from './stats/WorldMap';
+
+export { LanguageProvider, useLanguage } from './i18n/LanguageProvider';
+export type { Language, Translations } from './i18n/types';
+export {
+  ChristmasProvider,
+  isChristmas,
+  useChristmas,
+} from './christmas/ChristmasProvider';
+
+export {
+  countries,
+  countriesMap,
+  getCountryName,
+  type Country,
+} from './countries/countries';
+export { getFlagURL } from './countries/flags';
+
+export * from './logic/daily';
+export * from './logic/geo';
+export * from './logic/rng';
+export {
+  createHistoryService,
+  InvalidStatsBackupError,
+  type GameResult,
+  type HistoryService,
+} from './logic/history';
+export { useUserStats } from './logic/useUserStats';
+
+export { colours, durations } from './tokens';
+export { directionArrows, glyphs } from './glyphs';

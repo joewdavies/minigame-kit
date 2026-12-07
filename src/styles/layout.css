@@ -1,0 +1,37 @@
+#root {
+  max-width: var(--mgk-width);
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+}
+
+.mgk-navbar img {
+  width: auto;
+}
+
+.christmas-mode > .mantine-Card-root {
+  border-color: var(--mgk-christmas-border);
+}
+
+.christmas-mode .christmas-greeting {
+  color: var(--mgk-christmas-text);
+}
+
+.christmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: var(--mgk-z-snow);
+  pointer-events: none;
+}
+
+/* Clue rows: icons sized with the text, so the row does not grow. */
+.mantine-Group-root > svg,
+.mantine-Group-root > span > svg {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: middle;
+  display: inline-block;
+}

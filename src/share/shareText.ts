@@ -1,0 +1,43 @@
+/** Statle's share format. Emoji are allowed here. */
+const clamp = (n: number) => Math.max(0, Math.min(100, n));
+
+/** Five squares, one per 20% of proximity. */
+export function proximityBar(proximity: number): string {
+  const greens = Math.round(clamp(proximity) / 20);
+  return '🟩'.repeat(greens) + '⬜'.repeat(5 - greens);
+}
+
+/** A guess line: the winning one is all green, others point at the answer. */
+export function attemptLine(
+  proximity: number,
+  arrow: string | undefined,
+  won: boolean,
+): string {
+  return won ? '🟩🟩🟩🟩🟩🎉' : proximityBar(proximity) + (arrow ?? '🧭');
+}
+
+export type ShareTextInput = {
+  /** Game name. */
+  name: string;
+  /** Already formatted for the player's language. */
+  date: string;
+  guessCount: number;
+  maxGuesses: number;
+  /** Best proximity; 100 if won. */
+  percent: number;
+  streakLabel: string;
+  streak: number;
+  lines: string[];
+  url: string;
+};
+
+export function buildShareText(input: ShareTextInput): string {
+  const tries = `${Math.max(1, input.guessCount)}/${input.maxGuesses}`;
+  return [
+    `${input.name} (${input.date}) ${tries} (${input.percent}%)`,
+    `🔥 ${input.streakLabel}: ${input.streak}`,
+    ...input.lines,
+    '',
+    input.url,
+  ].join('\n');
+}
