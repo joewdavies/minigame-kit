@@ -24,7 +24,7 @@ export function WorldMap({ correctCodes }: { correctCodes: string[] }) {
       // Convert TopoJSON → GeoJSON
       const worldGeoJSON: any = feature(
         worldTopoJSON as any,
-        (worldTopoJSON as any).objects.CNTR_RG_60M_2024_4326,
+        (worldTopoJSON as any).objects.countries,
       );
 
       // Remove Antarctica (ISO = "AQ")

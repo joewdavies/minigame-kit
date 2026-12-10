@@ -1,0 +1,23 @@
+{
+  "name": "My game",
+  "short_name": "My game",
+  "description": "A daily country guessing game.",
+  "start_url": "/my-game/",
+  "scope": "/my-game/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#006E5C",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/my-game/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/my-game/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

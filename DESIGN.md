@@ -308,6 +308,17 @@ all four. Short, plain, friendly; sentence case.
 - [ ] An axe check (WCAG 2.1 AA) passes with no rule switched off, in light and
       dark. It cannot judge text over a gradient or picture: check that by hand.
 
+## Borders
+
+Every game draws Natural Earth's German point of view
+(`ne_10m_admin_0_countries_deu`, public domain): Crimea in Ukraine, Cyprus
+whole, Western Sahara apart from Morocco, Kosovo and Taiwan present. Country
+codes are ISO 3166-1 alpha-2, with `EL` for Greece. The statistics world map and
+Statle's globe share `src/stats/world-topo.json`, built by
+`npm run build:world-topo`. GISCO is not used: it has no Kosovo or Taiwan, its
+disputed areas are separate features (K2 falls outside Pakistan), and its terms
+are non-commercial.
+
 ## New-game checklist
 
 A game **may** customise:
@@ -330,7 +341,8 @@ To start:
 - [ ] Replace the game area and the way the daily answer is chosen.
 - [ ] Keep the 360×640 test passing with the real game area.
 - [ ] Add the game's words in four languages.
-- [ ] Update `index.html` (title, description, Open Graph, JSON-LD) and icons.
+- [ ] Edit `game.json` and run `npm run icons` for the icons, manifest and social
+      images. Update `index.html` (title, description, Open Graph, JSON-LD).
 - [ ] Fix a test day, then record screenshots with `npm run test:visual --
 --update-snapshots`.
 - [ ] Turn on GitHub Pages with "GitHub Actions" as its source.

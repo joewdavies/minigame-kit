@@ -1,0 +1,7 @@
+{
+  "name": "My game",
+  "tagline": "Guess the country!",
+  "description": "A daily country guessing game.",
+  "id": "my-game",
+  "icon": "IconWorld"
+}
