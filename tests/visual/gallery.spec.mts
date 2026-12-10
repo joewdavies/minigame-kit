@@ -217,7 +217,7 @@ test("more games: each shows today's state, those not played first", async ({
     [`statle:daily:${LATER}:finished`]: 'won',
   });
   const links = section.getByRole('link');
-  await expect(links).toHaveText(['Play', 'Done ✓']);
+  await expect(links).toHaveText(['Play', 'Play', 'Done ✓']);
   await expect(links.first()).toHaveAccessibleName('Play: Trainle');
   await expect(links.first()).toHaveAttribute('href', '/trainle/');
 
@@ -226,7 +226,7 @@ test("more games: each shows today's state, those not played first", async ({
     localStorage.setItem(`trainle:daily:${day}:state`, '{"guessCount":1}');
     window.dispatchEvent(new PageTransitionEvent('pageshow'));
   }, LATER);
-  await expect(links).toHaveText(['Continue', 'Done ✓']);
+  await expect(links).toHaveText(['Play', 'Continue', 'Done ✓']);
 });
 
 test('more games: the list comes from games.json', async ({ page }) => {
