@@ -179,6 +179,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Your wins will appear here.': 'Tus victorias aparecerán aquí.',
     and: 'y',
     'direction and you have': 'y tienes un',
+    'Direction to the target:': 'Dirección al objetivo:',
     'is getting closer!': '¡se está acercando!',
     'km away from the target location, the target location is in the':
       'km del objetivo, el objetivo está en dirección',
@@ -321,6 +322,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Your wins will appear here.': 'Vos victoires apparaîtront ici.',
     and: 'et',
     'direction and you have': 'et votre proximité est de',
+    'Direction to the target:': 'Direction de la cible :',
     'is getting closer!': 'se rapproche !',
     'km away from the target location, the target location is in the':
       'km de la cible, qui se trouve au',
@@ -464,6 +466,7 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Your wins will appear here.': 'Deine Siege erscheinen hier.',
     and: 'und',
     'direction and you have': 'und deine Nähe beträgt',
+    'Direction to the target:': 'Richtung zum Ziel:',
     'is getting closer!': 'kommt näher!',
     'km away from the target location, the target location is in the':
       ' km vom Ziel entfernt; das Ziel liegt im',

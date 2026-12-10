@@ -10,10 +10,12 @@ type Props = {
   intro: string[];
   /** A far guess, a closer one and the answer. */
   examples: [GuessView, GuessView, GuessView];
+  /** For a game that shows only the direction of each guess. */
+  directionOnly?: boolean;
 };
 
 /** The "How to play" part of Help & About. */
-export function HowToPlay({ intro, examples }: Props) {
+export function HowToPlay({ intro, examples, directionOnly = false }: Props) {
   const { t, language } = useLanguage();
   const [first, second, answer] = examples;
 
@@ -28,30 +30,49 @@ export function HowToPlay({ intro, examples }: Props) {
       <Text fw={500} size="sm">
         {t('Examples:')}
       </Text>
-      <Flex direction={'column'} gap={24}>
-        <GuessRow guess={first} />
-        <Text size="sm">
-          {t('Your guess')} {first.name} is{' '}
-          {formatDistanceKm(first.distanceKm, language)}
-          {t(
-            'km away from the target location, the target location is in the',
-          )}{' '}
-          <DirectionArrow direction={first.direction} inline />{' '}
-          {t('direction and you have')} {Math.round(first.proximity)}
-          {t('% of proximity!')}
-        </Text>
-      </Flex>
+      {directionOnly ? (
+        <>
+          <GuessRow guess={first} directionOnly />
+          <Text size="sm">
+            {t('Your guess')} {first.name}. {t('Direction to the target:')}{' '}
+            <DirectionArrow direction={first.direction} inline />
+          </Text>
+          <GuessRow guess={second} directionOnly />
+          <Text size="sm">
+            {t('Your second guess')} {second.name}.{' '}
+            {t('Direction to the target:')}{' '}
+            <DirectionArrow direction={second.direction} inline />
+          </Text>
+        </>
+      ) : (
+        <>
+          <Flex direction={'column'} gap={24}>
+            <GuessRow guess={first} />
+            <Text size="sm">
+              {t('Your guess')} {first.name} is{' '}
+              {formatDistanceKm(first.distanceKm, language)}
+              {t(
+                'km away from the target location, the target location is in the',
+              )}{' '}
+              <DirectionArrow direction={first.direction} inline />{' '}
+              {t('direction and you have')} {Math.round(first.proximity)}
+              {t('% of proximity!')}
+            </Text>
+          </Flex>
 
-      <GuessRow guess={second} />
-      <Text size="sm">
-        {t('Your second guess')} <Text span fw={500} />
-        {second.name} {t('is getting closer!')}{' '}
-        {formatDistanceKm(second.distanceKm, language)}
-        {t('km away,')} <DirectionArrow direction={second.direction} inline />{' '}
-        {t('and')} {Math.round(second.proximity)}%!
-      </Text>
+          <GuessRow guess={second} />
+          <Text size="sm">
+            {t('Your second guess')} <Text span fw={500} />
+            {second.name} {t('is getting closer!')}{' '}
+            {formatDistanceKm(second.distanceKm, language)}
+            {t('km away,')}{' '}
+            <DirectionArrow direction={second.direction} inline /> {t('and')}{' '}
+            {Math.round(second.proximity)}%!
+          </Text>
+        </>
+      )}
 
-      <GuessRow guess={answer} />
+      <GuessRow guess={answer} directionOnly={directionOnly} />
       <Text size="sm">
         {t('Next guess,')}{' '}
         <Text span fw={500}>

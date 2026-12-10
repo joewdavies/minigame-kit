@@ -121,7 +121,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | `@joewdavies/minigame-kit/world-map`   | The map alone; loaded only when statistics open, so not in the main export               |
 | `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                              |
 | `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                               |
-| `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details               |
+| `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone |
 | `GameResultSection`, `AnswerCard`      | Celebration; one result card (flag, heading, score, answer, Wikipedia), Share, countdown |
 | `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                                |
 | `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight                              |

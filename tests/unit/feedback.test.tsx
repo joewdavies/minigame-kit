@@ -181,3 +181,30 @@ test('a guess is announced once its reveal ends', () => {
     'Chad, 100 km, north-east, 90%.',
   );
 });
+
+test('directionOnly shows the direction without distance or proximity', () => {
+  render(
+    wrap(
+      <GuessList
+        slots={[view]}
+        guessCount={0}
+        gameStatus="playing"
+        directionOnly
+      />,
+    ),
+  );
+  expect(screen.getByRole('img', { name: 'north-east' })).toBeTruthy();
+  expect(screen.queryByText(/km/)).toBeNull();
+  expect(screen.queryByText(/%/)).toBeNull();
+  expect(screen.queryByText('Distance')).toBeNull();
+  expect(screen.queryByText('Proximity')).toBeNull();
+});
+
+test('by default a guess still shows distance and proximity', () => {
+  render(
+    wrap(<GuessList slots={[view]} guessCount={0} gameStatus="playing" />),
+  );
+  expect(screen.getByText('Distance')).toBeTruthy();
+  expect(screen.getByText('Proximity')).toBeTruthy();
+  expect(screen.getByText(/90%/)).toBeTruthy();
+});

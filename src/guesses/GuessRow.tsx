@@ -3,7 +3,7 @@ import { glyphs } from '../glyphs';
 import { DirectionArrow } from './DirectionArrow';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { formatDistanceKm, type DirectionKey } from '../logic/geo';
-import { BASE_CELL_STYLE, GUESS_GRID } from './grid';
+import { BASE_CELL_STYLE, DIRECTION_GRID, GUESS_GRID } from './grid';
 
 /** What one guess shows. The game decides how the numbers are worked out. */
 export type GuessView = {
@@ -16,8 +16,17 @@ export type GuessView = {
   correct: boolean;
 };
 
-/** The distance, direction and proximity of one guess. */
-export function GuessRow({ guess }: { guess: GuessView }) {
+/**
+ * The distance, direction and proximity of one guess, or only its direction
+ * when `directionOnly` is set.
+ */
+export function GuessRow({
+  guess,
+  directionOnly = false,
+}: {
+  guess: GuessView;
+  directionOnly?: boolean;
+}) {
   const colorScheme = useComputedColorScheme('light', {
     getInitialValueInEffect: false,
   });
@@ -46,7 +55,7 @@ export function GuessRow({ guess }: { guess: GuessView }) {
       className={correct ? 'guess-row correct-row' : 'guess-row'}
       style={{
         display: 'grid',
-        gridTemplateColumns: GUESS_GRID,
+        gridTemplateColumns: directionOnly ? DIRECTION_GRID : GUESS_GRID,
         columnGap: 0,
         boxSizing: 'border-box',
         minWidth: 0,
@@ -58,9 +67,11 @@ export function GuessRow({ guess }: { guess: GuessView }) {
         </Text>
       </Box>
 
-      <Box style={cellStyle} className={cell}>
-        <Text size="sm">{formatDistanceKm(distanceKm, language)}km</Text>
-      </Box>
+      {!directionOnly && (
+        <Box style={cellStyle} className={cell}>
+          <Text size="sm">{formatDistanceKm(distanceKm, language)}km</Text>
+        </Box>
+      )}
 
       <Box style={cellStyle} className={cell}>
         {correct ? (
@@ -70,9 +81,11 @@ export function GuessRow({ guess }: { guess: GuessView }) {
         )}
       </Box>
 
-      <Box style={cellStyle} className={cell}>
-        <Text size="sm">{Math.round(proximity)}%</Text>
-      </Box>
+      {!directionOnly && (
+        <Box style={cellStyle} className={cell}>
+          <Text size="sm">{Math.round(proximity)}%</Text>
+        </Box>
+      )}
     </Box>
   );
 }

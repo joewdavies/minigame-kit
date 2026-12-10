@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Box,
   Collapse,
@@ -12,7 +12,8 @@ import type { GameStatus } from '../game/status';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { formatDistanceKm } from '../logic/geo';
 import { directionName } from './DirectionArrow';
-import { BASE_CELL_STYLE, GUESS_GRID } from './grid';
+import { durations } from '../tokens';
+import { BASE_CELL_STYLE, DIRECTION_GRID, GUESS_GRID } from './grid';
 import { GuessRow, type GuessView } from './GuessRow';
 import { ProximityRevealBar } from './ProximityRevealBar';
 
@@ -30,6 +31,11 @@ type Props = {
   onFinalRevealDone?: () => void;
   /** Shown when a row is opened. Without it, rows do not open. */
   renderDetails?: (index: number) => React.ReactNode;
+  /**
+   * Show only each guess's direction: no distance or proximity, and no
+   * proximity reveal, which would give it away.
+   */
+  directionOnly?: boolean;
 };
 
 export function GuessList({
@@ -39,6 +45,7 @@ export function GuessList({
   endRevealDone,
   onFinalRevealDone,
   renderDetails,
+  directionOnly = false,
 }: Props) {
   const { t } = useLanguage();
 
@@ -50,14 +57,14 @@ export function GuessList({
           w="100%"
           style={{
             display: 'grid',
-            gridTemplateColumns: GUESS_GRID,
+            gridTemplateColumns: directionOnly ? DIRECTION_GRID : GUESS_GRID,
             columnGap: 6,
           }}
         >
           <HeaderCell>{t('Guess (noun)')}</HeaderCell>
-          <HeaderCell>{t('Distance')}</HeaderCell>
+          {!directionOnly && <HeaderCell>{t('Distance')}</HeaderCell>}
           <HeaderCell>{t('Direction')}</HeaderCell>
-          <HeaderCell>{t('Proximity')}</HeaderCell>
+          {!directionOnly && <HeaderCell>{t('Proximity')}</HeaderCell>}
         </Box>
       )}
 
@@ -78,6 +85,7 @@ export function GuessList({
             endRevealDone={endRevealDone}
             onRevealDone={isFinalGuess ? onFinalRevealDone : undefined}
             details={renderDetails ? () => renderDetails(index) : undefined}
+            directionOnly={directionOnly}
           />
         );
       })}
@@ -99,12 +107,14 @@ function GuessItem({
   endRevealDone,
   onRevealDone,
   details,
+  directionOnly,
 }: {
   slot: GuessSlot | null;
   isNew: boolean;
   endRevealDone?: boolean;
   onRevealDone?: () => void;
   details?: () => React.ReactNode;
+  directionOnly: boolean;
 }) {
   const colorScheme = useComputedColorScheme('light', {
     getInitialValueInEffect: false,
@@ -115,10 +125,13 @@ function GuessItem({
   const { t, language } = useLanguage();
 
   const describe = (guess: GuessSlot) => {
+    const direction = t(directionName(guess.direction) ?? 'unknown direction');
+    if (directionOnly) {
+      return guess.correct ? `${guess.name}.` : `${guess.name}, ${direction}.`;
+    }
     const proximity = `${Math.round(guess.proximity)}%`;
     if (guess.correct) return `${guess.name}, ${proximity}.`;
     const distance = `${formatDistanceKm(guess.distanceKm, language)} km`;
-    const direction = t(directionName(guess.direction) ?? 'unknown direction');
     return `${guess.name}, ${distance}, ${direction}, ${proximity}.`;
   };
 
@@ -126,8 +139,18 @@ function GuessItem({
   // finished row show for a frame before its reveal.
   if (isNew !== wasNew) {
     setWasNew(isNew);
-    if (isNew && !endRevealDone) setRevealed(false);
+    if (isNew && !endRevealDone && !directionOnly) setRevealed(false);
   }
+
+  // With no reveal bar, say the guess and finish the game after a short beat.
+  useEffect(() => {
+    if (!directionOnly || !isNew || !slot) return;
+    announce(describe(slot));
+    if (!onRevealDone) return;
+    const timer = setTimeout(onRevealDone, durations.revealSettle);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [directionOnly, isNew, slot?.name]);
 
   const bg =
     colorScheme === 'dark'
@@ -165,7 +188,7 @@ function GuessItem({
   if (!details) {
     return (
       <Box className="guess-item">
-        <GuessRow guess={slot} />
+        <GuessRow guess={slot} directionOnly={directionOnly} />
       </Box>
     );
   }
@@ -177,7 +200,7 @@ function GuessItem({
         onClick={() => setIsExpanded((v) => !v)}
         style={{ cursor: 'pointer', display: 'block' }}
       >
-        <GuessRow guess={slot} />
+        <GuessRow guess={slot} directionOnly={directionOnly} />
       </UnstyledButton>
 
       <Collapse in={isExpanded}>

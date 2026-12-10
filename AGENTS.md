@@ -1,0 +1,31 @@
+# Agent notes
+
+Shared kit for Joe W Davies' daily games (Statle, Trainle, Peakle and more).
+
+## Rules for changes
+
+- **Games ask, the kit provides.** If a game needs something the kit lacks,
+  add it here as an option. Do not work around it in the game, and never edit
+  the copy in a game's `node_modules`.
+- **Never change what other games see.** Statle and Trainle consume this kit.
+  New props are optional and default to the old behaviour, and existing
+  strings are not reworded. Add a test for the default as well as the option.
+- A game pins the kit by git tag (`github:joewdavies/minigame-kit#vX.Y.Z`).
+  Changes reach a game only when it bumps the tag, so a tag is the release.
+- New user-facing strings need all four languages in `src/i18n/strings.ts`.
+- Before pushing: `npm run typecheck`, `npm test`, `npm run lint`,
+  `npm run check:tokens`.
+
+## Options added for Peakle (direction-only clues)
+
+- `GuessList` / `GuessRow` / `HowToPlay`: `directionOnly`. Shows the name and
+  direction only. The proximity reveal bar is skipped (it would give the
+  proximity away): the guess is announced and `onFinalRevealDone` fires after
+  `durations.revealSettle`. The direction grid is `DIRECTION_GRID`.
+- `AnswerCard`: `answerLabel`, a translated replacement for 'Country:' when the
+  answer is not a country (Peakle's answer is the summit).
+
+## Still not configurable
+
+- `ResultShare` always builds the proximity squares and percentage.
+- `AnswerCard` shows the country flag on a win.

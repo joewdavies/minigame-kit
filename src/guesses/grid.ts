@@ -1,3 +1,6 @@
+/** The columns when a game shows only the direction of each guess. */
+export const DIRECTION_GRID = '60fr 40fr';
+
 export const GUESS_GRID = '43fr 23fr 17fr 17fr';
 
 export const BASE_CELL_STYLE = {
