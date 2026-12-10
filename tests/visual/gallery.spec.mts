@@ -274,9 +274,7 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Help & About' }).click();
     const dialog = page.getByRole('dialog', { name: 'Help & About' });
     await dialog.getByText('More games').scrollIntoViewIfNeeded();
-    await dialog
-      .getByRole('button', { name: 'GitHub' })
-      .scrollIntoViewIfNeeded();
+    await dialog.getByRole('link', { name: 'GitHub' }).scrollIntoViewIfNeeded();
     await settle(page);
     await expect(dialog).toHaveScreenshot(`${theme}-help-more-games.png`);
   });
