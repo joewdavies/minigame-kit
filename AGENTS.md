@@ -13,6 +13,9 @@ Shared kit for Joe W Davies' daily games (Statle, Trainle, Peakle and more).
 - A game pins the kit by git tag (`github:joewdavies/minigame-kit#vX.Y.Z`).
   Changes reach a game only when it bumps the tag, so a tag is the release.
 - New user-facing strings need all four languages in `src/i18n/strings.ts`.
+- Make sure CI passes, and update the tests to match any change in behaviour
+  (add tests for new options and for the unchanged default). Check
+  `.github/workflows` for what CI runs and run the same commands locally.
 - Before pushing: `npm run typecheck`, `npm test`, `npm run lint`,
   `npm run check:tokens`.
 
