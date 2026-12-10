@@ -1,5 +1,6 @@
 import {
   ActionIcon,
+  Button,
   Divider,
   Flex,
   Modal,
@@ -8,7 +9,11 @@ import {
   Tooltip,
 } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
-import { IconBrandGithub, IconQuestionMark } from '@tabler/icons-react';
+import {
+  IconBrandGithub,
+  IconCoffee,
+  IconQuestionMark,
+} from '@tabler/icons-react';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { useGameConfig } from '../game/config';
 import { MoreGamesList } from '../games/MoreGames';
@@ -61,20 +66,21 @@ export function HelpAbout({ rules, about }: Props) {
           <Text fw={600}>{t('About')}</Text>
           {about}
           <MoreGamesList />
-          <Text ta="center">
-            <a
+          <Flex justify="center">
+            {/* Drawn here, not their image: sharp, translated, no request. */}
+            <Button
+              component="a"
               href="https://www.buymeacoffee.com/joewdavies"
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${t('Buy Me A Coffee')} — Joe W Davies`}
+              color="var(--mgk-coffee)"
+              c="var(--mgk-on-coffee)"
+              leftSection={<IconCoffee size={20} stroke={1.75} />}
             >
-              <img
-                src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png"
-                alt={t('Buy Me A Coffee')}
-                style={{ border: 0, display: 'inline-block', height: '37px' }}
-              />
-            </a>
-          </Text>
+              {t('Buy Me A Coffee')}
+            </Button>
+          </Flex>
           <Flex justify="center" mt="md">
             <Tooltip label="GitHub">
               <ActionIcon

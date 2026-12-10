@@ -45,6 +45,10 @@
   --mgk-correct-inset: rgba(116, 184, 22, 0.25);
   --mgk-correct-shadow: rgba(116, 184, 22, 0.15);
 
+  /* Buy Me a Coffee's own yellow, in both modes. */
+  --mgk-coffee: #ffdd00;
+  --mgk-on-coffee: #000000;
+
   --mgk-flag-shadow: rgba(0, 0, 0, 0.15);
   --mgk-christmas-flake: #2677a0;
 
