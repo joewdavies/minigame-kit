@@ -212,16 +212,16 @@ joewdavies.github.io repository. If it cannot be read, the kit shows the copy in
 }
 ```
 
-| Field        | Meaning                                                           |
-| ------------ | ----------------------------------------------------------------- |
-| `id`         | The game's `GameConfig.id`, used to leave it out of its own list  |
-| `name`       | As shown                                                          |
-| `tagline`    | One short sentence by language; `en` is required                  |
-| `url`        | A path on the site, or an `https://` address                      |
-| `icon`       | 112px square, white line art on transparency                      |
-| `storageKey` | The prefix of its [storage keys](#storage-keys)                   |
-| `launchDate` | `YYYY-MM-DD`; hidden before it. Use `2099-01-01` until it is live |
-| `maxGuesses` | For the result of a finished game                                 |
+| Field        | Meaning                                                                                                                       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `id`         | The game's `GameConfig.id`, used to leave it out of its own list                                                              |
+| `name`       | As shown                                                                                                                      |
+| `tagline`    | One short sentence by language; `en` is required                                                                              |
+| `url`        | A path on the site, or an `https://` address                                                                                  |
+| `icon`       | 112px square, white line art on transparency                                                                                  |
+| `storageKey` | The prefix of its [storage keys](#storage-keys)                                                                               |
+| `launchDate` | `YYYY-MM-DD`; hidden before it. Use `2099-01-01` until it is live. A game that has played today shows `Done ✓`, with no score |
+| `maxGuesses` | For the result of a finished game                                                                                             |
 
 An entry missing a field is left out.
 
