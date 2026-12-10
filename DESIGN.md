@@ -163,12 +163,13 @@ Every game has these, in this form.
   screens the keyboard closes after a valid guess.
 - **Game over:** after the last reveal (and, on a loss, a toast), the page goes
   to its top, with no prompt:
-  1. one compact result card: small flag (if won) beside "You won!" or "Game
-     over", the score (`3/6`), the answer badge and a small Wikipedia link;
+  1. one compact result card: small flag (if won) beside a small "You won!" or
+     "Game over" and the score (`3/6`), the answer as the headline, an optional
+     detail line and a small Wikipedia link;
   2. a full-width Share button;
   3. the countdown to the next puzzle;
-  4. "More daily games" (below);
-  5. the game's reveal, as wide as the page; then the factsheet and the guesses.
+  4. the game's reveal, as wide as the page, then the factsheet;
+  5. "More daily games" (below), then the guesses.
 - **Stats:** from the header only, titled "Statistics", with played, win rate and
   both streaks in one row, also on a small phone.
 - **Share:** the button on the result; "Copied" feedback or a copy dialog.
@@ -183,13 +184,15 @@ Every game has these, in this form.
 ## The family's games
 
 Games point to each other in two places only: **after a game ends** and in Help &
-About. Never in the header or during play. Both leave out the current game, and
-`AnswerCard` and `HelpAbout` already include them.
+About. Never in the header or during play. Both leave out the current game.
+`HelpAbout` already includes its list; a game places `MoreDailyGames` itself,
+after the factsheet, once the result is revealed.
 
-- **"More daily games"**, below Share and the countdown: icon, name, tagline and a
-  button that opens the game in the same tab. The button reads today's saved
-  progress (the games share one origin): "Play", "Continue" once a guess is made,
-  or "Done ✓ 3/6" ("X/6" if lost). Games not yet played come first.
+- **"More daily games"**, after the factsheet: side-by-side tiles with an icon
+  and name, each a link that opens the game in the same tab. A tile reads
+  today's saved progress (the games share one origin) and shows a tick, with no
+  score, once the game is done; screen readers also hear "Play", "Continue" or
+  "Done". Games not yet played come first.
 - **"More games"** in Help & About: names and taglines, with no state.
 
 The list is [`games.json`](https://joewdavies.github.io/games.json), in the
@@ -213,16 +216,16 @@ joewdavies.github.io repository. If it cannot be read, the kit shows the copy in
 }
 ```
 
-| Field        | Meaning                                                                                                                       |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------- |
-| `id`         | The game's `GameConfig.id`, used to leave it out of its own list                                                              |
-| `name`       | As shown                                                                                                                      |
-| `tagline`    | One short sentence by language; `en` is required                                                                              |
-| `url`        | A path on the site, or an `https://` address                                                                                  |
-| `icon`       | 112px square, white line art on transparency                                                                                  |
-| `storageKey` | The prefix of its [storage keys](#storage-keys)                                                                               |
-| `launchDate` | `YYYY-MM-DD`; hidden before it. Use `2099-01-01` until it is live. A game that has played today shows `Done ✓`, with no score |
-| `maxGuesses` | For the result of a finished game                                                                                             |
+| Field        | Meaning                                                            |
+| ------------ | ------------------------------------------------------------------ |
+| `id`         | The game's `GameConfig.id`, used to leave it out of its own list   |
+| `name`       | As shown                                                           |
+| `tagline`    | One short sentence by language; `en` is required                   |
+| `url`        | A path on the site, or an `https://` address                       |
+| `icon`       | 112px square, white line art on transparency                       |
+| `storageKey` | The prefix of its [storage keys](#storage-keys)                    |
+| `launchDate` | `YYYY-MM-DD`; hidden before it. Use `2099-01-01` until it is live. |
+| `maxGuesses` | For the result of a finished game                                  |
 
 An entry missing a field is left out.
 

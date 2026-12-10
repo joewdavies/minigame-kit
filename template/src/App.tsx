@@ -14,6 +14,7 @@ import {
   Header,
   HelpAbout,
   HowToPlay,
+  MoreDailyGames,
   ResultShare,
   seeded,
   StatsModal,
@@ -147,6 +148,8 @@ export function App() {
           </ClueRow>
         )}
       </ClueCard>
+
+      {revealed && <MoreDailyGames />}
 
       {!over && (
         <CountryPicker

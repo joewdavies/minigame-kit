@@ -5,7 +5,6 @@ import { IconBrandWikipedia } from '@tabler/icons-react';
 import ConfettiExplosion from 'react-confetti-explosion';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { getFlagURL } from '../countries/flags';
-import { MoreDailyGames } from '../games/MoreGames';
 import { useGameConfig } from '../game/config';
 import type { GameStatus } from '../game/status';
 import { glyphs } from '../glyphs';
@@ -24,7 +23,7 @@ type Answer = {
 
 /**
  * The result in one card (flag if won, result and score, the answer as the
- * headline, Wikipedia), then Share, the countdown and the family's other games.
+ * headline, Wikipedia), then Share and the countdown.
  */
 export function AnswerCard({
   answer,
@@ -33,7 +32,6 @@ export function AnswerCard({
   share,
   detail,
   showFlag = true,
-  moreGames = true,
 }: {
   answer: Answer;
   gameStatus: GameStatus;
@@ -43,8 +41,6 @@ export function AnswerCard({
   detail?: React.ReactNode;
   /** Show the country's flag on a win. Not for a game whose answer is not the country. */
   showFlag?: boolean;
-  /** Turn off to place `MoreDailyGames` elsewhere on the result page. */
-  moreGames?: boolean;
 }) {
   const { t } = useLanguage();
   const { maxGuesses } = useGameConfig();
@@ -119,8 +115,6 @@ export function AnswerCard({
       {share}
 
       <NextPuzzleCountdown />
-
-      {moreGames && <MoreDailyGames />}
     </Flex>
   );
 }
