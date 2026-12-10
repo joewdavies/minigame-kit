@@ -1,6 +1,6 @@
 {
   "name": "@joewdavies/minigame-kit",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "description": "The shared interface and game logic of Joe W Davies' daily minigames, with Statle as the reference.",
   "license": "Apache-2.0",
   "repository": "github:joewdavies/minigame-kit",
