@@ -28,7 +28,9 @@ Shared kit for Joe W Davies' daily games (Statle, Trainle, Peakle and more).
 - `AnswerCard`: `answerLabel`, a translated replacement for 'Country:' when the
   answer is not a country (Peakle's answer is the summit).
 
-## Still not configurable
-
-- `ResultShare` always builds the proximity squares and percentage.
-- `AnswerCard` shows the country flag on a win.
+- `ResultShare`: `directionOnly`. One arrow per guess (`directionLine`), no
+  proximity squares, and no percent in the first line (`percent` is optional in
+  `buildShareText`).
+- `AnswerCard`: `showFlag` (default true) hides the country flag on a win.
+- `useMapCrosshair` and `Crosshair` (`src/map/mapCrosshair.tsx`): keyboard and
+  screen-reader pointing for a game's own map (kit issue #4).

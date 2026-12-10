@@ -32,6 +32,7 @@ export function AnswerCard({
   guessCount,
   share,
   answerLabel,
+  showFlag = true,
 }: {
   answer: Answer;
   gameStatus: GameStatus;
@@ -39,6 +40,8 @@ export function AnswerCard({
   share: React.ReactNode;
   /** What the answer is, if not 'Country:'. The game translates it. */
   answerLabel?: string;
+  /** Show the country's flag on a win. Not for a game whose answer is not the country. */
+  showFlag?: boolean;
 }) {
   const { t } = useLanguage();
   const { maxGuesses } = useGameConfig();
@@ -49,7 +52,7 @@ export function AnswerCard({
     <Flex direction="column" gap="var(--mgk-gap)" align="stretch" w="100%">
       <Card withBorder shadow="xs" p="sm" ta="left">
         <Flex gap="sm" align="center">
-          {won && (
+          {won && showFlag && (
             <Image
               src={getFlagURL(answer.code)}
               alt={`${answer.label} flag`}

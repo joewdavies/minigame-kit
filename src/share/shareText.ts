@@ -16,6 +16,10 @@ export function attemptLine(
   return won ? '🟩🟩🟩🟩🟩🎉' : proximityBar(proximity) + (arrow ?? '🧭');
 }
 
+/** For a game that shows only directions: the winning line, or the arrow. */
+export const directionLine = (arrow: string | undefined, won: boolean) =>
+  won ? '🎯🎉' : (arrow ?? '🧭');
+
 export type ShareTextInput = {
   /** Game name. */
   name: string;
@@ -23,8 +27,8 @@ export type ShareTextInput = {
   puzzle: number;
   guessCount: number;
   maxGuesses: number;
-  /** Best proximity; 100 if won. */
-  percent: number;
+  /** Best proximity; 100 if won. Left out of the text if undefined. */
+  percent?: number;
   streakLabel: string;
   streak: number;
   lines: string[];
@@ -34,7 +38,8 @@ export type ShareTextInput = {
 export function buildShareText(input: ShareTextInput): string {
   const tries = `${Math.max(1, input.guessCount)}/${input.maxGuesses}`;
   return [
-    `${input.name} #${input.puzzle} ${tries} (${input.percent}%)`,
+    `${input.name} #${input.puzzle} ${tries}` +
+      (input.percent === undefined ? '' : ` (${input.percent}%)`),
     `🔥 ${input.streakLabel}: ${input.streak}`,
     ...input.lines,
     '',

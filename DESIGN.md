@@ -122,6 +122,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                                                     |
 | `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                                                      |
 | `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone |
+| `useMapCrosshair`, `Crosshair`         | Keyboard and screen-reader pointing on a game's own map                                                         |
 | `GameResultSection`, `AnswerCard`      | Celebration; one result card (flag, heading, score, answer, Wikipedia), Share, countdown                        |
 | `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                                                       |
 | `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight                                                     |

@@ -6,7 +6,12 @@ import { directionMap, type DirectionKey } from '../logic/geo';
 import type { GameResult, HistoryService } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
 import { ShareButton } from './ShareButton';
-import { attemptLine, buildShareText, UNKNOWN_LINE } from './shareText';
+import {
+  attemptLine,
+  buildShareText,
+  directionLine,
+  UNKNOWN_LINE,
+} from './shareText';
 
 export type Measure = (
   guess: string,
@@ -17,10 +22,13 @@ export type Measure = (
 export function ResultShare({
   history,
   measure,
+  directionOnly = false,
 }: {
   history: HistoryService;
   /** How near a stored guess was; the game's own rules. */
   measure: Measure;
+  /** Share only the direction of each guess: no proximity squares or percent. */
+  directionOnly?: boolean;
 }) {
   const { name, url, maxGuesses, firstPuzzle } = useGameConfig();
   const { userStats } = useUserStats(history, maxGuesses);
@@ -34,7 +42,10 @@ export function ResultShare({
       const proximity = Math.max(0, Math.min(100, measured.proximity));
       const won = last!.result === 'won' && i === last!.guessCount - 1;
       const arrow = directionMap[measured.direction];
-      return { line: attemptLine(proximity, arrow, won), proximity };
+      const line = directionOnly
+        ? directionLine(arrow, won)
+        : attemptLine(proximity, arrow, won);
+      return { line, proximity };
     });
     const best = Math.max(0, ...attempts.map((a) => a.proximity));
     const lines = attempts.map((a) => a.line);
@@ -44,13 +55,27 @@ export function ResultShare({
       puzzle: puzzleNumberFor(firstPuzzle, last?.date ?? todayKeyLocal()),
       guessCount: last?.guessCount ?? maxGuesses,
       maxGuesses,
-      percent: last?.result === 'won' ? 100 : Math.round(best),
+      percent: directionOnly
+        ? undefined
+        : last?.result === 'won'
+          ? 100
+          : Math.round(best),
       streakLabel: t('Current Win Streak'),
       streak: userStats?.currentStreak ?? 0,
       lines,
       url,
     });
-  }, [last, userStats, t, name, url, maxGuesses, firstPuzzle, measure]);
+  }, [
+    last,
+    userStats,
+    t,
+    name,
+    url,
+    maxGuesses,
+    firstPuzzle,
+    measure,
+    directionOnly,
+  ]);
 
   return <ShareButton text={text} />;
 }
