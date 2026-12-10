@@ -66,7 +66,7 @@ export function HelpAbout({ rules, about }: Props) {
           <Text fw={600}>{t('About')}</Text>
           {about}
           <MoreGamesList />
-          <Flex justify="center">
+          <Flex justify="center" wrap="wrap" gap="xs">
             {/* Drawn here, not their image: sharp, translated, no request. */}
             <Button
               component="a"
@@ -80,18 +80,16 @@ export function HelpAbout({ rules, about }: Props) {
             >
               {t('Buy Me A Coffee')}
             </Button>
-          </Flex>
-          <Flex justify="center" mt="md">
-            <Tooltip label="GitHub">
-              <ActionIcon
-                size={'xl'}
-                variant="default"
-                aria-label="GitHub"
-                onClick={() => window.open(repoUrl, '_blank')}
-              >
-                <IconBrandGithub stroke={1.5} />
-              </ActionIcon>
-            </Tooltip>
+            <Button
+              component="a"
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              variant="default"
+              leftSection={<IconBrandGithub size={20} stroke={1.75} />}
+            >
+              GitHub
+            </Button>
           </Flex>
         </Flex>
       </Modal>
