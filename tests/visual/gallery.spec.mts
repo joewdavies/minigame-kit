@@ -253,6 +253,8 @@ test('more games: the list comes from games.json', async ({ page }) => {
   const section = page
     .getByRole('region', { name: 'More daily games' })
     .first();
+  // The bundled list shows until games.json has loaded, so wait for one link.
+  await expect(section.getByRole('link')).toHaveCount(1);
   await expect(section.getByRole('link')).toHaveAccessibleName('Play: Riverle');
 });
 

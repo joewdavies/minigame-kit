@@ -31,11 +31,14 @@ export function AnswerCard({
   gameStatus,
   guessCount,
   share,
+  answerLabel,
 }: {
   answer: Answer;
   gameStatus: GameStatus;
   guessCount: number;
   share: React.ReactNode;
+  /** What the answer is, if not 'Country:'. The game translates it. */
+  answerLabel?: string;
 }) {
   const { t } = useLanguage();
   const { maxGuesses } = useGameConfig();
@@ -69,7 +72,7 @@ export function AnswerCard({
               </Text>
             </Flex>
             <Badge color={won ? 'green' : 'red'} variant="filled" maw="100%">
-              {t('Country:')} {answer.label}
+              {answerLabel ?? t('Country:')} {answer.label}
             </Badge>
             <Anchor
               href={wikiUrl}
