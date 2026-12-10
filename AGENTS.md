@@ -25,9 +25,9 @@ Shared kit for Joe W Davies' daily games (Statle, Trainle, Peakle and more).
   direction only. The proximity reveal bar is skipped (it would give the
   proximity away): the guess is announced and `onFinalRevealDone` fires after
   `durations.revealSettle`. The direction grid is `DIRECTION_GRID`.
-- `AnswerCard`: `answerLabel`, a translated replacement for 'Country:' when the
-  answer is not a country (Peakle's answer is the summit).
-
+- `AnswerCard`: `detail`, a quiet line under the answer (Peakle: height and
+  country), and `moreGames={false}` to place `MoreDailyGames` elsewhere. The
+  answer is the headline and has no label: the player knows what they sought.
 - `ResultShare`: `directionOnly`. One arrow per guess (`directionLine`), no
   proximity squares, and no percent in the first line (`percent` is optional in
   `buildShareText`).

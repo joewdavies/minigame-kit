@@ -50,6 +50,7 @@ const token = (name: string) => {
 const brand = token('--mgk-brand');
 const onBrand = token('--mgk-on-brand');
 const success = token('--mgk-success-fill').light;
+const successText = token('--mgk-success-text');
 
 describe('the brand colour', () => {
   test('is the logo colour, with a lighter teal in dark mode', () => {
@@ -68,6 +69,8 @@ describe('the brand colour', () => {
     ['links on a dark card', brand.dark, DARK_CARD],
     ['white on the winning green', WHITE, success],
     ['winning row text', success, LIME_0],
+    ['"You won!"', successText.light, WHITE],
+    ['"You won!" on a dark card', successText.dark, DARK_CARD],
   ])('%s passes 4.5:1', (_, foreground, background) => {
     expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5);
   });
