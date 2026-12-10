@@ -50,6 +50,8 @@
 
   /* A green that white text can be read on (Mantine's are too light or teal). */
   --mgk-success-fill: #3d7a0e;
+  /* "You won!", written on a card. */
+  --mgk-success-text: #3d7a0e;
   --mgk-chart-bar: var(--mgk-brand);
 }
 
@@ -57,6 +59,7 @@
   --mgk-brand: #2bb3a0;
   --mgk-chart-bar: var(--mgk-brand);
   --mgk-on-brand: #08221d;
+  --mgk-success-text: #94d82d;
   --mgk-pulse-ring: #2bb3a099;
   --mgk-pulse-glow: #2bb3a04d;
   --mgk-correct-halo-from: rgba(116, 184, 22, 0.35);

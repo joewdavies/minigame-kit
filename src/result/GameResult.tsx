@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { Anchor, Badge, Card, Flex, Image, Text } from '@mantine/core';
+import { Anchor, Card, Flex, Image, Text } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
 import { IconBrandWikipedia } from '@tabler/icons-react';
 import ConfettiExplosion from 'react-confetti-explosion';
@@ -23,25 +23,28 @@ type Answer = {
 };
 
 /**
- * The result in one card (flag if won, heading, score, answer, Wikipedia), then
- * Share, the countdown and the family's other games.
+ * The result in one card (flag if won, result and score, the answer as the
+ * headline, Wikipedia), then Share, the countdown and the family's other games.
  */
 export function AnswerCard({
   answer,
   gameStatus,
   guessCount,
   share,
-  answerLabel,
+  detail,
   showFlag = true,
+  moreGames = true,
 }: {
   answer: Answer;
   gameStatus: GameStatus;
   guessCount: number;
   share: React.ReactNode;
-  /** What the answer is, if not 'Country:'. The game translates it. */
-  answerLabel?: string;
+  /** A quiet line under the answer, already translated. */
+  detail?: React.ReactNode;
   /** Show the country's flag on a win. Not for a game whose answer is not the country. */
   showFlag?: boolean;
+  /** Turn off to place `MoreDailyGames` elsewhere on the result page. */
+  moreGames?: boolean;
 }) {
   const { t } = useLanguage();
   const { maxGuesses } = useGameConfig();
@@ -65,18 +68,35 @@ export function AnswerCard({
               }}
             />
           )}
-          <Flex direction="column" gap={4} flex={1} miw={0} align="flex-start">
+          <Flex direction="column" gap={2} flex={1} miw={0} align="flex-start">
             <Flex w="100%" justify="space-between" align="baseline" gap="xs">
-              <Text component="h2" fw={700} m={0}>
+              <Text
+                component="h2"
+                size="sm"
+                fw={700}
+                m={0}
+                c={won ? 'var(--mgk-success-text)' : 'dimmed'}
+              >
                 {won ? t('You won!') : t('Game over')}
               </Text>
-              <Text fw={700}>
+              <Text size="sm" fw={700}>
                 {guessCount}/{maxGuesses}
               </Text>
             </Flex>
-            <Badge color={won ? 'green' : 'red'} variant="filled" maw="100%">
-              {answerLabel ?? t('Country:')} {answer.label}
-            </Badge>
+            <Text
+              size="xl"
+              fw={700}
+              lh={1.25}
+              maw="100%"
+              style={{ overflowWrap: 'anywhere' }}
+            >
+              {answer.label}
+            </Text>
+            {detail && (
+              <Text size="sm" c="dimmed">
+                {detail}
+              </Text>
+            )}
             <Anchor
               href={wikiUrl}
               target="_blank"
@@ -100,7 +120,7 @@ export function AnswerCard({
 
       <NextPuzzleCountdown />
 
-      <MoreDailyGames />
+      {moreGames && <MoreDailyGames />}
     </Flex>
   );
 }
