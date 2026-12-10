@@ -66,8 +66,7 @@ export const bundledGames: ListedGame[] = [
     url: '/peakle/',
     icon: peakleIcon,
     storageKey: 'peakle',
-    // Hidden until it is published.
-    launchDate: '2099-01-01',
+    launchDate: '2026-12-10',
     maxGuesses: 6,
   },
 ];

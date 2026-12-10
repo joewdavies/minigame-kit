@@ -36,10 +36,8 @@ function PlayButton({
 }) {
   const { t } = useLanguage();
   let label = progress.state === 'started' ? t('Continue') : t('Play');
-  if (progress.state === 'done') {
-    const used = progress.won ? progress.guessCount : 'X';
-    label = `${t('Done')} ${glyphs.selected} ${used}/${game.maxGuesses}`;
-  }
+  // A tick only: a score here is easy to misread, and the result shows it.
+  if (progress.state === 'done') label = `${t('Done')} ${glyphs.selected}`;
 
   return (
     <Button
