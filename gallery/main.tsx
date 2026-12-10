@@ -18,6 +18,7 @@ import {
   Header,
   HelpAbout,
   HowToPlay,
+  MoreDailyGames,
   ShareButton,
   StatsModal,
   type GuessView,
@@ -111,6 +112,7 @@ function Gallery() {
       </Group>
       {result(GameStatus.Won)}
       {result(GameStatus.Lost)}
+      <MoreDailyGames />
     </GameLayout>
   );
 }

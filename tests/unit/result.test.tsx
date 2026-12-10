@@ -34,20 +34,17 @@ const card = (props: Partial<Parameters<typeof AnswerCard>[0]> = {}) =>
       </LanguageProvider>
     </MantineProvider>,
   );
-const more = () => screen.queryByRole('region', { name: 'More daily games' });
 
-test('the result card names the answer, with the flag and other games', () => {
+test('the result card names the answer, with the flag', () => {
   card();
   expect(screen.getByRole('heading', { name: 'You won!' })).toBeTruthy();
   expect(screen.getByText('Belarus')).toBeTruthy();
   expect(screen.getByText('3/6')).toBeTruthy();
   expect(screen.getByRole('img', { name: 'Belarus flag' })).toBeTruthy();
-  expect(more()).not.toBeNull();
 });
 
-test('a game can add a detail and place the other games itself', () => {
-  card({ detail: '3,715 m · Spain', showFlag: false, moreGames: false });
+test('a game can add a detail and leave out the flag', () => {
+  card({ detail: '3,715 m · Spain', showFlag: false });
   expect(screen.getByText('3,715 m · Spain')).toBeTruthy();
   expect(screen.queryByRole('img')).toBeNull();
-  expect(more()).toBeNull();
 });

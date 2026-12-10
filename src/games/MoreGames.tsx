@@ -21,13 +21,8 @@ function GameIcon({ game, size }: { game: ListedGame; size: number }) {
   );
 }
 
-const variants = {
-  new: 'filled',
-  started: 'light',
-  done: 'default',
-} as const;
-
-function PlayButton({
+/** The whole tile opens the game; a tick says today's puzzle is done. */
+function GameTile({
   game,
   progress,
 }: {
@@ -35,28 +30,40 @@ function PlayButton({
   progress: Progress;
 }) {
   const { t } = useLanguage();
-  let label = progress.state === 'started' ? t('Continue') : t('Play');
-  // A tick only: a score here is easy to misread, and the result shows it.
-  if (progress.state === 'done') label = `${t('Done')} ${glyphs.selected}`;
+  const done = progress.state === 'done';
+  const action = {
+    new: t('Play'),
+    started: t('Continue'),
+    done: `${t('Done')} ${glyphs.selected}`,
+  }[progress.state];
 
   return (
     <Button
       component="a"
       href={game.url}
-      size="sm"
-      miw={sizes.gameButton}
-      variant={variants[progress.state]}
-      aria-label={`${label}: ${game.name}`}
-      style={{ flex: 'none' }}
+      variant="default"
+      fullWidth
+      h={sizes.gameTile}
+      px="xs"
+      justify="flex-start"
+      leftSection={<GameIcon game={game} size={sizes.gameIcon} />}
+      rightSection={
+        done && (
+          <Text span fw={700} c="var(--mgk-success-text)">
+            {glyphs.selected}
+          </Text>
+        )
+      }
+      aria-label={`${action}: ${game.name}`}
     >
-      {label}
+      {game.name}
     </Button>
   );
 }
 
-/** On the result, below Share: the other games and today's state in each. */
+/** On the result page, after the factsheet: the other games as tiles. */
 export function MoreDailyGames() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const games = useOtherGames();
   const heading = useId();
   if (!games.length) return null;
@@ -66,34 +73,30 @@ export function MoreDailyGames() {
       component="section"
       aria-labelledby={heading}
       withBorder
+      w="100%"
       p="sm"
       ta="left"
     >
       <Text id={heading} component="h2" fw={700} size="sm" m={0}>
         {t('More daily games')}
       </Text>
-      <Flex component="ul" direction="column" gap="xs" mt="xs" mb={0} p={0}>
+      <Box
+        component="ul"
+        mt="xs"
+        mb={0}
+        p={0}
+        style={{
+          display: 'grid',
+          gap: 'var(--mgk-gap)',
+          gridTemplateColumns: `repeat(auto-fit, minmax(${sizes.gameTileMin}px, 1fr))`,
+        }}
+      >
         {games.map(({ game, progress }) => (
-          <Flex
-            component="li"
-            key={game.id}
-            align="center"
-            gap="xs"
-            style={{ listStyle: 'none' }}
-          >
-            <GameIcon game={game} size={sizes.gameIcon} />
-            <Box flex={1} miw={0}>
-              <Text fw={600} size="sm">
-                {game.name}
-              </Text>
-              <Text size="xs" c="dimmed">
-                {game.tagline[language] ?? game.tagline.en}
-              </Text>
-            </Box>
-            <PlayButton game={game} progress={progress} />
-          </Flex>
+          <li key={game.id} style={{ listStyle: 'none' }}>
+            <GameTile game={game} progress={progress} />
+          </li>
         ))}
-      </Flex>
+      </Box>
     </Card>
   );
 }

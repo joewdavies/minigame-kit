@@ -51,10 +51,11 @@ export const colours = {
 export const sizes = {
   headerButton: 36,
   headerIcon: 22,
-  /** "More daily games": its icons and the width its buttons share. */
-  gameIcon: 36,
+  /** "More daily games": its icons, and its tiles' height and least width. */
+  gameIcon: 28,
   gameIconSmall: 24,
-  gameButton: 104,
+  gameTile: 44,
+  gameTileMin: 130,
   /** The flag beside a country in the recent games. */
   historyFlag: 20,
 };
