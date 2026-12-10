@@ -16,7 +16,7 @@ Build the puzzle. The kit does the rest.
 
 <table>
   <tr>
-    <td align="center" width="33%">
+    <td align="center" valign="top" width="33%">
       <a href="https://joewdavies.github.io/statle/">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joewdavies/statle/main/docs/playing-dark.png" />
@@ -27,7 +27,7 @@ Build the puzzle. The kit does the rest.
       <br />Guess the country from its statistics.
       <br /><sub><a href="https://github.com/joewdavies/statle">Source code</a></sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" valign="top" width="33%">
       <a href="https://joewdavies.github.io/trainle/">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joewdavies/trainle/main/docs/playing-dark.png" />
@@ -38,7 +38,7 @@ Build the puzzle. The kit does the rest.
       <br />Guess the country from its railways.
       <br /><sub><a href="https://github.com/joewdavies/trainle">Source code</a></sub>
     </td>
-    <td align="center" width="33%">
+    <td align="center" valign="top" width="33%">
       <a href="https://joewdavies.github.io/peakle/">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/joewdavies/peakle/main/docs/playing-dark.png" />
