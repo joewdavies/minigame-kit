@@ -8,6 +8,13 @@ export type GameResult = {
   guesses: string[]; // ordered guess names/codes
   guessCount: number; // number of guesses used
   finishedAt: number; // epoch ms
+  /**
+   * For a game scored in something other than guesses (hints used, seconds).
+   * Absent in a game that counts guesses.
+   */
+  score?: number;
+  /** A short note for the history list, for a game with no country. */
+  detail?: string;
 };
 
 type HistoryFile = {
@@ -95,21 +102,31 @@ function equalGameContent(a: GameResult, b: GameResult) {
     a.result === b.result &&
     a.guessCount === b.guessCount &&
     a.guesses.length === b.guesses.length &&
-    a.guesses.every((v, i) => v === b.guesses[i])
+    a.guesses.every((v, i) => v === b.guesses[i]) &&
+    a.score === b.score &&
+    a.detail === b.detail
   );
 }
 
 function isGameResult(value: unknown): value is GameResult {
   if (typeof value !== 'object' || value === null) return false;
   const game = value as Record<string, unknown>;
+  // A game without a country is told apart by its score.
+  const hasScore = game.score !== undefined;
   return (
+    (game.score === undefined ||
+      (typeof game.score === 'number' &&
+        Number.isFinite(game.score) &&
+        Math.abs(game.score) <= 1_000_000)) &&
+    (game.detail === undefined ||
+      (typeof game.detail === 'string' && game.detail.length <= 200)) &&
     typeof game.date === 'string' &&
     dayNumber(game.date) !== null &&
     typeof game.countryCode === 'string' &&
-    game.countryCode.trim().length > 0 &&
+    (game.countryCode.trim().length > 0 || hasScore) &&
     game.countryCode.length <= 20 &&
     typeof game.countryName === 'string' &&
-    game.countryName.trim().length > 0 &&
+    (game.countryName.trim().length > 0 || hasScore) &&
     game.countryName.length <= 200 &&
     (game.result === 'won' || game.result === 'lost') &&
     Array.isArray(game.guesses) &&
@@ -176,17 +193,15 @@ export function createHistoryService(game: string, name: string) {
 
     /** Convenience for building a game record quickly. */
     buildRecord({
-      countryCode,
-      countryName,
+      countryCode = '',
+      countryName = '',
       result,
-      guesses,
+      guesses = [],
       finishedAt = Date.now(),
       date = todayStr(),
-    }: Partial<GameResult> &
-      Pick<
-        GameResult,
-        'countryCode' | 'countryName' | 'result' | 'guesses'
-      >): GameResult {
+      score,
+      detail,
+    }: Partial<GameResult> & Pick<GameResult, 'result'>): GameResult {
       return {
         date,
         countryCode,
@@ -195,6 +210,9 @@ export function createHistoryService(game: string, name: string) {
         guesses,
         guessCount: guesses.length,
         finishedAt,
+        // Only present when given, so a guessing game's records are unchanged.
+        ...(score === undefined ? {} : { score }),
+        ...(detail === undefined ? {} : { detail }),
       };
     },
 
