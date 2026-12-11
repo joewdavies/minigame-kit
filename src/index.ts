@@ -8,6 +8,11 @@ export {
 export { GameLayout } from './game/GameLayout';
 export { GameStatus } from './game/status';
 export { useDailyGame } from './game/useDailyGame';
+export {
+  useDailyRound,
+  type DailyRoundOptions,
+  type FinishedStatus,
+} from './game/useDailyRound';
 
 export { Header } from './header/Header';
 export { HelpAbout } from './header/HelpAbout';
