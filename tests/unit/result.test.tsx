@@ -48,3 +48,47 @@ test('a game can add a detail and leave out the flag', () => {
   expect(screen.getByText('3,715 m · Spain')).toBeTruthy();
   expect(screen.queryByRole('img')).toBeNull();
 });
+
+test('by default the card shows the title, tries, answer and Wikipedia', () => {
+  card();
+  expect(screen.getByText('3/6')).toBeTruthy();
+  expect(screen.getByText('Belarus')).toBeTruthy();
+  expect(screen.getByRole('link', { name: /Wikipedia page/ })).toBeTruthy();
+  expect(screen.getByRole('link', { name: /Wikipedia page/ })).toHaveProperty(
+    'href',
+    'https://en.wikipedia.org/wiki/Belarus',
+  );
+});
+
+test('a game can override the headline and the score', () => {
+  card({ headline: 'Solved with 2 hints', score: '2 hints' });
+  expect(screen.getByText('Solved with 2 hints')).toBeTruthy();
+  expect(screen.getByText('2 hints')).toBeTruthy();
+  expect(screen.queryByText('3/6')).toBeNull();
+  expect(screen.queryByText('Belarus')).toBeNull();
+});
+
+test('a game can show no tries', () => {
+  card({ showScore: false });
+  expect(screen.queryByText('3/6')).toBeNull();
+  expect(screen.queryByText(/\/6/)).toBeNull();
+});
+
+test('with no answer there is no flag, name or Wikipedia link', () => {
+  card({
+    answer: undefined,
+    headline: 'Crossworld #7',
+    guessCount: undefined,
+    showScore: false,
+  });
+  expect(screen.getByRole('heading', { name: 'You won!' })).toBeTruthy();
+  expect(screen.getByText('Crossworld #7')).toBeTruthy();
+  expect(screen.queryByRole('img')).toBeNull();
+  expect(screen.queryByRole('link')).toBeNull();
+});
+
+test('with no answer and no headline nothing stands in the headline', () => {
+  card({ answer: undefined, gameStatus: 'lost', showScore: false });
+  expect(screen.getByRole('heading', { name: 'Game over' })).toBeTruthy();
+  expect(screen.queryByRole('link')).toBeNull();
+});
