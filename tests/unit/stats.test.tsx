@@ -1,0 +1,124 @@
+// @vitest-environment jsdom
+import { MantineProvider } from '@mantine/core';
+import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
+import { GameConfigContext, type GameConfig } from '../../src/game/config';
+import { LanguageProvider } from '../../src/i18n/LanguageProvider';
+import { createHistoryService } from '../../src/logic/history';
+import { StatsModal, type ScoreChart } from '../../src/stats/StatsModal';
+
+vi.mock('../../src/stats/WorldMap', () => ({
+  WorldMap: () => <div data-testid="world-map" />,
+}));
+
+beforeAll(() => {
+  window.matchMedia = (query: string) =>
+    ({
+      matches: false,
+      media: query,
+      addEventListener() {},
+      removeEventListener() {},
+    }) as unknown as MediaQueryList;
+  window.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  };
+});
+beforeEach(() => localStorage.clear());
+afterEach(cleanup);
+
+const config = { id: 'demo', name: 'Demo', maxGuesses: 6 } as GameConfig;
+const history = createHistoryService('demo', 'Demo');
+
+const open = async (scoreChart?: ScoreChart) => {
+  render(
+    <MantineProvider>
+      <LanguageProvider game="demo">
+        <GameConfigContext.Provider value={config}>
+          <StatsModal service={history} scoreChart={scoreChart} />
+        </GameConfigContext.Provider>
+      </LanguageProvider>
+    </MantineProvider>,
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Open stats' }));
+  await screen.findByText('Played');
+};
+
+const chart: ScoreChart = {
+  title: 'Wins by hints used',
+  averageLabel: 'Average hints per win:',
+  scoreLabel: 'Hints',
+  rowLabel: (score, wins) => `${score} hints: ${wins} wins`,
+};
+
+test('by default the map and the guess distribution are shown', async () => {
+  history.upsert(
+    history.buildRecord({
+      date: '2026-01-05',
+      countryCode: 'FR',
+      countryName: 'France',
+      result: 'won',
+      guesses: ['Spain', 'France'],
+    }),
+  );
+  await open();
+  expect(screen.getByText('Countries You’ve Guessed Correctly')).toBeTruthy();
+  expect(await screen.findByTestId('world-map')).toBeTruthy();
+  expect(screen.getByText('Wins by number of guesses')).toBeTruthy();
+  expect(
+    screen.getByText('Average guesses per win:', { exact: false }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole('listitem', { name: '2 guesses: 1 wins' }),
+  ).toBeTruthy();
+  expect(screen.getAllByText('France').length).toBeGreaterThan(0);
+  expect(screen.getByText(/Guesses/, { selector: 'span' })).toBeTruthy();
+});
+
+test('with a score chart there is no map, and scores replace guesses', async () => {
+  for (const [date, score, result] of [
+    ['2026-02-01', 0, 'won'],
+    ['2026-02-02', 2, 'won'],
+    ['2026-02-03', 2, 'won'],
+    ['2026-02-04', 5, 'lost'],
+  ] as const) {
+    history.upsert(
+      history.buildRecord({
+        date,
+        result,
+        score,
+        detail: `Puzzle ${date.slice(-2)}`,
+      }),
+    );
+  }
+  await open(chart);
+  expect(screen.queryByText('Countries You’ve Guessed Correctly')).toBeNull();
+  expect(screen.queryByTestId('world-map')).toBeNull();
+  expect(screen.queryByText('Wins by number of guesses')).toBeNull();
+  expect(screen.getByText('Wins by hints used')).toBeTruthy();
+  expect(screen.getByText(/Average hints per win:\s*1\.3/)).toBeTruthy();
+  // Bars run from 0 hints to the best score of a win.
+  expect(
+    screen.getByRole('listitem', { name: '0 hints: 1 wins' }),
+  ).toBeTruthy();
+  expect(
+    screen.getByRole('listitem', { name: '2 hints: 2 wins' }),
+  ).toBeTruthy();
+  expect(screen.queryByRole('listitem', { name: /^3 hints/ })).toBeNull();
+  // The recent games name the detail, with no flag, and show the score.
+  expect(screen.getByText('Puzzle 04')).toBeTruthy();
+  expect(screen.getByText('Hints: 5')).toBeTruthy();
+  expect(screen.queryByText(/Guesses:/)).toBeNull();
+  expect(document.querySelector('img')).toBeNull();
+  expect(screen.getByText('Played')).toBeTruthy();
+});
+
+test('an empty score chart asks for a win', async () => {
+  history.upsert(
+    history.buildRecord({ date: '2026-02-04', result: 'lost', score: 4 }),
+  );
+  await open(chart);
+  expect(screen.getByText('Your wins will appear here.')).toBeTruthy();
+});

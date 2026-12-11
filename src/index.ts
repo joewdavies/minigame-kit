@@ -54,7 +54,7 @@ export {
   type ShareTextInput,
 } from './share/shareText';
 
-export { StatsModal } from './stats/StatsModal';
+export { StatsModal, type ScoreChart } from './stats/StatsModal';
 // The world map is `@joewdavies/minigame-kit/world-map`, to keep it out of a
 // game's first download.
 

@@ -134,7 +134,33 @@ function StatCard({
   );
 }
 
-export function StatsModal({ service }: { service: HistoryService }) {
+/**
+ * For a game scored in something other than guesses (hints used, say): the
+ * statistics show this chart in place of the guess distribution, and no world
+ * map. Every text is already translated.
+ */
+export type ScoreChart = {
+  /** The card's title: "Wins by hints used". */
+  title: string;
+  /** Before the average: "Average hints per win:". */
+  averageLabel: string;
+  /** Beside each recent game: "Hints". */
+  scoreLabel: string;
+  /** Spoken for a bar: "2 hints: 3 wins". */
+  rowLabel: (score: number, wins: number) => string;
+};
+
+/** The most bars in a score chart; higher scores share the last. */
+const SCORE_BARS = 12;
+
+export function StatsModal({
+  service,
+  scoreChart,
+}: {
+  service: HistoryService;
+  /** Show scores in place of guesses and countries. Default: guesses. */
+  scoreChart?: ScoreChart;
+}) {
   const [opened, { open, close }] = useDisclosure(false);
   const [view, setView] = useState<'stats' | 'clear' | 'restore'>('stats');
   const [backup, setBackup] = useState<GameResult[] | null>(null);
@@ -154,7 +180,7 @@ export function StatsModal({ service }: { service: HistoryService }) {
   const wonCountries = useMemo(() => {
     const unique = new Map<string, string>();
     for (const game of history) {
-      if (game.result === 'won') {
+      if (game.result === 'won' && game.countryCode) {
         const code = game.countryCode.toUpperCase();
         const canonical = code === 'UK' ? 'GB' : code === 'GR' ? 'EL' : code;
         unique.set(
@@ -172,12 +198,26 @@ export function StatsModal({ service }: { service: HistoryService }) {
     [wonCountries],
   );
   const wins = history.filter((game) => game.result === 'won');
+  const measure = (game: GameResult) =>
+    scoreChart ? (game.score ?? 0) : game.guessCount;
   const average = wins.length
     ? new Intl.NumberFormat(language, { maximumFractionDigits: 1 }).format(
-        wins.reduce((sum, game) => sum + game.guessCount, 0) / wins.length,
+        wins.reduce((sum, game) => sum + measure(game), 0) / wins.length,
       )
     : null;
-  const distMax = Math.max(1, ...userStats.guessDistribution);
+  // Scores from 0 to the best seen; guesses from 1 to the most allowed.
+  const distribution = useMemo(() => {
+    if (!scoreChart) return userStats.guessDistribution;
+    const scores = history
+      .filter((game) => game.result === 'won')
+      .map((game) => Math.max(0, Math.round(game.score ?? 0)));
+    const bars = Math.min(SCORE_BARS, Math.max(...scores, 0) + 1);
+    const counts: number[] = new Array(bars).fill(0);
+    for (const score of scores) counts[Math.min(score, bars - 1)]! += 1;
+    return counts;
+  }, [scoreChart, history, userStats.guessDistribution]);
+  const firstBar = scoreChart ? 0 : 1;
+  const distMax = Math.max(1, ...distribution);
   const recent = [...history].reverse();
   const visibleGames = showAll ? recent : recent.slice(0, RECENT_LIMIT);
 
@@ -377,39 +417,45 @@ export function StatsModal({ service }: { service: HistoryService }) {
               </Card>
             ) : (
               <>
-                <Card withBorder p="sm">
-                  <Text fw={600} size="sm">
-                    {t('Countries You’ve Guessed Correctly')}
-                  </Text>
-                  <Text size="sm" c="dimmed">
-                    {t('Unique countries won:')} {wonCountries.length}
-                  </Text>
-                  {wonCountries.length === 0 ? (
-                    <Text size="sm" mt="xs">
-                      {t('Win a game to start your map.')}
+                {!scoreChart && (
+                  <Card withBorder p="sm">
+                    <Text fw={600} size="sm">
+                      {t('Countries You’ve Guessed Correctly')}
                     </Text>
-                  ) : (
-                    <>
-                      <Suspense fallback={<div className={classes.mapSpace} />}>
-                        <WorldMap correctCodes={correctCodes} />
-                      </Suspense>
-                      <Text size="xs" c="dimmed">
-                        {t('Teal: won · Grey: not yet won')}
+                    <Text size="sm" c="dimmed">
+                      {t('Unique countries won:')} {wonCountries.length}
+                    </Text>
+                    {wonCountries.length === 0 ? (
+                      <Text size="sm" mt="xs">
+                        {t('Win a game to start your map.')}
                       </Text>
-                      <details className={classes.countryList}>
-                        <summary>{t('View countries won')}</summary>
-                        <ul>
-                          {wonCountries.map(([code, name]) => (
-                            <li key={code}>{name}</li>
-                          ))}
-                        </ul>
-                      </details>
-                    </>
-                  )}
-                </Card>
+                    ) : (
+                      <>
+                        <Suspense
+                          fallback={<div className={classes.mapSpace} />}
+                        >
+                          <WorldMap correctCodes={correctCodes} />
+                        </Suspense>
+                        <Text size="xs" c="dimmed">
+                          {t('Teal: won · Grey: not yet won')}
+                        </Text>
+                        <details className={classes.countryList}>
+                          <summary>{t('View countries won')}</summary>
+                          <ul>
+                            {wonCountries.map(([code, name]) => (
+                              <li key={code}>{name}</li>
+                            ))}
+                          </ul>
+                        </details>
+                      </>
+                    )}
+                  </Card>
+                )}
                 <Card withBorder p="sm">
                   <Text fw={600} size="sm">
-                    {t('Wins by number of guesses')}
+                    {scoreChart
+                      ? scoreChart.title
+                      : t('Wins by number of guesses')}
                   </Text>
                   {average === null ? (
                     <Text size="sm" c="dimmed" mt="xs">
@@ -418,19 +464,26 @@ export function StatsModal({ service }: { service: HistoryService }) {
                   ) : (
                     <>
                       <Text size="sm" c="dimmed">
-                        {t('Average guesses per win:')} {average}
+                        {scoreChart
+                          ? scoreChart.averageLabel
+                          : t('Average guesses per win:')}{' '}
+                        {average}
                       </Text>
                       <div className={classes.distribution} role="list">
-                        {userStats.guessDistribution.map((count, i) => (
+                        {distribution.map((count, i) => (
                           <div
                             key={i}
                             className={classes.distributionRow}
                             role="listitem"
-                            aria-label={t('{guesses} guesses: {wins} wins')
-                              .replace('{guesses}', String(i + 1))
-                              .replace('{wins}', String(count))}
+                            aria-label={
+                              scoreChart
+                                ? scoreChart.rowLabel(i + firstBar, count)
+                                : t('{guesses} guesses: {wins} wins')
+                                    .replace('{guesses}', String(i + 1))
+                                    .replace('{wins}', String(count))
+                            }
                           >
-                            <span aria-hidden="true">{i + 1}</span>
+                            <span aria-hidden="true">{i + firstBar}</span>
                             <div
                               className={classes.barTrack}
                               aria-hidden="true"
@@ -461,18 +514,24 @@ export function StatsModal({ service }: { service: HistoryService }) {
                           {formatDate(game.date, language)}
                         </time>
                         <strong className={classes.historyCountry}>
-                          {/* Decorative: the name is beside it. */}
-                          <Image
-                            src={getFlagURL(game.countryCode)}
-                            alt=""
-                            loading="lazy"
-                            w={sizes.historyFlag}
-                            style={{ flex: 'none' }}
-                          />
-                          {getHistoryCountryName(
-                            game.countryCode,
-                            game.countryName,
-                            language,
+                          {game.countryCode ? (
+                            <>
+                              {/* Decorative: the name is beside it. */}
+                              <Image
+                                src={getFlagURL(game.countryCode)}
+                                alt=""
+                                loading="lazy"
+                                w={sizes.historyFlag}
+                                style={{ flex: 'none' }}
+                              />
+                              {getHistoryCountryName(
+                                game.countryCode,
+                                game.countryName,
+                                language,
+                              )}
+                            </>
+                          ) : (
+                            (game.detail ?? '')
                           )}
                         </strong>
                         <span>
@@ -481,7 +540,9 @@ export function StatsModal({ service }: { service: HistoryService }) {
                             : `${glyphs.lost} ${t('Lost')}`}
                         </span>
                         <span>
-                          {t('Guesses')}: {game.guessCount}
+                          {scoreChart
+                            ? `${scoreChart.scoreLabel}: ${game.score ?? 0}`
+                            : `${t('Guesses')}: ${game.guessCount}`}
                         </span>
                       </li>
                     ))}
