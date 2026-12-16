@@ -126,7 +126,7 @@ test('ResultShare takes pre-built lines and a custom first line', () => {
   });
   expect(lines).toEqual([
     'Demo #5 · 💡 Hints: 1',
-    '🔥 Current Win Streak: 0',
+    '🔥 Current Win Streak: 1',
     '🟩🟨',
     '🟩🟩',
     '',

@@ -166,8 +166,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Wikipedia page': 'Página de Wikipedia',
     'Win a game to start your map.': 'Gana una partida para empezar tu mapa.',
     'Win rate': 'Victorias',
-    'Win rate is wins divided by games played. A streak counts consecutive local days won; a loss or missed day ends it.':
-      'El porcentaje de victorias es el número de victorias dividido por las partidas jugadas. Una racha cuenta los días locales consecutivos ganados; termina al perder o no jugar un día.',
+    'Win rate is wins divided by games played. A streak counts games won in a row; only a loss ends it.':
+      'El porcentaje de victorias es el número de victorias dividido por las partidas jugadas. Una racha cuenta las partidas ganadas seguidas; solo termina al perder.',
     'Wins by number of guesses': 'Victorias por número de intentos',
     Won: 'Victoria',
     'You have guessed everything!': '¡Has adivinado todos!',
@@ -309,8 +309,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Win a game to start your map.':
       'Gagnez une partie pour commencer votre carte.',
     'Win rate': 'Victoires',
-    'Win rate is wins divided by games played. A streak counts consecutive local days won; a loss or missed day ends it.':
-      'Le taux de victoire est le nombre de victoires divisé par le nombre de parties jouées. Une série compte les jours locaux consécutifs gagnés ; une défaite ou un jour manqué y met fin.',
+    'Win rate is wins divided by games played. A streak counts games won in a row; only a loss ends it.':
+      'Le taux de victoire est le nombre de victoires divisé par le nombre de parties jouées. Une série compte les parties gagnées à la suite ; seule une défaite y met fin.',
     'Wins by number of guesses': 'Victoires par nombre d’essais',
     Won: 'Gagnée',
     'You have guessed everything!': 'Vous avez tout deviné !',
@@ -453,8 +453,8 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     'Win a game to start your map.':
       'Gewinne ein Spiel, um deine Karte zu beginnen.',
     'Win rate': 'Siegquote',
-    'Win rate is wins divided by games played. A streak counts consecutive local days won; a loss or missed day ends it.':
-      'Die Gewinnquote ist die Zahl der Siege geteilt durch die gespielten Partien. Eine Serie zählt aufeinanderfolgende gewonnene Tage nach Ortszeit; eine Niederlage oder ein ausgelassener Tag beendet sie.',
+    'Win rate is wins divided by games played. A streak counts games won in a row; only a loss ends it.':
+      'Die Gewinnquote ist die Zahl der Siege geteilt durch die gespielten Partien. Eine Serie zählt in Folge gewonnene Partien; nur eine Niederlage beendet sie.',
     'Wins by number of guesses': 'Siege nach Anzahl der Versuche',
     Won: 'Gewonnen',
     'You have guessed everything!': 'Du hast alles erraten!',

@@ -263,7 +263,7 @@ export function createHistoryService(game: string, name: string) {
     },
 
     /** Aggregate stats for UI. */
-    getUserStats(maxGuesses: number, now = new Date()) {
+    getUserStats(maxGuesses: number) {
       const list = service.getAll();
       const played = list.length;
       const wins = list.filter((g) => g.result === 'won').length;
@@ -283,37 +283,13 @@ export function createHistoryService(game: string, name: string) {
         }
       }
 
-      let consecutiveWins = 0;
+      // A streak is games won in a row. Days not played do not end it.
+      let currentStreak = 0;
       let max = 0;
-      let previousDay: number | null = null;
-      for (const result of dailyResults) {
-        if (result.day === null) {
-          consecutiveWins = 0;
-          previousDay = null;
-          continue;
-        }
-
-        if (result.result === 'won') {
-          consecutiveWins =
-            previousDay !== null && result.day === previousDay + 1
-              ? consecutiveWins + 1
-              : 1;
-          max = Math.max(max, consecutiveWins);
-        } else {
-          consecutiveWins = 0;
-        }
-        previousDay = result.day;
+      for (const { result } of dailyResults) {
+        currentStreak = result === 'won' ? currentStreak + 1 : 0;
+        max = Math.max(max, currentStreak);
       }
-
-      const latestDay = dailyResults[dailyResults.length - 1];
-      const today = dayNumber(todayStr(now));
-      const currentStreak =
-        latestDay?.result === 'won' &&
-        latestDay.day !== null &&
-        today !== null &&
-        (latestDay.day === today || latestDay.day === today - 1)
-          ? consecutiveWins
-          : 0;
 
       // guess distribution (wins only)
       const dist = new Array(Math.max(1, maxGuesses)).fill(0);

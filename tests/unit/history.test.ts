@@ -113,7 +113,33 @@ describe('a record with a score and no country', () => {
   test('counts in the played, wins and streak figures', () => {
     const { history, record } = build();
     history.upsert(record);
-    const stats = history.getUserStats(6, new Date(2026, 1, 3));
+    const stats = history.getUserStats(6);
     expect(stats).toMatchObject({ played: 1, wins: 1, currentStreak: 1 });
+  });
+});
+
+describe('streaks', () => {
+  test('are games won in a row: missed days do not end them, a loss does', () => {
+    const history = createHistoryService('demo', 'Demo');
+    const record = history.buildRecord({
+      date: '2025-01-01',
+      result: 'won',
+      score: 1,
+    });
+    const on = (date: string, result: 'won' | 'lost') =>
+      history.upsert({ ...record, date, result });
+    on('2025-01-01', 'won');
+    on('2025-01-05', 'won');
+    on('2025-03-20', 'won');
+    expect(history.getUserStats(6)).toMatchObject({
+      currentStreak: 3,
+      maxStreak: 3,
+    });
+    on('2025-03-25', 'lost');
+    on('2025-04-02', 'won');
+    expect(history.getUserStats(6)).toMatchObject({
+      currentStreak: 1,
+      maxStreak: 3,
+    });
   });
 });

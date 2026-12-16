@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.1
+
+Fix: a streak is games won in a row. Missed days no longer end it. Streaks are
+calculated from saved history, so lost ones come back.
+
 ## 0.9.0
 
 Optional additions for games that are not played by guessing a country

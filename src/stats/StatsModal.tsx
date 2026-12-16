@@ -405,7 +405,7 @@ export function StatsModal({
             </div>
             <Text size="xs" c="dimmed">
               {t(
-                'Win rate is wins divided by games played. A streak counts consecutive local days won; a loss or missed day ends it.',
+                'Win rate is wins divided by games played. A streak counts games won in a row; only a loss ends it.',
               )}
             </Text>
             {history.length === 0 ? (
