@@ -25,21 +25,31 @@ export type ShareTextInput = {
   name: string;
   /** Which puzzle; a number reads the same in every language. */
   puzzle: number;
-  guessCount: number;
-  maxGuesses: number;
+  /** With `maxGuesses`, the "2/6" token. Leave either out for no token. */
+  guessCount?: number;
+  maxGuesses?: number;
   /** Best proximity; 100 if won. Left out of the text if undefined. */
   percent?: number;
   streakLabel: string;
   streak: number;
   lines: string[];
   url: string;
+  /**
+   * The whole first line, in place of "Name #12 2/6 (100%)". For a game with
+   * its own headline figure; `name`, `puzzle` and the like are then unused.
+   */
+  firstLine?: string;
 };
 
 export function buildShareText(input: ShareTextInput): string {
-  const tries = `${Math.max(1, input.guessCount)}/${input.maxGuesses}`;
+  const tries =
+    input.guessCount === undefined || input.maxGuesses === undefined
+      ? ''
+      : ` ${Math.max(1, input.guessCount)}/${input.maxGuesses}`;
   return [
-    `${input.name} #${input.puzzle} ${tries}` +
-      (input.percent === undefined ? '' : ` (${input.percent}%)`),
+    input.firstLine ??
+      `${input.name} #${input.puzzle}${tries}` +
+        (input.percent === undefined ? '' : ` (${input.percent}%)`),
     `🔥 ${input.streakLabel}: ${input.streak}`,
     ...input.lines,
     '',

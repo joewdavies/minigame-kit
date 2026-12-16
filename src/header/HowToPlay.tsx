@@ -8,15 +8,39 @@ import { formatDistanceKm } from '../logic/geo';
 type Props = {
   /** Sentences explaining the game, already translated. */
   intro: string[];
-  /** A far guess, a closer one and the answer. */
-  examples: [GuessView, GuessView, GuessView];
+  /** A far guess, a closer one and the answer. Not needed with `children`. */
+  examples?: [GuessView, GuessView, GuessView];
   /** For a game that shows only the direction of each guess. */
   directionOnly?: boolean;
+  /**
+   * The game's own body, in place of "Examples:" and the guess rows, for a
+   * game that is not played by guessing.
+   */
+  children?: React.ReactNode;
 };
 
 /** The "How to play" part of Help & About. */
-export function HowToPlay({ intro, examples, directionOnly = false }: Props) {
+export function HowToPlay({
+  intro,
+  examples,
+  directionOnly = false,
+  children,
+}: Props) {
   const { t, language } = useLanguage();
+
+  if (children !== undefined || !examples) {
+    return (
+      <Flex direction={'column'} gap={16}>
+        <Text fw={600}>{t('How to play')}</Text>
+        {intro.map((sentence) => (
+          <Text key={sentence} size="sm">
+            {sentence}
+          </Text>
+        ))}
+        {children}
+      </Flex>
+    );
+  }
   const [first, second, answer] = examples;
 
   return (

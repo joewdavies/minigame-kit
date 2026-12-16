@@ -8,6 +8,11 @@ export {
 export { GameLayout } from './game/GameLayout';
 export { GameStatus } from './game/status';
 export { useDailyGame } from './game/useDailyGame';
+export {
+  useDailyRound,
+  type DailyRoundOptions,
+  type FinishedStatus,
+} from './game/useDailyRound';
 
 export { Header } from './header/Header';
 export { HelpAbout } from './header/HelpAbout';
@@ -49,7 +54,7 @@ export {
   type ShareTextInput,
 } from './share/shareText';
 
-export { StatsModal } from './stats/StatsModal';
+export { StatsModal, type ScoreChart } from './stats/StatsModal';
 // The world map is `@joewdavies/minigame-kit/world-map`, to keep it out of a
 // game's first download.
 

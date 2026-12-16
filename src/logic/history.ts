@@ -8,6 +8,13 @@ export type GameResult = {
   guesses: string[]; // ordered guess names/codes
   guessCount: number; // number of guesses used
   finishedAt: number; // epoch ms
+  /**
+   * For a game scored in something other than guesses (hints used, seconds).
+   * Absent in a game that counts guesses.
+   */
+  score?: number;
+  /** A short note for the history list, for a game with no country. */
+  detail?: string;
 };
 
 type HistoryFile = {
@@ -95,21 +102,31 @@ function equalGameContent(a: GameResult, b: GameResult) {
     a.result === b.result &&
     a.guessCount === b.guessCount &&
     a.guesses.length === b.guesses.length &&
-    a.guesses.every((v, i) => v === b.guesses[i])
+    a.guesses.every((v, i) => v === b.guesses[i]) &&
+    a.score === b.score &&
+    a.detail === b.detail
   );
 }
 
 function isGameResult(value: unknown): value is GameResult {
   if (typeof value !== 'object' || value === null) return false;
   const game = value as Record<string, unknown>;
+  // A game without a country is told apart by its score.
+  const hasScore = game.score !== undefined;
   return (
+    (game.score === undefined ||
+      (typeof game.score === 'number' &&
+        Number.isFinite(game.score) &&
+        Math.abs(game.score) <= 1_000_000)) &&
+    (game.detail === undefined ||
+      (typeof game.detail === 'string' && game.detail.length <= 200)) &&
     typeof game.date === 'string' &&
     dayNumber(game.date) !== null &&
     typeof game.countryCode === 'string' &&
-    game.countryCode.trim().length > 0 &&
+    (game.countryCode.trim().length > 0 || hasScore) &&
     game.countryCode.length <= 20 &&
     typeof game.countryName === 'string' &&
-    game.countryName.trim().length > 0 &&
+    (game.countryName.trim().length > 0 || hasScore) &&
     game.countryName.length <= 200 &&
     (game.result === 'won' || game.result === 'lost') &&
     Array.isArray(game.guesses) &&
@@ -176,17 +193,15 @@ export function createHistoryService(game: string, name: string) {
 
     /** Convenience for building a game record quickly. */
     buildRecord({
-      countryCode,
-      countryName,
+      countryCode = '',
+      countryName = '',
       result,
-      guesses,
+      guesses = [],
       finishedAt = Date.now(),
       date = todayStr(),
-    }: Partial<GameResult> &
-      Pick<
-        GameResult,
-        'countryCode' | 'countryName' | 'result' | 'guesses'
-      >): GameResult {
+      score,
+      detail,
+    }: Partial<GameResult> & Pick<GameResult, 'result'>): GameResult {
       return {
         date,
         countryCode,
@@ -195,6 +210,9 @@ export function createHistoryService(game: string, name: string) {
         guesses,
         guessCount: guesses.length,
         finishedAt,
+        // Only present when given, so a guessing game's records are unchanged.
+        ...(score === undefined ? {} : { score }),
+        ...(detail === undefined ? {} : { detail }),
       };
     },
 
@@ -245,7 +263,7 @@ export function createHistoryService(game: string, name: string) {
     },
 
     /** Aggregate stats for UI. */
-    getUserStats(maxGuesses: number, now = new Date()) {
+    getUserStats(maxGuesses: number) {
       const list = service.getAll();
       const played = list.length;
       const wins = list.filter((g) => g.result === 'won').length;
@@ -265,37 +283,13 @@ export function createHistoryService(game: string, name: string) {
         }
       }
 
-      let consecutiveWins = 0;
+      // A streak is games won in a row. Days not played do not end it.
+      let currentStreak = 0;
       let max = 0;
-      let previousDay: number | null = null;
-      for (const result of dailyResults) {
-        if (result.day === null) {
-          consecutiveWins = 0;
-          previousDay = null;
-          continue;
-        }
-
-        if (result.result === 'won') {
-          consecutiveWins =
-            previousDay !== null && result.day === previousDay + 1
-              ? consecutiveWins + 1
-              : 1;
-          max = Math.max(max, consecutiveWins);
-        } else {
-          consecutiveWins = 0;
-        }
-        previousDay = result.day;
+      for (const { result } of dailyResults) {
+        currentStreak = result === 'won' ? currentStreak + 1 : 0;
+        max = Math.max(max, currentStreak);
       }
-
-      const latestDay = dailyResults[dailyResults.length - 1];
-      const today = dayNumber(todayStr(now));
-      const currentStreak =
-        latestDay?.result === 'won' &&
-        latestDay.day !== null &&
-        today !== null &&
-        (latestDay.day === today || latestDay.day === today - 1)
-          ? consecutiveWins
-          : 0;
 
       // guess distribution (wins only)
       const dist = new Array(Math.max(1, maxGuesses)).fill(0);

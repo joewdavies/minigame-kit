@@ -28,15 +28,29 @@ type Answer = {
 export function AnswerCard({
   answer,
   gameStatus,
-  guessCount,
+  guessCount = 0,
   share,
   detail,
   showFlag = true,
+  headline,
+  score,
+  showScore = true,
 }: {
-  answer: Answer;
+  /**
+   * The answer. Leave it out for a game with no single answer: there is then
+   * no flag and no Wikipedia link, and `headline` is the big line.
+   */
+  answer?: Answer;
   gameStatus: GameStatus;
-  guessCount: number;
+  /** Not needed when `score` or `showScore` says otherwise. */
+  guessCount?: number;
   share: React.ReactNode;
+  /** The big line, in place of the answer's name. Already translated. */
+  headline?: React.ReactNode;
+  /** The figure at the right of the title, in place of "3/6". */
+  score?: React.ReactNode;
+  /** False leaves out that figure (a game with no tries). Default true. */
+  showScore?: boolean;
   /** A quiet line under the answer, already translated. */
   detail?: React.ReactNode;
   /** Show the country's flag on a win. Not for a game whose answer is not the country. */
@@ -44,14 +58,16 @@ export function AnswerCard({
 }) {
   const { t } = useLanguage();
   const { maxGuesses } = useGameConfig();
-  const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(answer.name)}`;
+  const wikiUrl = answer
+    ? `https://en.wikipedia.org/wiki/${encodeURIComponent(answer.name)}`
+    : undefined;
   const won = gameStatus === 'won';
 
   return (
     <Flex direction="column" gap="var(--mgk-gap)" align="stretch" w="100%">
       <Card withBorder shadow="xs" p="sm" ta="left">
         <Flex gap="sm" align="center">
-          {won && showFlag && (
+          {won && showFlag && answer && (
             <Image
               src={getFlagURL(answer.code)}
               alt={`${answer.label} flag`}
@@ -75,39 +91,45 @@ export function AnswerCard({
               >
                 {won ? t('You won!') : t('Game over')}
               </Text>
-              <Text size="sm" fw={700}>
-                {guessCount}/{maxGuesses}
-              </Text>
+              {showScore && (
+                <Text size="sm" fw={700}>
+                  {score ?? `${guessCount}/${maxGuesses}`}
+                </Text>
+              )}
             </Flex>
-            <Text
-              size="xl"
-              fw={700}
-              lh={1.25}
-              maw="100%"
-              style={{ overflowWrap: 'anywhere' }}
-            >
-              {answer.label}
-            </Text>
+            {(headline ?? answer?.label) && (
+              <Text
+                size="xl"
+                fw={700}
+                lh={1.25}
+                maw="100%"
+                style={{ overflowWrap: 'anywhere' }}
+              >
+                {headline ?? answer?.label}
+              </Text>
+            )}
             {detail && (
               <Text size="sm" c="dimmed">
                 {detail}
               </Text>
             )}
-            <Anchor
-              href={wikiUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="sm"
-              // A link in a line of its own needs no underline to be found.
-              underline="hover"
-            >
-              <IconBrandWikipedia
-                size={15}
-                aria-hidden
-                style={{ verticalAlign: 'text-bottom' }}
-              />{' '}
-              {t('Wikipedia page')}
-            </Anchor>
+            {wikiUrl && (
+              <Anchor
+                href={wikiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                size="sm"
+                // A link in a line of its own needs no underline to be found.
+                underline="hover"
+              >
+                <IconBrandWikipedia
+                  size={15}
+                  aria-hidden
+                  style={{ verticalAlign: 'text-bottom' }}
+                />{' '}
+                {t('Wikipedia page')}
+              </Anchor>
+            )}
           </Flex>
         </Flex>
       </Card>

@@ -34,3 +34,22 @@ Shared kit for Joe W Davies' daily games (Statle, Trainle, Peakle and more).
 - `AnswerCard`: `showFlag` (default true) hides the country flag on a win.
 - `useMapCrosshair` and `Crosshair` (`src/map/mapCrosshair.tsx`): keyboard and
   screen-reader pointing for a game's own map (kit issue #4).
+
+## Options added for Crossworld (a game with no country and no guesses)
+
+All optional; the defaults are the old behaviour and are tested.
+
+- `useDailyRound<State>`: the round of `useDailyGame` (save by day, resume,
+  record once finished, scroll to the result, midnight reload) with an opaque
+  `State`. The game gives `initial`, `status`, `record` (and `parse`, `finish`).
+  `useDailyGame` is built on it.
+- `GameResult`: `score` and `detail`. `buildRecord` needs no country or
+  guesses (they are `''` and `[]`); a backup record with no country is valid
+  only with a `score`.
+- `StatsModal`: `scoreChart` hides the world map and shows scores (0 up) in
+  place of the guess distribution. All its texts are passed in, translated.
+- `HowToPlay`: `children` replace "Examples:" and the guess rows.
+- `AnswerCard`: `answer` optional (no flag, no Wikipedia), `headline`,
+  `score`, `showScore`. `buildShareText`: `firstLine`, and `guessCount` or
+  `maxGuesses` left out drops the tries. `ResultShare`: `lines`, `firstLine`,
+  `showTries`, and `measure` optional.

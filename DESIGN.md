@@ -126,6 +126,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | `GameResultSection`, `AnswerCard`      | Celebration; one result card (flag, result, score, answer as headline, optional `detail`, Wikipedia), Share, countdown |
 | `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                                                              |
 | `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight                                                            |
+| `useDailyRound`                        | The same for any state (not only guesses): `useDailyGame` is built on it                                               |
 | `createHistoryService`, `useUserStats` | History, streaks and statistics                                                                                        |
 
 Helpers: `todayKeyLocal`, `daysSince`, `msUntilLocalReset`, `seeded`,
