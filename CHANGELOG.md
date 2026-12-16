@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.2
+
+A Christmas win gets the same confetti as any other, in place of the drifting
+flakes. The `.christmas-celebration` element and its tokens are gone.
+
 ## 0.9.1
 
 Fix: a streak is games won in a row. Missed days no longer end it. Streaks are

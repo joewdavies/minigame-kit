@@ -54,63 +54,6 @@
   }
 }
 
-/* Christmas win: flakes instead of confetti. */
-.christmas-celebration {
-  position: absolute;
-  top: 1rem;
-  left: 50%;
-  z-index: var(--mgk-z-celebration);
-  pointer-events: none;
-}
-
-.christmas-celebration span {
-  position: absolute;
-  color: var(--mgk-christmas-flake);
-  font-size: 1.1rem;
-  opacity: 0;
-  animation: festive-snowflake var(--mgk-duration-festive) ease-out forwards;
-}
-
-.christmas-celebration span:nth-child(1) {
-  --x: -120px;
-  --y: 45px;
-}
-.christmas-celebration span:nth-child(2) {
-  --x: -85px;
-  --y: 85px;
-}
-.christmas-celebration span:nth-child(3) {
-  --x: -45px;
-  --y: 40px;
-}
-.christmas-celebration span:nth-child(4) {
-  --x: 0px;
-  --y: 90px;
-}
-.christmas-celebration span:nth-child(5) {
-  --x: 45px;
-  --y: 40px;
-}
-.christmas-celebration span:nth-child(6) {
-  --x: 85px;
-  --y: 85px;
-}
-.christmas-celebration span:nth-child(7) {
-  --x: 120px;
-  --y: 45px;
-}
-
-@keyframes festive-snowflake {
-  0% {
-    opacity: 1;
-    transform: translate(-50%, 0) scale(0.5);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(calc(-50% + var(--x)), var(--y)) scale(1);
-  }
-}
-
 /* A clue row arriving. */
 .mgk-enter {
   animation: mgk-enter var(--mgk-duration-enter) ease-out both;
