@@ -24,7 +24,6 @@
   --mgk-duration-emoji: 500ms;
   --mgk-duration-emoji-delay: 120ms;
   --mgk-duration-cell: 180ms;
-  --mgk-duration-festive: 1.8s;
   --mgk-duration-enter: 400ms;
   --mgk-ease-pulse: cubic-bezier(0.22, 1, 0.36, 1);
   --mgk-ease-dice: cubic-bezier(0.2, 0.9, 0.2, 1);
@@ -50,7 +49,6 @@
   --mgk-on-coffee: #000000;
 
   --mgk-flag-shadow: rgba(0, 0, 0, 0.15);
-  --mgk-christmas-flake: #2677a0;
 
   /* A green that white text can be read on (Mantine's are too light or teal). */
   --mgk-success-fill: #3d7a0e;
@@ -82,7 +80,6 @@
 }
 
 :root[data-mantine-color-scheme='dark'] {
-  --mgk-christmas-flake: #9bd6f0;
 }
 
 :root {

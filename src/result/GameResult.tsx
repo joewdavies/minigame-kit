@@ -3,11 +3,9 @@ import { Anchor, Card, Flex, Image, Text } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
 import { IconBrandWikipedia } from '@tabler/icons-react';
 import ConfettiExplosion from 'react-confetti-explosion';
-import { useChristmas } from '../christmas/ChristmasProvider';
 import { getFlagURL } from '../countries/flags';
 import { useGameConfig } from '../game/config';
 import type { GameStatus } from '../game/status';
-import { glyphs } from '../glyphs';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { ShareButton } from '../share/ShareButton';
 import { NextPuzzleCountdown } from './NextPuzzleCountdown';
@@ -151,7 +149,6 @@ type SectionProps = {
 export const GameResultSection = forwardRef<HTMLElement, SectionProps>(
   function GameResultSection({ gameStatus, children }, ref) {
     const { t } = useLanguage();
-    const { christmas } = useChristmas();
     const reducedMotion = useReducedMotion();
 
     return (
@@ -165,17 +162,7 @@ export const GameResultSection = forwardRef<HTMLElement, SectionProps>(
         }}
         aria-label={t('Game result')}
       >
-        {gameStatus === 'won' &&
-          !reducedMotion &&
-          (christmas ? (
-            <div className="christmas-celebration" aria-hidden="true">
-              {Array.from({ length: 7 }, (_, index) => (
-                <span key={index}>{glyphs.snowflake}</span>
-              ))}
-            </div>
-          ) : (
-            <ConfettiExplosion />
-          ))}
+        {gameStatus === 'won' && !reducedMotion && <ConfettiExplosion />}
         {children}
       </section>
     );
