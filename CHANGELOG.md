@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.3
+
+Optional: `useDailyRound` and `useDailyGame` take `atMidnight: 'notify'`. The
+page then does not reload at local midnight. The round in progress keeps its
+date (saves, result, history, streak), and the hook returns `newDay` (the new
+local day once it has come, also after sleep or a return from the background)
+and `startNewDay()` (reloads onto the new day). The default is `'reload'`, as
+before: Statle, Trainle and Peakle need no change and behave as they did.
+
 ## 0.9.2
 
 A Christmas win gets the same confetti as any other, in place of the drifting

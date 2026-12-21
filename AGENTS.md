@@ -53,3 +53,7 @@ All optional; the defaults are the old behaviour and are tested.
   `score`, `showScore`. `buildShareText`: `firstLine`, and `guessCount` or
   `maxGuesses` left out drops the tries. `ResultShare`: `lines`, `firstLine`,
   `showTries`, and `measure` optional.
+- `useDailyRound` / `useDailyGame`: `atMidnight` (`'reload'` default, or
+  `'notify'`). With `'notify'` there is no reload: the round keeps its date, and
+  `newDay` and `startNewDay()` let the game offer or start the new day. A game
+  that does not set it reloads at midnight, as before.
