@@ -35,13 +35,16 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
 );
 const day = '2026-02-03';
 
-const setup = () => {
+const setup = (
+  extra: { atMidnight?: 'reload' | 'notify'; day?: string } = {},
+) => {
   const history = createHistoryService('grid', 'Grid');
   const hook = renderHook(
     () =>
       useDailyRound<Grid>({
         history,
         day,
+        ...extra,
         initial: () => ({ letters: '', hints: 0, done: false }),
         status: (s) => (s.done ? 'won' : 'playing'),
         finish: (s) => ({ ...s, done: true }),
@@ -153,13 +156,105 @@ test('the page reloads at local midnight', () => {
     configurable: true,
     value: { ...original, reload },
   });
-  setup();
+  const { result } = setup();
   act(() => vi.advanceTimersByTime(24 * 3_600_000 + 2000));
   expect(reload).toHaveBeenCalled();
+  // The default tells the game nothing: it is gone before it could matter.
+  expect(result.current.newDay).toBeNull();
   Object.defineProperty(window, 'location', {
     configurable: true,
     value: original,
   });
+});
+
+// Local midnight of 4 Feb 2026 is two minutes away.
+const evening = () => new Date(2026, 1, 3, 23, 58, 0);
+const stubReload = () => {
+  const reload = vi.fn();
+  const original = window.location;
+  Object.defineProperty(window, 'location', {
+    configurable: true,
+    value: { ...original, reload },
+  });
+  return {
+    reload,
+    restore: () =>
+      Object.defineProperty(window, 'location', {
+        configurable: true,
+        value: original,
+      }),
+  };
+};
+
+test('with atMidnight "notify" nothing reloads and the game is told', () => {
+  vi.useFakeTimers({ now: evening() });
+  const { reload, restore } = stubReload();
+  const { result } = setup({ atMidnight: 'notify' });
+  act(() => result.current.setState((s) => ({ ...s, letters: 'AB' })));
+  expect(result.current.newDay).toBeNull();
+  act(() => vi.advanceTimersByTime(3 * 60_000));
+  expect(result.current.newDay).toBe('2026-02-04');
+  // The round is as it was, on its own date.
+  expect(result.current.day).toBe(day);
+  expect(result.current.state.letters).toBe('AB');
+  act(() => vi.advanceTimersByTime(24 * 3_600_000));
+  expect(reload).not.toHaveBeenCalled();
+  // Moving on is the game's call, and reloads.
+  act(() => result.current.startNewDay());
+  expect(reload).toHaveBeenCalledTimes(1);
+  restore();
+});
+
+test('a device that slept through midnight is told when the page returns', () => {
+  vi.useFakeTimers({ now: evening() });
+  const { result } = setup({ atMidnight: 'notify' });
+  // Asleep: the clock moves, no timer runs.
+  vi.setSystemTime(new Date(2026, 1, 4, 7, 30));
+  expect(result.current.newDay).toBeNull();
+  act(() => {
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  expect(result.current.newDay).toBe('2026-02-04');
+});
+
+test('a tab coming back from the background, and a late or early timer, are covered', () => {
+  vi.useFakeTimers({ now: evening() });
+  const first = setup({ atMidnight: 'notify' });
+  vi.setSystemTime(new Date(2026, 1, 4, 0, 5));
+  act(() => {
+    window.dispatchEvent(new Event('focus'));
+  });
+  expect(first.result.current.newDay).toBe('2026-02-04');
+  first.unmount();
+  // A clock set forward, with no event: the next look (within ten minutes).
+  vi.setSystemTime(new Date(2026, 1, 3, 12, 0));
+  const second = setup({ atMidnight: 'notify' });
+  vi.setSystemTime(new Date(2026, 1, 4, 12, 0));
+  expect(second.result.current.newDay).toBeNull();
+  act(() => vi.advanceTimersByTime(10 * 60_000));
+  expect(second.result.current.newDay).toBe('2026-02-04');
+});
+
+test('a round finished after midnight is recorded on its own date, and the streak goes on', () => {
+  vi.useFakeTimers({ now: evening() });
+  const { history, result, unmount } = setup({ atMidnight: 'notify' });
+  act(() => vi.advanceTimersByTime(3 * 60_000));
+  expect(result.current.newDay).toBe('2026-02-04');
+  // Finished at 00:01 on the 4th: still the puzzle of the 3rd.
+  act(() => result.current.setState((s) => ({ ...s, hints: 1, done: true })));
+  expect(localStorage.getItem('grid:daily:2026-02-03:finished')).toBe('won');
+  expect(localStorage.getItem('grid:daily:2026-02-04:finished')).toBeNull();
+  expect(history.getAll().map((g) => g.date)).toEqual(['2026-02-03']);
+  unmount();
+  // The player moves on: the page opens on the new day, and it is won too.
+  const next = setup({ atMidnight: 'notify', day: '2026-02-04' });
+  expect(next.result.current.state.done).toBe(false);
+  act(() => next.result.current.setState((s) => ({ ...s, done: true })));
+  expect(history.getAll().map((g) => g.date)).toEqual([
+    '2026-02-03',
+    '2026-02-04',
+  ]);
+  expect(history.getUserStats(1).currentStreak).toBe(2);
 });
 
 test('after the reveal a result below the fold is scrolled to', () => {

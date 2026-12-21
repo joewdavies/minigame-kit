@@ -36,6 +36,15 @@ export type DailyRoundOptions<State> = {
   record: (state: State, status: Finished, day: string) => GameResult;
   /** Record again when this changes (a different answer, say). */
   recordKey?: string;
+  /**
+   * What happens at local midnight. `'reload'` (the default) reloads the page,
+   * as the games have always done. `'notify'` leaves the round alone: it keeps
+   * its date for its saves, its result, the history and the streak, even if it
+   * is finished after midnight. `newDay` says a new day has come (also after a
+   * device slept through midnight or the tab came back from the background),
+   * and the game calls `startNewDay` when it wants to move on.
+   */
+  atMidnight?: 'reload' | 'notify';
 };
 
 /**
@@ -53,6 +62,7 @@ export function useDailyRound<State>({
   finish,
   record,
   recordKey,
+  atMidnight = 'reload',
 }: DailyRoundOptions<State>) {
   const { id, maxGuesses } = useGameConfig();
   const [today] = useState(() => day ?? todayKeyLocal());
@@ -158,14 +168,54 @@ export function useDailyRound<State>({
     upsert(recordRef.current(state, gameStatus, today));
   }, [gameStatus, state, upsert, today, finishedKey, recordKey]);
 
-  // A new puzzle at local midnight.
+  const notify = atMidnight === 'notify';
+
+  // A new puzzle at local midnight: the page reloads (the default).
   useEffect(() => {
+    if (notify) return;
     const timer = window.setTimeout(
       () => window.location.reload(),
       msUntilLocalReset() + 1000,
     );
     return () => clearTimeout(timer);
-  }, []);
+  }, [notify]);
+
+  // Or the round stays and the game is told. The day is the calendar day the
+  // page opened on, whatever `day` says (a game may play another date).
+  const [openedOn] = useState(() => todayKeyLocal());
+  const [newDay, setNewDay] = useState<string | null>(null);
+  useEffect(() => {
+    if (!notify) return;
+    let timer: number | undefined;
+    const check = () => {
+      window.clearTimeout(timer);
+      const now = todayKeyLocal();
+      if (now !== openedOn) {
+        setNewDay(now);
+        return;
+      }
+      // Never a long wait: a timer is late after sleep, and wrong if the clock
+      // or the time zone changes. Looking again also on return to the page.
+      timer = window.setTimeout(
+        check,
+        Math.min(msUntilLocalReset() + 1000, 10 * 60_000),
+      );
+    };
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') check();
+    };
+    check();
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', check);
+    window.addEventListener('pageshow', check);
+    return () => {
+      window.clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', check);
+      window.removeEventListener('pageshow', check);
+    };
+  }, [notify, openedOn]);
+  const startNewDay = useCallback(() => window.location.reload(), []);
 
   return {
     state,
@@ -179,5 +229,12 @@ export function useDailyRound<State>({
     endRevealDone,
     finishReveal: useCallback(() => setEndRevealDone(true), []),
     resultRef,
+    /**
+     * With `atMidnight: 'notify'`: the new local day, once it has come; else
+     * null. The round in progress is untouched.
+     */
+    newDay,
+    /** Move to the new day's round (reloads the page, as midnight used to). */
+    startNewDay,
   };
 }

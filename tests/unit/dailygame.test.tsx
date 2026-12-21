@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { MantineProvider } from '@mantine/core';
 import { act, cleanup, renderHook } from '@testing-library/react';
-import { afterEach, beforeAll, beforeEach, expect, test } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 import { GameConfigContext, type GameConfig } from '../../src/game/config';
 import { useDailyGame } from '../../src/game/useDailyGame';
 import { LanguageProvider } from '../../src/i18n/LanguageProvider';
@@ -118,4 +118,22 @@ test('the finish of the reveal is reported', () => {
   expect(result.current.endRevealDone).toBe(false);
   act(() => result.current.finishReveal());
   expect(result.current.endRevealDone).toBe(true);
+});
+
+test('useDailyGame passes the midnight setting on, and keeps the old default', () => {
+  vi.useFakeTimers({ now: new Date(2026, 0, 5, 23, 58) });
+  const history = createHistoryService('demo', 'Demo');
+  const notify = renderHook(
+    () => useDailyGame({ answer, history, day, atMidnight: 'notify' }),
+    { wrapper },
+  );
+  const plain = renderHook(() => useDailyGame({ answer, history, day }), {
+    wrapper,
+  });
+  act(() => vi.advanceTimersByTime(3 * 60_000));
+  // "notify": told, with a way to move on. The default is the reload, and says nothing.
+  expect(notify.result.current.newDay).toBe('2026-01-06');
+  expect(typeof notify.result.current.startNewDay).toBe('function');
+  expect(plain.result.current.newDay).toBeNull();
+  vi.useRealTimers();
 });

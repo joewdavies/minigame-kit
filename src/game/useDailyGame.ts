@@ -19,6 +19,8 @@ type Options = {
   history: HistoryService;
   /** The local day being played. */
   day?: string;
+  /** What happens at local midnight: see `useDailyRound`. */
+  atMidnight?: 'reload' | 'notify';
 };
 
 type Setter<T> = T | ((previous: T) => T);
@@ -30,7 +32,7 @@ const resolve = <T>(next: Setter<T>, previous: T): T =>
  * celebrated after the last reveal, and replaced at local midnight. It is
  * `useDailyRound` with a state of guesses.
  */
-export function useDailyGame({ answer, history, day }: Options) {
+export function useDailyGame({ answer, history, day, atMidnight }: Options) {
   const { maxGuesses } = useGameConfig();
   const { t } = useLanguage();
   const [value, setValue] = useState('');
@@ -38,6 +40,7 @@ export function useDailyGame({ answer, history, day }: Options) {
   const round = useDailyRound<PersistedRound>({
     history,
     day,
+    atMidnight,
     initial: () => ({
       guesses: Array(maxGuesses).fill(''),
       guessCount: 0,
@@ -133,5 +136,7 @@ export function useDailyGame({ answer, history, day }: Options) {
     endRevealDone,
     finishReveal: round.finishReveal,
     resultRef: round.resultRef,
+    newDay: round.newDay,
+    startNewDay: round.startNewDay,
   };
 }
