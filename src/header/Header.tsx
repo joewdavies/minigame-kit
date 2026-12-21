@@ -23,7 +23,7 @@ type Props = {
 
 /** Help, stats · logo · language, theme. No other items. */
 export function Header({ help, stats }: Props) {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, languages: offered, setLanguage, t } = useLanguage();
   const { id } = useGameConfig();
 
   return (
@@ -42,31 +42,35 @@ export function Header({ help, stats }: Props) {
       </Flex>
       <Logo />
       <Flex gap={6} justify="flex-end">
-        <Menu position="bottom-end" withinPortal>
-          <Menu.Target>
-            <Tooltip label={t('Change language')} withArrow>
-              <ActionIcon
-                size={sizes.headerButton}
-                variant="default"
-                aria-label={t('Change language')}
-              >
-                <IconLanguage size={sizes.headerIcon} stroke={1.5} />
-              </ActionIcon>
-            </Tooltip>
-          </Menu.Target>
-          <Menu.Dropdown>
-            {languages.map(({ code, label }) => (
-              <Menu.Item
-                key={code}
-                onClick={() => setLanguage(code)}
-                rightSection={language === code ? glyphs.selected : null}
-                aria-current={language === code ? 'true' : undefined}
-              >
-                {label}
-              </Menu.Item>
-            ))}
-          </Menu.Dropdown>
-        </Menu>
+        {offered.length > 1 && (
+          <Menu position="bottom-end" withinPortal>
+            <Menu.Target>
+              <Tooltip label={t('Change language')} withArrow>
+                <ActionIcon
+                  size={sizes.headerButton}
+                  variant="default"
+                  aria-label={t('Change language')}
+                >
+                  <IconLanguage size={sizes.headerIcon} stroke={1.5} />
+                </ActionIcon>
+              </Tooltip>
+            </Menu.Target>
+            <Menu.Dropdown>
+              {languages
+                .filter(({ code }) => offered.includes(code))
+                .map(({ code, label }) => (
+                  <Menu.Item
+                    key={code}
+                    onClick={() => setLanguage(code)}
+                    rightSection={language === code ? glyphs.selected : null}
+                    aria-current={language === code ? 'true' : undefined}
+                  >
+                    {label}
+                  </Menu.Item>
+                ))}
+            </Menu.Dropdown>
+          </Menu>
+        )}
         <ModeToggle />
       </Flex>
     </Box>

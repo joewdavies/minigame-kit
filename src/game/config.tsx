@@ -1,3 +1,4 @@
+import type { Language } from '../i18n/types';
 import { createContext, useContext } from 'react';
 
 /** Everything the shared interface needs to know about one game. */
@@ -12,6 +13,12 @@ export type GameConfig = {
   /** Where it is published, as it appears in share text. */
   url: string;
   repoUrl: string;
+  /**
+   * The languages the game offers. Default: all four. With one, that language
+   * is always used (whatever the browser or an earlier choice says), the
+   * language menu is hidden, and the page's `lang` follows it.
+   */
+  languages?: readonly Language[];
   /** Header icons, 28px high, for light and dark. */
   logo: {
     light: string;
