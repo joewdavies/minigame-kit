@@ -28,6 +28,7 @@ export function AnswerCard({
   gameStatus,
   guessCount = 0,
   share,
+  shareFirst = false,
   detail,
   showFlag = true,
   headline,
@@ -43,6 +44,11 @@ export function AnswerCard({
   /** Not needed when `score` or `showScore` says otherwise. */
   guessCount?: number;
   share: React.ReactNode;
+  /**
+   * Put `share` before the card, in the page's order and so in the Tab and
+   * reading order too, for a game whose card is long. Default false.
+   */
+  shareFirst?: boolean;
   /** The big line, in place of the answer's name. Already translated. */
   headline?: React.ReactNode;
   /** The figure at the right of the title, in place of "3/6". */
@@ -63,6 +69,7 @@ export function AnswerCard({
 
   return (
     <Flex direction="column" gap="var(--mgk-gap)" align="stretch" w="100%">
+      {shareFirst && share}
       <Card withBorder shadow="xs" p="sm" ta="left">
         <Flex gap="sm" align="center">
           {won && showFlag && answer && (
@@ -132,7 +139,7 @@ export function AnswerCard({
         </Flex>
       </Card>
 
-      {share}
+      {!shareFirst && share}
 
       <NextPuzzleCountdown />
     </Flex>

@@ -92,3 +92,19 @@ test('with no answer and no headline nothing stands in the headline', () => {
   expect(screen.getByRole('heading', { name: 'Game over' })).toBeTruthy();
   expect(screen.queryByRole('link')).toBeNull();
 });
+
+test('share comes after the card by default, and before it with shareFirst', () => {
+  const order = () => {
+    const share = screen.getByText('SHARE');
+    const name = screen.getByText('Belarus');
+    return share.compareDocumentPosition(name) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+      ? 'share first'
+      : 'card first';
+  };
+  card({ share: <button>SHARE</button> });
+  expect(order()).toBe('card first');
+  cleanup();
+  card({ share: <button>SHARE</button>, shareFirst: true });
+  expect(order()).toBe('share first');
+});

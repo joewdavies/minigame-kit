@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.4
+
+Optional: `AnswerCard` takes `shareFirst`. The share button then comes before
+the card in the markup, so in the Tab and reading order as well as on screen.
+The default is `false`: Statle, Trainle and Peakle are unchanged.
+
 ## 0.9.3
 
 Optional: `useDailyRound` and `useDailyGame` take `atMidnight: 'notify'`. The
