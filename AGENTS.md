@@ -32,6 +32,7 @@ Shared kit for Joe W Davies' daily games (Statle, Trainle, Peakle and more).
   proximity squares, and no percent in the first line (`percent` is optional in
   `buildShareText`).
 - `AnswerCard`: `showFlag` (default true) hides the country flag on a win.
+- `AnswerCard`: `shareFirst` (default false) puts `share` before the card in the markup, so in Tab and reading order too. Not CSS order.
 - `useMapCrosshair` and `Crosshair` (`src/map/mapCrosshair.tsx`): keyboard and
   screen-reader pointing for a game's own map (kit issue #4).
 
