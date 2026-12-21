@@ -29,7 +29,11 @@ export function GameProviders({ config, translations, children }: Props) {
       defaultColorScheme="auto"
     >
       <GameConfigContext.Provider value={config}>
-        <LanguageProvider game={config.id} translations={translations}>
+        <LanguageProvider
+          game={config.id}
+          translations={translations}
+          languages={config.languages}
+        >
           <ChristmasProvider game={config.id}>
             <CloseLabels>
               <Notifications position="bottom-center" />

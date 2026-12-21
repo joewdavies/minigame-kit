@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.5
+
+Optional: `GameConfig.languages`, the languages a game offers (default: all
+four). With one language, it is always used whatever the browser or a saved
+choice says, the language menu is hidden and the page's `lang` follows it.
+The default changes nothing: Statle, Trainle and Peakle are unchanged.
+
 ## 0.9.4
 
 Optional: `AnswerCard` takes `shareFirst`. The share button then comes before
