@@ -20,6 +20,7 @@ import {
   useRef,
   useState,
   type ComponentType,
+  type ReactNode,
 } from 'react';
 import CountUp from 'react-countup';
 import { countriesMap, getCountryName } from '../countries/countries';
@@ -35,6 +36,7 @@ import {
 } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
 import { durations, sizes } from '../tokens';
+import { CountryList } from './CountryList';
 import classes from './StatsModal.module.css';
 
 // The map and its geometry are large, so they load when first looked at. If
@@ -146,8 +148,11 @@ export type ScoreChart = {
   averageLabel: string;
   /** Beside each recent game: "Hints". */
   scoreLabel: string;
-  /** Spoken for a bar: "2 hints: 3 wins". */
-  rowLabel: (score: number, wins: number) => string;
+  /**
+   * Spoken for a bar: "2 hints: 3 wins". `orMore` is true for the last bar
+   * when it also holds higher scores: say "11+ hints".
+   */
+  rowLabel: (score: number, wins: number, orMore: boolean) => string;
 };
 
 /** The most bars in a score chart; higher scores share the last. */
@@ -156,10 +161,17 @@ const SCORE_BARS = 12;
 export function StatsModal({
   service,
   scoreChart,
+  extra,
 }: {
   service: HistoryService;
   /** Show scores in place of guesses and countries. Default: guesses. */
   scoreChart?: ScoreChart;
+  /**
+   * A card of the game's own, between the chart and the recent games. It is
+   * mounted only while the dialog is open, and not before the first game. A
+   * lazy child needs no Suspense of its own.
+   */
+  extra?: ReactNode;
 }) {
   const [opened, { open, close }] = useDisclosure(false);
   const [view, setView] = useState<'stats' | 'clear' | 'restore'>('stats');
@@ -217,6 +229,9 @@ export function StatsModal({
     return counts;
   }, [scoreChart, history, userStats.guessDistribution]);
   const firstBar = scoreChart ? 0 : 1;
+  const beyondBars =
+    !!scoreChart &&
+    wins.some((game) => Math.round(game.score ?? 0) >= SCORE_BARS);
   const distMax = Math.max(1, ...distribution);
   const recent = [...history].reverse();
   const visibleGames = showAll ? recent : recent.slice(0, RECENT_LIMIT);
@@ -439,14 +454,11 @@ export function StatsModal({
                         <Text size="xs" c="dimmed">
                           {t('Teal: won · Grey: not yet won')}
                         </Text>
-                        <details className={classes.countryList}>
-                          <summary>{t('View countries won')}</summary>
-                          <ul>
-                            {wonCountries.map(([code, name]) => (
-                              <li key={code}>{name}</li>
-                            ))}
-                          </ul>
-                        </details>
+                        <CountryList
+                          summary={t('View countries won')}
+                          codes={correctCodes}
+                          names={new Map(wonCountries)}
+                        />
                       </>
                     )}
                   </Card>
@@ -470,36 +482,55 @@ export function StatsModal({
                         {average}
                       </Text>
                       <div className={classes.distribution} role="list">
-                        {distribution.map((count, i) => (
-                          <div
-                            key={i}
-                            className={classes.distributionRow}
-                            role="listitem"
-                            aria-label={
-                              scoreChart
-                                ? scoreChart.rowLabel(i + firstBar, count)
-                                : t('{guesses} guesses: {wins} wins')
-                                    .replace('{guesses}', String(i + 1))
-                                    .replace('{wins}', String(count))
-                            }
-                          >
-                            <span aria-hidden="true">{i + firstBar}</span>
+                        {distribution.map((count, i) => {
+                          const orMore = beyondBars && i === SCORE_BARS - 1;
+                          return (
                             <div
-                              className={classes.barTrack}
-                              aria-hidden="true"
+                              key={i}
+                              className={classes.distributionRow}
+                              role="listitem"
+                              aria-label={
+                                scoreChart
+                                  ? scoreChart.rowLabel(
+                                      i + firstBar,
+                                      count,
+                                      orMore,
+                                    )
+                                  : t('{guesses} guesses: {wins} wins')
+                                      .replace('{guesses}', String(i + 1))
+                                      .replace('{wins}', String(count))
+                              }
                             >
+                              <span aria-hidden="true">
+                                {i + firstBar}
+                                {orMore && '+'}
+                              </span>
                               <div
-                                className={classes.barFill}
-                                style={{ width: `${(count / distMax) * 100}%` }}
-                              />
+                                className={classes.barTrack}
+                                aria-hidden="true"
+                              >
+                                <div
+                                  className={classes.barFill}
+                                  style={{
+                                    width: `${(count / distMax) * 100}%`,
+                                  }}
+                                />
+                              </div>
+                              <span aria-hidden="true">{count}</span>
                             </div>
-                            <span aria-hidden="true">{count}</span>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </>
                   )}
                 </Card>
+                {extra && (
+                  <Card withBorder p="sm">
+                    <Suspense fallback={<div className={classes.mapSpace} />}>
+                      {extra}
+                    </Suspense>
+                  </Card>
+                )}
                 <Card withBorder p="sm">
                   <Text fw={600} size="sm">
                     {t('Recent games')}

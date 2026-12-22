@@ -119,6 +119,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | `HelpAbout`, `HowToPlay`               | The only explanation, opened by the `?` button                                                                         |
 | `StatsModal`                           | Played, win rate, streaks, world map, distribution, recent games, backup                                               |
 | `@joewdavies/minigame-kit/world-map`   | The map alone; loaded only when statistics open, so not in the main export                                             |
+| `CountryList`                          | The names under a world map, in the player's language                                                                  |
 | `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                                                            |
 | `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                                                             |
 | `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone        |

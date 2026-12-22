@@ -49,6 +49,10 @@ All optional; the defaults are the old behaviour and are tested.
   only with a `score`.
 - `StatsModal`: `scoreChart` hides the world map and shows scores (0 up) in
   place of the guess distribution. All its texts are passed in, translated.
+- `StatsModal`: `extra`, the game's own card in the statistics. `WorldMap`:
+  `wonColor`, `otherColor`, `borderColor`. `CountryList`: the list under it.
+- `GameConfig.repoUrl` is optional (no GitHub button without it). `scoreChart`'s
+  `rowLabel` gets `orMore` for the "11+" bar.
 - `HowToPlay`: `children` replace "Examples:" and the guess rows.
 - `AnswerCard`: `answer` optional (no flag, no Wikipedia), `headline`,
   `score`, `showScore`. `buildShareText`: `firstLine`, and `guessCount` or

@@ -80,16 +80,18 @@ export function HelpAbout({ rules, about }: Props) {
             >
               {t('Buy Me A Coffee')}
             </Button>
-            <Button
-              component="a"
-              href={repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="default"
-              leftSection={<IconBrandGithub size={20} stroke={1.75} />}
-            >
-              GitHub
-            </Button>
+            {repoUrl && (
+              <Button
+                component="a"
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="default"
+                leftSection={<IconBrandGithub size={20} stroke={1.75} />}
+              >
+                GitHub
+              </Button>
+            )}
           </Flex>
         </Flex>
       </Modal>
