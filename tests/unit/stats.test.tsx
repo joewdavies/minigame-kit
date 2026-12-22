@@ -2,10 +2,12 @@
 import { MantineProvider } from '@mantine/core';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { lazy, type ReactNode } from 'react';
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 import { GameConfigContext, type GameConfig } from '../../src/game/config';
 import { LanguageProvider } from '../../src/i18n/LanguageProvider';
 import { createHistoryService } from '../../src/logic/history';
+import { CountryList } from '../../src/stats/CountryList';
 import { StatsModal, type ScoreChart } from '../../src/stats/StatsModal';
 
 vi.mock('../../src/stats/WorldMap', () => ({
@@ -32,12 +34,12 @@ afterEach(cleanup);
 const config = { id: 'demo', name: 'Demo', maxGuesses: 6 } as GameConfig;
 const history = createHistoryService('demo', 'Demo');
 
-const open = async (scoreChart?: ScoreChart) => {
+const open = async (scoreChart?: ScoreChart, extra?: ReactNode) => {
   render(
     <MantineProvider>
       <LanguageProvider game="demo">
         <GameConfigContext.Provider value={config}>
-          <StatsModal service={history} scoreChart={scoreChart} />
+          <StatsModal service={history} scoreChart={scoreChart} extra={extra} />
         </GameConfigContext.Provider>
       </LanguageProvider>
     </MantineProvider>,
@@ -121,4 +123,49 @@ test('an empty score chart asks for a win', async () => {
   );
   await open(chart);
   expect(screen.getByText('Your wins will appear here.')).toBeTruthy();
+});
+
+test('extra is a card before the recent games, mounted with the dialog', async () => {
+  history.upsert(
+    history.buildRecord({ date: '2026-02-04', result: 'won', score: 1 }),
+  );
+  const load = vi.fn(async () => ({ default: () => <p>My map</p> }));
+  const Lazy = lazy(load);
+  await open(undefined, <Lazy />);
+  const mine = await screen.findByText('My map');
+  expect(mine.compareDocumentPosition(screen.getByText('Recent games'))).toBe(
+    Node.DOCUMENT_POSITION_FOLLOWING,
+  );
+  expect(load).toHaveBeenCalledOnce();
+});
+
+test('extra is not mounted while the dialog is closed', () => {
+  const Extra = vi.fn(() => null);
+  history.upsert(
+    history.buildRecord({ date: '2026-02-04', result: 'won', score: 1 }),
+  );
+  render(
+    <MantineProvider>
+      <LanguageProvider game="demo">
+        <GameConfigContext.Provider value={config}>
+          <StatsModal service={history} extra={<Extra />} />
+        </GameConfigContext.Provider>
+      </LanguageProvider>
+    </MantineProvider>,
+  );
+  expect(Extra).not.toHaveBeenCalled();
+});
+
+test('the country list names territories too, sorted by name', async () => {
+  render(
+    <LanguageProvider game="demo">
+      <CountryList summary="Covered" codes={['GL', 'EL', 'FR', 'XYZ']} />
+    </LanguageProvider>,
+  );
+  expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual([
+    'France',
+    'Greece',
+    'Greenland',
+    'XYZ',
+  ]);
 });

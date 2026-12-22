@@ -20,6 +20,7 @@ import {
   useRef,
   useState,
   type ComponentType,
+  type ReactNode,
 } from 'react';
 import CountUp from 'react-countup';
 import { countriesMap, getCountryName } from '../countries/countries';
@@ -35,6 +36,7 @@ import {
 } from '../logic/history';
 import { useUserStats } from '../logic/useUserStats';
 import { durations, sizes } from '../tokens';
+import { CountryList } from './CountryList';
 import classes from './StatsModal.module.css';
 
 // The map and its geometry are large, so they load when first looked at. If
@@ -156,10 +158,17 @@ const SCORE_BARS = 12;
 export function StatsModal({
   service,
   scoreChart,
+  extra,
 }: {
   service: HistoryService;
   /** Show scores in place of guesses and countries. Default: guesses. */
   scoreChart?: ScoreChart;
+  /**
+   * A card of the game's own, between the chart and the recent games. It is
+   * mounted only while the dialog is open, and not before the first game. A
+   * lazy child needs no Suspense of its own.
+   */
+  extra?: ReactNode;
 }) {
   const [opened, { open, close }] = useDisclosure(false);
   const [view, setView] = useState<'stats' | 'clear' | 'restore'>('stats');
@@ -439,14 +448,11 @@ export function StatsModal({
                         <Text size="xs" c="dimmed">
                           {t('Teal: won · Grey: not yet won')}
                         </Text>
-                        <details className={classes.countryList}>
-                          <summary>{t('View countries won')}</summary>
-                          <ul>
-                            {wonCountries.map(([code, name]) => (
-                              <li key={code}>{name}</li>
-                            ))}
-                          </ul>
-                        </details>
+                        <CountryList
+                          summary={t('View countries won')}
+                          codes={correctCodes}
+                          names={new Map(wonCountries)}
+                        />
                       </>
                     )}
                   </Card>
@@ -500,6 +506,13 @@ export function StatsModal({
                     </>
                   )}
                 </Card>
+                {extra && (
+                  <Card withBorder p="sm">
+                    <Suspense fallback={<div className={classes.mapSpace} />}>
+                      {extra}
+                    </Suspense>
+                  </Card>
+                )}
                 <Card withBorder p="sm">
                   <Text fw={600} size="sm">
                     {t('Recent games')}

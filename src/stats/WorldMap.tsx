@@ -6,7 +6,20 @@ import { useEffect, useRef } from 'react';
 import { colours } from '../tokens';
 import worldTopoJSON from './world-topo.json';
 
-export function WorldMap({ correctCodes }: { correctCodes: string[] }) {
+export function WorldMap({
+  correctCodes,
+  wonColor,
+  otherColor,
+  borderColor,
+}: {
+  correctCodes: string[];
+  /** Any CSS colour, variables too, for the countries in `correctCodes`. */
+  wonColor?: string;
+  /** Any CSS colour for the other countries. */
+  otherColor?: string;
+  /** Any CSS colour: draws thin borders between countries. Default: none. */
+  borderColor?: string;
+}) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -51,9 +64,11 @@ export function WorldMap({ correctCodes }: { correctCodes: string[] }) {
 
       const fillColor = (iso: string) => {
         return correct.has(normalizeCode(iso))
-          ? colours.mapWon
-          : colours.mapOther;
+          ? (wonColor ?? colours.mapWon)
+          : (otherColor ?? colours.mapOther);
       };
+      const fill = (d: any) =>
+        fillColor(d.id || d.properties.ISO_A3 || d.properties.iso_a3);
 
       svg
         .attr('viewBox', `0 0 ${width} ${height}`)
@@ -65,9 +80,14 @@ export function WorldMap({ correctCodes }: { correctCodes: string[] }) {
         .join('path')
         .attr('class', 'country')
         .attr('d', (d: any) => path(d) as string)
-        .attr('fill', (d: any) =>
-          fillColor(d.id || d.properties.ISO_A3 || d.properties.iso_a3),
-        );
+        .attr('fill', fill);
+
+      // Styles, not attributes: only CSS reads var(). Set only when asked, so
+      // the default markup stays as it was.
+      if (wonColor || otherColor) countries.style('fill', fill);
+      if (borderColor) {
+        countries.style('stroke', borderColor).style('stroke-width', '0.5px');
+      }
 
       countries
         .append('title')
@@ -82,7 +102,7 @@ export function WorldMap({ correctCodes }: { correctCodes: string[] }) {
     observer.observe(container);
 
     return () => observer.disconnect();
-  }, [correctCodes]);
+  }, [correctCodes, wonColor, otherColor, borderColor]);
 
   return (
     <div

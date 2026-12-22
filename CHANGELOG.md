@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.9.6
+
+Optional, for a map of a game's own in the statistics:
+
+- `StatsModal` takes `extra`, a card between the chart and the recent games,
+  mounted only while the dialog is open (and only once a game is recorded).
+- `WorldMap` takes `wonColor`, `otherColor` and `borderColor` (any CSS colour,
+  variables too).
+- `CountryList`: the list under the map, with names in the player's language,
+  territories included.
+
+The defaults change nothing: Statle, Trainle and Peakle are unchanged.
+
 ## 0.9.5
 
 Optional: `GameConfig.languages`, the languages a game offers (default: all

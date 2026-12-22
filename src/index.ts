@@ -55,6 +55,7 @@ export {
 } from './share/shareText';
 
 export { StatsModal, type ScoreChart } from './stats/StatsModal';
+export { CountryList } from './stats/CountryList';
 // The world map is `@joewdavies/minigame-kit/world-map`, to keep it out of a
 // game's first download.
 
