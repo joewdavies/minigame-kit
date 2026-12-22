@@ -148,8 +148,11 @@ export type ScoreChart = {
   averageLabel: string;
   /** Beside each recent game: "Hints". */
   scoreLabel: string;
-  /** Spoken for a bar: "2 hints: 3 wins". */
-  rowLabel: (score: number, wins: number) => string;
+  /**
+   * Spoken for a bar: "2 hints: 3 wins". `orMore` is true for the last bar
+   * when it also holds higher scores: say "11+ hints".
+   */
+  rowLabel: (score: number, wins: number, orMore: boolean) => string;
 };
 
 /** The most bars in a score chart; higher scores share the last. */
@@ -226,6 +229,9 @@ export function StatsModal({
     return counts;
   }, [scoreChart, history, userStats.guessDistribution]);
   const firstBar = scoreChart ? 0 : 1;
+  const beyondBars =
+    !!scoreChart &&
+    wins.some((game) => Math.round(game.score ?? 0) >= SCORE_BARS);
   const distMax = Math.max(1, ...distribution);
   const recent = [...history].reverse();
   const visibleGames = showAll ? recent : recent.slice(0, RECENT_LIMIT);
@@ -476,32 +482,44 @@ export function StatsModal({
                         {average}
                       </Text>
                       <div className={classes.distribution} role="list">
-                        {distribution.map((count, i) => (
-                          <div
-                            key={i}
-                            className={classes.distributionRow}
-                            role="listitem"
-                            aria-label={
-                              scoreChart
-                                ? scoreChart.rowLabel(i + firstBar, count)
-                                : t('{guesses} guesses: {wins} wins')
-                                    .replace('{guesses}', String(i + 1))
-                                    .replace('{wins}', String(count))
-                            }
-                          >
-                            <span aria-hidden="true">{i + firstBar}</span>
+                        {distribution.map((count, i) => {
+                          const orMore = beyondBars && i === SCORE_BARS - 1;
+                          return (
                             <div
-                              className={classes.barTrack}
-                              aria-hidden="true"
+                              key={i}
+                              className={classes.distributionRow}
+                              role="listitem"
+                              aria-label={
+                                scoreChart
+                                  ? scoreChart.rowLabel(
+                                      i + firstBar,
+                                      count,
+                                      orMore,
+                                    )
+                                  : t('{guesses} guesses: {wins} wins')
+                                      .replace('{guesses}', String(i + 1))
+                                      .replace('{wins}', String(count))
+                              }
                             >
+                              <span aria-hidden="true">
+                                {i + firstBar}
+                                {orMore && '+'}
+                              </span>
                               <div
-                                className={classes.barFill}
-                                style={{ width: `${(count / distMax) * 100}%` }}
-                              />
+                                className={classes.barTrack}
+                                aria-hidden="true"
+                              >
+                                <div
+                                  className={classes.barFill}
+                                  style={{
+                                    width: `${(count / distMax) * 100}%`,
+                                  }}
+                                />
+                              </div>
+                              <span aria-hidden="true">{count}</span>
                             </div>
-                            <span aria-hidden="true">{count}</span>
-                          </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </>
                   )}

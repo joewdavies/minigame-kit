@@ -11,6 +11,12 @@ Optional, for a map of a game's own in the statistics:
 - `CountryList`: the list under the map, with names in the player's language,
   territories included.
 
+Also:
+
+- `GameConfig.repoUrl` is optional: without it Help & About has no GitHub button.
+- With a `scoreChart`, the last bar is labelled "11+" when it holds scores above
+  11, and `rowLabel` gets a third argument, `orMore`, to say the same.
+
 The defaults change nothing: Statle, Trainle and Peakle are unchanged.
 
 ## 0.9.5

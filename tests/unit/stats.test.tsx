@@ -169,3 +169,19 @@ test('the country list names territories too, sorted by name', async () => {
     'XYZ',
   ]);
 });
+
+test.each([
+  [11, '11'],
+  [14, '11+'],
+])('a best score of %i labels the last bar %s', async (score, label) => {
+  history.upsert(
+    history.buildRecord({ date: '2026-02-04', result: 'won', score }),
+  );
+  await open({
+    ...chart,
+    rowLabel: (s, wins, orMore) => `${s}${orMore ? '+' : ''} hints: ${wins}`,
+  });
+  const bar = screen.getByRole('listitem', { name: `${label} hints: 1` });
+  expect(bar.firstChild?.textContent).toBe(label);
+  expect(screen.getByRole('listitem', { name: '10 hints: 0' })).toBeTruthy();
+});

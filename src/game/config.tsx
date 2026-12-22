@@ -12,7 +12,8 @@ export type GameConfig = {
   firstPuzzle: string;
   /** Where it is published, as it appears in share text. */
   url: string;
-  repoUrl: string;
+  /** The source code, linked from Help & About. Left out: no GitHub button. */
+  repoUrl?: string;
   /**
    * The languages the game offers. Default: all four. With one, that language
    * is always used (whatever the browser or an earlier choice says), the
