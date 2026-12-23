@@ -1,4 +1,5 @@
 // The public surface of the kit. See DESIGN.md.
+import './logic/storage'; // first: the rest uses localStorage
 export { GameProviders } from './GameProviders';
 export {
   GameConfigContext,

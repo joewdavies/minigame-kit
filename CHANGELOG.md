@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.3
+
+- A game no longer shows a blank page where the browser blocks localStorage or
+  it is full: it plays on without saving. `setItem` then no longer
+  throws: a game that moves saved data must check that the copy is there before
+  it removes the original (Trainle's `migrate.ts`).
+- History: a damaged entry is left out instead of stopping the game.
+
 ## 0.10.2
 
 - `CountryPicker`: the dice is grey (`--mgk-dice`) instead of the game's colour,
