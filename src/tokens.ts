@@ -19,6 +19,8 @@ export const durations = {
   clueTransition: 300,
   countUpSeconds: 0.8,
   copied: 1500,
+  /** The confetti has the screen to itself before the end popup opens. */
+  celebration: 1800,
 };
 
 /**
