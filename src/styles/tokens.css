@@ -56,6 +56,9 @@
   --mgk-success-text: #3d7a0e;
   --mgk-chart-bar: var(--mgk-brand);
 
+  /* A side option: quieter than the Guess button beside it. */
+  --mgk-dice: var(--mantine-color-gray-6);
+
   /* A game's own map, on a canvas (GameMap). */
   --mgk-map-hint-fade: 200ms;
   --mgk-map-hint-bg: rgba(0, 0, 0, 0.55);
@@ -76,6 +79,7 @@
   --mgk-map-border: #7c838b;
   --mgk-map-neighbours: #44484e;
   --mgk-map-text: var(--mantine-color-gray-1);
+  --mgk-dice: var(--mantine-color-dark-2);
   --mgk-map-accent: #ff922b;
   --mgk-map-shadow: rgba(0, 0, 0, 0.7);
   --mgk-brand: #2bb3a0;

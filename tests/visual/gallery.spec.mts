@@ -62,6 +62,16 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+test('the dice stays grey under the pointer', async ({ page }) => {
+  await open(page, 'light');
+  const dice = page.getByRole('button', { name: 'Roll suggestion' });
+  const colour = () => dice.evaluate((el) => getComputedStyle(el).color);
+  const grey = await colour();
+  await dice.hover();
+  await page.waitForTimeout(300);
+  expect(await colour()).toBe(grey);
+});
+
 // A test browser has no on-screen keyboard, so report one covering 300px.
 test('a toast stays above the on-screen keyboard', async ({ page }) => {
   await page.addInitScript(() => {
@@ -104,6 +114,8 @@ for (const theme of ['light', 'dark'] as const) {
     await page.getByRole('button', { name: 'Guess', exact: true }).click();
     await settle(page);
     expect(await violations(page)).toEqual([]);
+    // A toast still open would be measured through the dialog's backdrop.
+    await expect(page.locator('.mantine-Notification-root')).toHaveCount(0);
     for (const button of ['Help & About', 'Open stats']) {
       await page.getByRole('button', { name: button }).click();
       await settle(page);

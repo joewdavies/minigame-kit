@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.2
+
+- `CountryPicker`: the dice is grey (`--mgk-dice`) instead of the game's colour,
+  so that Guess is the one main button. This changes Statle and Trainle.
+
 ## 0.10.1
 
 - `GameMap`: a layer that is fading in goes on fading while the map moves. It
