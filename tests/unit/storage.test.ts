@@ -57,3 +57,15 @@ it('leaves out damaged history entries', () => {
   );
   expect(createHistoryService('test', 'Test').getAll()).toEqual([good]);
 });
+
+it('keeps the old history when full storage has no room for the new', () => {
+  const old = [{ date: '2026-12-23', result: 'won', finishedAt: 1 }];
+  localStorage.setItem('testHistory', JSON.stringify(old));
+  Storage.prototype.setItem = () => {
+    throw new DOMException('full', 'QuotaExceededError');
+  };
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  guardStorage();
+  expect(createHistoryService('test', 'Test').getAll()).toEqual(old);
+  expect(localStorage.getItem('testHistory')).toBe(JSON.stringify(old));
+});

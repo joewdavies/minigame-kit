@@ -70,7 +70,9 @@ function readRaw(HISTORY_KEY_V1: string, LEGACY_KEY: string): HistoryFile {
         items: Array.isArray(items) ? items : [],
       };
       localStorage.setItem(HISTORY_KEY_V1, JSON.stringify(migrated));
-      localStorage.removeItem(LEGACY_KEY);
+      // Full storage keeps the old copy: the new one was not saved.
+      if (localStorage.getItem(HISTORY_KEY_V1))
+        localStorage.removeItem(LEGACY_KEY);
       return migrated;
     } catch {
       // fall through
