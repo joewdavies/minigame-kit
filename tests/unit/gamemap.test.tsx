@@ -176,6 +176,28 @@ test('a moving map moves its picture, and is drawn again once it is still', () =
   expect(paint).toHaveBeenCalledTimes(before + 1);
 });
 
+test('what fades in goes on fading while the map moves', () => {
+  let fading = true;
+  const paint = vi.fn(() => fading);
+  const { pointer, wait } = map({ paint, oneFinger: 'map' });
+  pointer('pointerDown', 100, 100);
+  pointer('pointerMove', 120, 100);
+  for (let x = 121; x < 126; x++) {
+    const before = paint.mock.calls.length;
+    pointer('pointerMove', x, 100);
+    wait(17);
+    expect(paint.mock.calls.length).toBeGreaterThan(before);
+  }
+  // Done: from here on only the picture moves.
+  fading = false;
+  pointer('pointerMove', 127, 100);
+  wait(17);
+  const done = paint.mock.calls.length;
+  pointer('pointerMove', 128, 100);
+  wait(17);
+  expect(paint).toHaveBeenCalledTimes(done);
+});
+
 test('the buttons and keys zoom, and Reset view goes home', () => {
   const { canvas, wait, view } = map();
   expect(screen.queryByLabelText('Reset view')).toBeNull();
