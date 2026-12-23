@@ -55,9 +55,29 @@
   /* "You won!", written on a card. */
   --mgk-success-text: #3d7a0e;
   --mgk-chart-bar: var(--mgk-brand);
+
+  /* A game's own map, on a canvas (GameMap). */
+  --mgk-map-hint-fade: 200ms;
+  --mgk-map-hint-bg: rgba(0, 0, 0, 0.55);
+  --mgk-map-bg: var(--mantine-color-gray-0);
+  --mgk-map-sea: #b4e1e9;
+  --mgk-map-water: #4c9ac9;
+  --mgk-map-border: var(--mantine-color-gray-6);
+  --mgk-map-neighbours: #c1c7cd;
+  --mgk-map-text: var(--mantine-color-gray-8);
+  --mgk-map-accent: #e8590c;
+  --mgk-map-shadow: rgba(0, 0, 0, 0.3);
 }
 
 [data-mantine-color-scheme='dark'] {
+  --mgk-map-bg: var(--mantine-color-dark-8);
+  --mgk-map-sea: #22384a;
+  --mgk-map-water: #3b82b0;
+  --mgk-map-border: #7c838b;
+  --mgk-map-neighbours: #44484e;
+  --mgk-map-text: var(--mantine-color-gray-1);
+  --mgk-map-accent: #ff922b;
+  --mgk-map-shadow: rgba(0, 0, 0, 0.7);
   --mgk-brand: #2bb3a0;
   --mgk-chart-bar: var(--mgk-brand);
   --mgk-on-brand: #08221d;
