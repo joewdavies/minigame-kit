@@ -347,6 +347,7 @@ export function CountryPicker({
                 variant="outline"
                 onClick={handleRollClick}
                 ref={diceRef}
+                className="mgk-dice"
                 aria-label={t('Roll suggestion')}
                 title={t('Roll suggestion')}
                 tabIndex={0}
