@@ -83,7 +83,13 @@ function readRaw(HISTORY_KEY_V1: string, LEGACY_KEY: string): HistoryFile {
   try {
     const parsed = JSON.parse(raw);
     if (parsed?.v === 1 && Array.isArray(parsed.items))
-      return parsed as HistoryFile;
+      return {
+        v: 1,
+        // A damaged entry must not stop the game from opening.
+        items: (parsed.items as (GameResult | null)[]).filter(
+          (g): g is GameResult => typeof g?.date === 'string',
+        ),
+      };
   } catch {}
   // If corrupted, reset:
   return { v: 1, items: [] };
