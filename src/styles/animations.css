@@ -21,11 +21,6 @@
   }
 }
 
-/* The dice button. */
-.mgk-dice {
-  color: var(--mgk-dice);
-}
-
 .dice-wrapper {
   display: flex;
   align-items: center;
