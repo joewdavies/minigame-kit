@@ -238,7 +238,7 @@ test("more games: each shows today's state, those not played first", async ({
     'Trainle',
     'Statle✓',
   ]);
-  await expect(links.nth(1)).toHaveAccessibleName('Continue: Trainle');
+  await expect(links.nth(2)).toHaveAccessibleName('Continue: Trainle');
 });
 
 test('more games: the list comes from games.json', async ({ page }) => {
