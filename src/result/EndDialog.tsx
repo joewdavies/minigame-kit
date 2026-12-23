@@ -1,6 +1,7 @@
 import {
   Button,
   Flex,
+  Image,
   Modal,
   SimpleGrid,
   Text,
@@ -8,6 +9,7 @@ import {
 } from '@mantine/core';
 import { useReducedMotion } from '@mantine/hooks';
 import { useEffect, useState, type ReactNode, type RefObject } from 'react';
+import { getFlagURL } from '../countries/flags';
 import { MoreDailyGames } from '../games/MoreGames';
 import type { GameStatus } from '../game/status';
 import { useLanguage } from '../i18n/LanguageProvider';
@@ -15,7 +17,7 @@ import { durations } from '../tokens';
 
 /**
  * The popup when a round ends: how it went, the family's other games, and Share.
- * It opens by itself once, after the celebration, and not when a finished game
+ * It opens by itself once, after the last of the confetti, and not when a finished game
  * is opened again: the result on the page has all of it too.
  */
 export function EndDialog({
@@ -23,6 +25,7 @@ export function EndDialog({
   ready,
   resultRef,
   headline,
+  flag,
   score,
   title,
   share,
@@ -35,6 +38,8 @@ export function EndDialog({
   resultRef: RefObject<HTMLElement>;
   /** The big line: the answer. Already translated. */
   headline?: ReactNode;
+  /** ISO 3166-1 alpha-2: that country's flag beside the headline, on a win. */
+  flag?: string;
   /** The figure beside it, such as "3/6". */
   score?: ReactNode;
   /** In place of "You won!" or "Game over". */
@@ -81,8 +86,22 @@ export function EndDialog({
     >
       <Flex direction="column" gap="sm">
         {(headline || score) && (
-          <Flex justify="space-between" align="baseline" gap="xs">
+          <Flex align="center" gap="sm">
+            {won && flag && (
+              <Image
+                src={getFlagURL(flag)}
+                // The name is right beside it.
+                alt=""
+                radius="sm"
+                w={56}
+                style={{
+                  flex: 'none',
+                  boxShadow: '0 2px 6px var(--mgk-flag-shadow)',
+                }}
+              />
+            )}
             <Text
+              flex={1}
               size="xl"
               fw={700}
               lh={1.25}

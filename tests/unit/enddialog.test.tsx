@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { MantineProvider } from '@mantine/core';
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -8,16 +9,21 @@ import {
   waitFor,
 } from '@testing-library/react';
 import { createRef } from 'react';
-import { afterEach, beforeAll, expect, test } from 'vitest';
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest';
 import { GameConfigContext, type GameConfig } from '../../src/game/config';
 import { LanguageProvider } from '../../src/i18n/LanguageProvider';
 import { EndDialog } from '../../src/result/EndDialog';
+import { durations } from '../../src/tokens';
 
+let reduced = true;
+beforeEach(() => {
+  // Reduced motion: no confetti to wait for.
+  reduced = true;
+});
 beforeAll(() => {
-  // Reduced motion: no wait for the confetti.
   window.matchMedia = (query: string) =>
     ({
-      matches: query.includes('reduce'),
+      matches: reduced && query.includes('reduce'),
       media: query,
       addEventListener() {},
       removeEventListener() {},
@@ -82,4 +88,34 @@ test('"See result" closes it and moves the focus to the result', async () => {
   await waitFor(() =>
     expect(document.activeElement?.textContent).toBe('First in the result'),
   );
+});
+
+test('it waits until the confetti is over', () => {
+  reduced = false;
+  vi.useFakeTimers();
+  try {
+    dialog().end();
+    act(() => vi.advanceTimersByTime(durations.celebration - 1));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    // The rest of the wait, and a few frames for the dialog to mount.
+    for (let i = 0; i < 10; i++) act(() => vi.advanceTimersByTime(20));
+    expect(screen.getByRole('dialog', { name: 'You won!' })).toBeTruthy();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test('the flag shows on a win only, and only if asked for', async () => {
+  const flags = () => document.querySelectorAll('img[src*="/by.png"]').length;
+  dialog({ flag: 'BY' }).end();
+  await screen.findByRole('dialog');
+  expect(flags()).toBe(1);
+  cleanup();
+  dialog().end();
+  await screen.findByRole('dialog');
+  expect(flags()).toBe(0);
+  cleanup();
+  dialog({ flag: 'BY', gameStatus: 'lost' }).end();
+  await screen.findByRole('dialog');
+  expect(flags()).toBe(0);
 });
