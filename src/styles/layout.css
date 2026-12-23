@@ -41,3 +41,25 @@ a {
   vertical-align: middle;
   display: inline-block;
 }
+
+/* The end popup: both buttons a finger wide, whatever the game passes in. */
+.mgk-end-actions .mantine-Button-root {
+  min-height: 44px;
+}
+
+/* Caveat, cut down to the letters of "by Julien Gaffuri and Joseph Davies": a
+   new letter needs a new file. Loaded only when the credits are on screen. */
+@font-face {
+  font-family: 'Caveat Credits';
+  src: url('../assets/caveat-credits.woff2') format('woff2');
+  font-display: swap;
+}
+
+.mgk-credits {
+  color: var(--mantine-primary-color-filled);
+  font-family: 'Caveat Credits', cursive;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}

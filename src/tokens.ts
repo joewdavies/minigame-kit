@@ -19,6 +19,11 @@ export const durations = {
   clueTransition: 300,
   countUpSeconds: 0.8,
   copied: 1500,
+  /** A game's map: to a new home, and a double tap's zoom. */
+  mapMove: 600,
+  mapZoom: 200,
+  /** The confetti, from burst to last piece. The end popup waits for it. */
+  celebration: 2200,
 };
 
 /**

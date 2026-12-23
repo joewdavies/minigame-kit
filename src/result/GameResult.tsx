@@ -8,6 +8,7 @@ import { useGameConfig } from '../game/config';
 import type { GameStatus } from '../game/status';
 import { useLanguage } from '../i18n/LanguageProvider';
 import { ShareButton } from '../share/ShareButton';
+import { durations } from '../tokens';
 import { NextPuzzleCountdown } from './NextPuzzleCountdown';
 
 type Answer = {
@@ -169,7 +170,9 @@ export const GameResultSection = forwardRef<HTMLElement, SectionProps>(
         }}
         aria-label={t('Game result')}
       >
-        {gameStatus === 'won' && !reducedMotion && <ConfettiExplosion />}
+        {gameStatus === 'won' && !reducedMotion && (
+          <ConfettiExplosion duration={durations.celebration} />
+        )}
         {children}
       </section>
     );

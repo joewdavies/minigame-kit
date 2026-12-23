@@ -30,12 +30,20 @@ export { ProximityRevealBar } from './guesses/ProximityRevealBar';
 export { DirectionArrow, directionName } from './guesses/DirectionArrow';
 export { announce } from './a11y/announce';
 export { Crosshair, useMapCrosshair } from './map/mapCrosshair';
+export {
+  GameMap,
+  type GameMapProps,
+  type MapFrame,
+  type MapPainter,
+} from './map/GameMap';
+export { HOME_VIEW, toDrawing, zoomAt, type MapView } from './map/view';
 export { ClueCard } from './clues/ClueCard';
 export { ClueRow } from './clues/ClueRow';
 export { HowToPlay } from './header/HowToPlay';
 export { ResultShare, type Measure } from './share/ResultShare';
 
 export { AnswerCard, GameResultSection } from './result/GameResult';
+export { EndDialog } from './result/EndDialog';
 export { ShareButton } from './share/ShareButton';
 export { MoreDailyGames, MoreGamesList } from './games/MoreGames';
 export {

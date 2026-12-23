@@ -1,5 +1,6 @@
 // The family's games, and how far today's puzzle of each has got. They share one
 // origin, so each can read what the others have saved.
+import crossworldIcon from '../assets/games/crossworld.png';
 import peakleIcon from '../assets/games/peakle.png';
 import statleIcon from '../assets/games/statle.png';
 import trainleIcon from '../assets/games/trainle.png';
@@ -67,6 +68,21 @@ export const bundledGames: ListedGame[] = [
     icon: peakleIcon,
     storageKey: 'peakle',
     launchDate: '2026-12-10',
+    maxGuesses: 6,
+  },
+  {
+    id: 'crossworld',
+    name: 'Crossworld',
+    tagline: {
+      en: 'Solve a crossword of places on the map.',
+      es: 'Resuelve un crucigrama de lugares en el mapa.',
+      fr: 'Résolvez des mots croisés de lieux sur la carte.',
+      de: 'Löse ein Kreuzworträtsel aus Orten auf der Karte.',
+    },
+    url: '/crossworld/',
+    icon: crossworldIcon,
+    storageKey: 'crossworld',
+    launchDate: '2026-12-20',
     maxGuesses: 6,
   },
 ];

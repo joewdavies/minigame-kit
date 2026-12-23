@@ -25,10 +25,12 @@ type Props = {
   rules: React.ReactNode;
   /** Credits, data sources and privacy, as `Text` paragraphs. */
   about: React.ReactNode;
+  /** Who made the game, handwritten at the foot: "by Joseph Davies". */
+  credits?: string;
 };
 
 /** The only place a game explains itself. It never opens by itself. */
-export function HelpAbout({ rules, about }: Props) {
+export function HelpAbout({ rules, about, credits }: Props) {
   const [opened, { open, close }] = useDisclosure(false);
   const { t } = useLanguage();
   const { repoUrl } = useGameConfig();
@@ -93,6 +95,7 @@ export function HelpAbout({ rules, about }: Props) {
               </Button>
             )}
           </Flex>
+          {credits && <Text className="mgk-credits">{credits}</Text>}
         </Flex>
       </Modal>
       <Tooltip label={t('Help & About')} withArrow>
