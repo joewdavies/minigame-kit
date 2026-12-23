@@ -251,6 +251,8 @@ export function GameMap({
     let frame = 0;
     let settle: number | undefined;
     let still = true;
+    /** Something in the picture is fading in: it is drawn anew, moving or not. */
+    let fading = false;
     // Set on cleanup: the home effect above may still ask this drawing for a
     // frame before the next one takes over, and its picture is gone.
     let done = false;
@@ -263,6 +265,7 @@ export function GameMap({
       const stale =
         !drawn ||
         still ||
+        fading ||
         (now - drawn.at > REPAINT_MS &&
           !covered(at, drawn.view, width, height, margin));
       if (stale) {
@@ -278,6 +281,7 @@ export function GameMap({
             height: height + 2 * margin.y,
             now,
           }) === true;
+        fading = more;
         drawn = { view: at, at: now };
       }
       const by = at.k / drawn!.view.k;

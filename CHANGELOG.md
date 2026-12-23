@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- `GameMap`: a layer that is fading in goes on fading while the map moves. It
+  stayed as it was until the map stopped, then appeared at once.
+
 ## 0.10.0
 
 New for all the games. Nothing changes for a game that does not
