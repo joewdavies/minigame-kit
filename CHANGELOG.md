@@ -2,7 +2,7 @@
 
 ## 0.10.0
 
-Two new exports, for all the games. Nothing changes for a game that does not
+New for all the games. Nothing changes for a game that does not
 use them.
 
 - `GameMap`: a game's own map on a canvas. The game draws it (`paint` for the
@@ -15,8 +15,12 @@ use them.
   the score, the other games, "See result" and Share. It waits for the last of
   the confetti.
 
-Also: `useDailyGame` returns `restoredFinished`, true when the page opened on a
+Also: `HelpAbout` takes `credits`, a handwritten line at its foot, and
+`useDailyGame` returns `restoredFinished`, true when the page opened on a
 round already finished, so that the popup does not open again.
+
+The bundled list of games, used when `games.json` cannot be read, now has
+Crossworld too.
 
 ## 0.9.6
 

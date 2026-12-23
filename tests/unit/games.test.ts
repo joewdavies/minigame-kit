@@ -51,7 +51,7 @@ describe('the list', () => {
     );
 
   it('hides the current game and those not yet launched', () => {
-    expect(ids(DAY, {}, 'statle')).toEqual(['trainle', 'peakle']);
+    expect(ids(DAY, {}, 'statle')).toEqual(['trainle', 'peakle', 'crossworld']);
     expect(ids('2026-12-06')).toEqual(['statle']);
   });
 
@@ -59,6 +59,7 @@ describe('the list', () => {
     expect(ids(DAY, { [`statle:daily:${DAY}:finished`]: 'lost' })).toEqual([
       'trainle',
       'peakle',
+      'crossworld',
       'statle',
     ]);
   });

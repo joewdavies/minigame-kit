@@ -24,6 +24,29 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 
+test('the credits are at the foot, only when given', async () => {
+  const config = { id: 'demo', name: 'Demo' } as GameConfig;
+  const help = (credits?: string) => (
+    <MantineProvider>
+      <LanguageProvider game="demo">
+        <GameConfigContext.Provider value={config}>
+          <ChristmasProvider game="demo">
+            <HelpAbout rules={null} about={null} credits={credits} />
+          </ChristmasProvider>
+        </GameConfigContext.Provider>
+      </LanguageProvider>
+    </MantineProvider>
+  );
+  const { rerender } = render(help());
+  await userEvent.click(screen.getByRole('button', { name: 'Help & About' }));
+  await screen.findByRole('link', { name: /Buy Me A Coffee/ });
+  expect(document.querySelector('.mgk-credits')).toBeNull();
+  rerender(help('by Joseph Davies'));
+  expect(screen.getByText('by Joseph Davies').className).toContain(
+    'mgk-credits',
+  );
+});
+
 test.each([['https://github.com/me/game'], [undefined]])(
   'the GitHub button follows repoUrl: %s',
   async (repoUrl) => {
