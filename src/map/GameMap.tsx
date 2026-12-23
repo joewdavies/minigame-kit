@@ -251,6 +251,9 @@ export function GameMap({
     let frame = 0;
     let settle: number | undefined;
     let still = true;
+    // Set on cleanup: the home effect above may still ask this drawing for a
+    // frame before the next one takes over, and its picture is gone.
+    let done = false;
 
     const render = () => {
       frame = 0;
@@ -294,7 +297,8 @@ export function GameMap({
           // Only the top layer changes: the picture can stay.
           if (!more) {
             still = false;
-            settled();
+            // A running wait goes on, or a long fade would hold it off.
+            if (settle === undefined) settled();
           }
           more = true;
         }
@@ -302,12 +306,13 @@ export function GameMap({
       if (more) schedule();
     };
     const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(render);
+      if (!frame && !done) frame = requestAnimationFrame(render);
     };
     /** Sharp again once nothing has moved for a moment. */
     const settled = () => {
       window.clearTimeout(settle);
       settle = window.setTimeout(() => {
+        settle = undefined;
         still = true;
         schedule();
       }, SETTLE_MS);
@@ -319,6 +324,7 @@ export function GameMap({
       } else {
         still = true;
         window.clearTimeout(settle);
+        settle = undefined;
       }
       schedule();
     };
@@ -331,6 +337,7 @@ export function GameMap({
       if (document.visibilityState === 'hidden') return;
       resize();
       drawn = null;
+      cancelAnimationFrame(frame);
       render();
     };
     const restore = () => {
@@ -343,6 +350,7 @@ export function GameMap({
     document.addEventListener('visibilitychange', restore);
     element.addEventListener('contextrestored', restore);
     return () => {
+      done = true;
       cancelAnimationFrame(frame);
       window.clearTimeout(settle);
       window.clearTimeout(again);
@@ -501,7 +509,8 @@ export function GameMap({
     const { overflow } = root.style;
     root.style.overflow = 'hidden';
     const onEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setFull(false);
+      // Not when it already did something, such as hide a crosshair.
+      if (event.key === 'Escape' && !event.defaultPrevented) setFull(false);
     };
     window.addEventListener('keydown', onEscape);
     return () => {
@@ -511,6 +520,8 @@ export function GameMap({
   }, [full]);
 
   const keys = (event: React.KeyboardEvent) => {
+    // The browser's own: zooming the page, going back.
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (onKeyDown?.(event, view.current)) return;
     const step = 40;
     const { k, x, y } = view.current;
@@ -578,7 +589,12 @@ export function GameMap({
             : button('Full screen', <IconMaximize stroke={1.5} />, () =>
                 setFull(true),
               )}
-          {moved && button('Reset view', <IconRefresh stroke={1.5} />, reset)}
+          {moved &&
+            button('Reset view', <IconRefresh stroke={1.5} />, () => {
+              reset();
+              // The button goes, and must not take the focus with it.
+              canvas.current!.focus({ preventScroll: true });
+            })}
         </ActionIcon.Group>
       </div>
     </div>

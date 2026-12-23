@@ -49,7 +49,8 @@ export function useMapCrosshair({ width, height, describe, onPlace }: Options) {
         setPosition(centre);
         announce(describe(centre.x, centre.y));
       }
-    } else if (event.key === 'Escape') {
+    } else if (event.key === 'Escape' && position) {
+      event.preventDefault();
       setPosition(null);
     }
   };

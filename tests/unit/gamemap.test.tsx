@@ -190,6 +190,66 @@ test('the buttons and keys zoom, and Reset view goes home', () => {
   expect(view()![0]).toBeCloseTo(1.4);
 });
 
+test('Reset view leaves the focus on the map', () => {
+  const { canvas } = map();
+  fireEvent.click(screen.getByLabelText('Zoom in'));
+  fireEvent.click(screen.getByLabelText('Reset view'));
+  expect(document.activeElement).toBe(canvas);
+});
+
+test('the browser keeps its own shortcuts', () => {
+  const { canvas, wait, view } = map();
+  for (const modifier of ['ctrlKey', 'metaKey', 'altKey'])
+    expect(fireEvent.keyDown(canvas, { key: '+', [modifier]: true })).toBe(
+      true,
+    );
+  wait();
+  expect(view()).toEqual([1, 0, 0]);
+});
+
+test('a new size never draws the old, emptied picture', () => {
+  let resized = () => {};
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      constructor(callback: () => void) {
+        resized = callback;
+      }
+      observe() {}
+      disconnect() {}
+    },
+  );
+  const widths: number[] = [];
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+    new Proxy(
+      {},
+      {
+        get: (_, name) => (picture?: HTMLCanvasElement) => {
+          if (name === 'drawImage') widths.push(picture!.width);
+        },
+        set: () => true,
+      },
+    ) as never,
+  );
+  const { wait } = map();
+  wait();
+  widths.length = 0;
+  vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(500);
+  act(() => resized());
+  wait();
+  expect(widths.length).toBeGreaterThan(0);
+  expect(Math.min(...widths)).toBeGreaterThan(0);
+});
+
+test('names that keep fading do not hold off the sharp map', () => {
+  const paint = vi.fn();
+  const { wait } = map({ paint, over: () => true });
+  wait();
+  fireEvent.click(screen.getByLabelText('Zoom in'));
+  wait(1000);
+  expect(paint.mock.calls.at(-1)![1].view.k).toBeCloseTo(1.6);
+});
+
 test('a key the game deals with does not move the map', () => {
   const { canvas, wait, view } = map({ onKeyDown: () => true });
   fireEvent.keyDown(canvas, { key: '+' });
@@ -203,6 +263,18 @@ test('Escape leaves full screen', () => {
   expect(screen.getByRole('dialog', { name: 'Full screen map' })).toBeTruthy();
   fireEvent.keyDown(window, { key: 'Escape' });
   expect(screen.queryByRole('dialog')).toBeNull();
+});
+
+test('an Escape the game used does not leave full screen', () => {
+  const { canvas } = map({
+    onKeyDown: (event) => {
+      event.preventDefault();
+      return true;
+    },
+  });
+  fireEvent.click(screen.getByLabelText('Full screen'));
+  fireEvent.keyDown(canvas, { key: 'Escape' });
+  expect(screen.getByRole('dialog')).toBeTruthy();
 });
 
 test('zoomAt keeps its point still, within the limits', () => {
