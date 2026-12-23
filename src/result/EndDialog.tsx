@@ -94,8 +94,12 @@ export function EndDialog({
           </Flex>
         )}
         <MoreDailyGames />
-        <SimpleGrid cols={2} spacing="var(--mgk-gap)">
-          <Button variant="default" h={44} px="xs" onClick={close}>
+        <SimpleGrid
+          cols={2}
+          spacing="var(--mgk-gap)"
+          className="mgk-end-actions"
+        >
+          <Button variant="default" px="xs" onClick={close}>
             {t('See result')}
           </Button>
           {share}

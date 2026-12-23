@@ -41,3 +41,8 @@ a {
   vertical-align: middle;
   display: inline-block;
 }
+
+/* The end popup: both buttons a finger wide, whatever the game passes in. */
+.mgk-end-actions .mantine-Button-root {
+  min-height: 44px;
+}
