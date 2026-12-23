@@ -62,3 +62,13 @@ All optional; the defaults are the old behaviour and are tested.
   `'notify'`). With `'notify'` there is no reload: the round keeps its date, and
   `newDay` and `startNewDay()` let the game offer or start the new day. A game
   that does not set it reloads at midnight, as before.
+
+## The shared map and popup (0.10.0)
+
+- `GameMap` (`src/map/GameMap.tsx`): `paint` must draw the same picture for the
+  same view, because its last picture stands in for it while the map moves.
+  `over` runs in every frame. Give both a stable identity (`useCallback`): a
+  new one draws again. `onTap` may return a function that takes the tap back,
+  for when it was the first of a double tap.
+- `EndDialog`: `ready` turns true once, when the last reveal is done and the
+  round was not already finished (`restoredFinished`).

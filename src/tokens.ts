@@ -22,6 +22,8 @@ export const durations = {
   /** A game's map: to a new home, and a double tap's zoom. */
   mapMove: 600,
   mapZoom: 200,
+  /** The confetti, from burst to last piece. The end popup waits for it. */
+  celebration: 2200,
 };
 
 /**

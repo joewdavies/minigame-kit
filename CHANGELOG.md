@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.10.0
+
+Two new exports, for all the games. Nothing changes for a game that does not
+use them.
+
+- `GameMap`: a game's own map on a canvas. The game draws it (`paint` for the
+  map, `over` for names and pins); the kit does pan, pinch, wheel, double tap,
+  buttons, full screen, keys and repainting after a background tab. While the
+  map moves, its last picture moves instead of drawing every line again. Its
+  colours are the `--mgk-map-*` tokens. With it: `HOME_VIEW`, `toDrawing` and
+  `zoomAt`.
+- `EndDialog`: one popup when a round ends, with the answer, its flag on a win,
+  the score, the other games, "See result" and Share. It waits for the last of
+  the confetti.
+
+Also: `useDailyGame` returns `restoredFinished`, true when the page opened on a
+round already finished, so that the popup does not open again.
+
 ## 0.9.6
 
 Optional, for a map of a game's own in the statistics:

@@ -125,6 +125,8 @@ export function useDailyGame({ answer, history, day, atMidnight }: Options) {
   return {
     value,
     setValue,
+    /** The round was finished when the page opened. */
+    restoredFinished,
     guesses,
     setGuesses,
     guessCount,

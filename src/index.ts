@@ -43,6 +43,7 @@ export { HowToPlay } from './header/HowToPlay';
 export { ResultShare, type Measure } from './share/ResultShare';
 
 export { AnswerCard, GameResultSection } from './result/GameResult';
+export { EndDialog } from './result/EndDialog';
 export { ShareButton } from './share/ShareButton';
 export { MoreDailyGames, MoreGamesList } from './games/MoreGames';
 export {

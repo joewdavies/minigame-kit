@@ -124,6 +124,8 @@ under `:root[data-mantine-color-scheme='dark']`.
 | `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                                                             |
 | `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone        |
 | `useMapCrosshair`, `Crosshair`         | Keyboard and screen-reader pointing on a game's own map                                                                |
+| `GameMap`                              | A game's own map on a canvas: pan, pinch, double tap, buttons, full screen, keys; `--mgk-map-*` colours                |
+| `EndDialog`                            | The popup when a round ends, after the confetti: answer, score, the other games, Share                                 |
 | `GameResultSection`, `AnswerCard`      | Celebration; one result card (flag, result, score, answer as headline, optional `detail`, Wikipedia), Share, countdown |
 | `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                                                              |
 | `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight (reload, or `atMidnight: 'notify'`)                        |
