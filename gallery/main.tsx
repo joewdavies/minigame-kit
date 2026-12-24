@@ -1,7 +1,7 @@
 // Every shared component on one page, for reference and screenshot tests.
 import { Anchor, Button, Group, Switch } from '@mantine/core';
 import { IconTrain, IconUser } from '@tabler/icons-react';
-import { StrictMode, useState } from 'react';
+import { createRef, StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   AnswerCard,
@@ -10,6 +10,7 @@ import {
   countries,
   CountryPicker,
   createHistoryService,
+  EndDialog,
   GameLayout,
   GameProviders,
   GameResultSection,
@@ -114,6 +115,14 @@ function Gallery() {
       {result(GameStatus.Won)}
       {result(GameStatus.Lost)}
       <MoreDailyGames />
+      {location.search === '?dialog' && (
+        <EndDialog
+          gameStatus={GameStatus.Lost}
+          ready
+          resultRef={createRef()}
+          share={<ShareButton text="Gallery 6/6" />}
+        />
+      )}
     </GameLayout>
   );
 }

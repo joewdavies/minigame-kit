@@ -53,6 +53,8 @@ describe('the list', () => {
   it('hides the current game and those not yet launched', () => {
     expect(ids(DAY, {}, 'statle')).toEqual(['trainle', 'peakle', 'crossworld']);
     expect(ids('2026-12-06')).toEqual(['statle']);
+    expect(ids('2026-12-24', {}, 'hople')).not.toContain('hople');
+    expect(ids('2026-12-24')).toContain('hople');
   });
 
   it('puts games not yet played first', () => {
