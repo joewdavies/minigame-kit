@@ -92,7 +92,13 @@ test('the direction is an icon with a name, not an emoji', () => {
   expect(screen.getByRole('img', { name: 'north-east' }).tagName).toBe('svg');
 });
 
-function Picker({ onGuess }: { onGuess: (name: string) => void }) {
+function Picker({
+  onGuess,
+  onScreenKeyboard,
+}: {
+  onGuess: (name: string) => void;
+  onScreenKeyboard?: boolean;
+}) {
   const [value, setValue] = useState('');
   return (
     <CountryPicker
@@ -101,9 +107,85 @@ function Picker({ onGuess }: { onGuess: (name: string) => void }) {
       setValue={setValue}
       guesses={[]}
       onGuess={onGuess}
+      onScreenKeyboard={onScreenKeyboard}
     />
   );
 }
+
+const keys = () => screen.queryByRole('group', { name: 'Keyboard' });
+
+test.each([
+  ['a touch screen without the option', true, undefined],
+  ['a computer with the option', false, true],
+] as const)('no keyboard of ours on %s', async (_, coarse, option) => {
+  touch = coarse;
+  render(wrap(<Picker onGuess={() => {}} onScreenKeyboard={option} />));
+  const input = screen.getByRole('combobox', { name: 'Country' });
+  await userEvent.click(input);
+  expect(keys()).toBeNull();
+  expect(input.getAttribute('inputmode')).toBeNull();
+});
+
+test('our keyboard types at the caret, guesses and closes', async () => {
+  touch = true;
+  const onGuess = vi.fn();
+  render(wrap(<Picker onGuess={onGuess} onScreenKeyboard />));
+  const input = screen.getByRole<HTMLInputElement>('combobox', {
+    name: 'Country',
+  });
+  const press = async (...names: string[]) => {
+    for (const name of names)
+      await userEvent.click(screen.getByRole('button', { name }));
+  };
+  expect(keys()).toBeNull();
+  await userEvent.click(input);
+  expect(input.inputMode).toBe('none');
+  await press('P', 'R', 'U', 'X', 'Backspace');
+  input.setSelectionRange(1, 1);
+  await press('E');
+  expect(input.value).toBe('peru');
+  expect(input.selectionStart).toBe(2);
+  expect(screen.getByRole('option', { name: 'Peru' })).toBeTruthy();
+  // Not a country yet: the keyboard stays.
+  await press('X', 'Guess');
+  expect(onGuess).not.toHaveBeenCalled();
+  expect(document.activeElement).toBe(input);
+  await press('Backspace', 'Enter');
+  expect(onGuess).toHaveBeenCalledWith('Peru');
+  expect(keys()).toBeNull();
+});
+
+test('accents are not needed on our keyboard', async () => {
+  touch = true;
+  const onGuess = vi.fn();
+  render(wrap(<Picker onGuess={onGuess} onScreenKeyboard />));
+  await userEvent.click(screen.getByRole('combobox', { name: 'Country' }));
+  for (const key of 'COTE DIVOIRE')
+    await userEvent.click(
+      screen.getByRole('button', { name: key === ' ' ? 'Space' : key }),
+    );
+  await userEvent.click(screen.getByRole('button', { name: 'Enter' }));
+  expect(onGuess).toHaveBeenCalledWith('Côte d’Ivoire');
+});
+
+test("the phone's own keyboard can be asked for until the focus is lost", async () => {
+  touch = true;
+  render(wrap(<Picker onGuess={() => {}} onScreenKeyboard />));
+  const input = screen.getByRole<HTMLInputElement>('combobox', {
+    name: 'Country',
+  });
+  await userEvent.click(input);
+  await userEvent.click(
+    screen.getByRole('button', { name: 'System keyboard' }),
+  );
+  expect(document.activeElement).toBe(input);
+  expect(input.inputMode).toBe('text');
+  expect(keys()).toBeNull();
+  act(() => input.blur());
+  act(() => input.focus());
+  expect(input.inputMode).toBe('none');
+  expect(keys()).toBeTruthy();
+});
 
 for (const [device, coarse] of [
   ['a touch screen', true],

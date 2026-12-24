@@ -72,3 +72,10 @@ All optional; the defaults are the old behaviour and are tested.
   for when it was the first of a double tap.
 - `EndDialog`: `ready` turns true once, when the last reveal is done and the
   round was not already finished (`restoredFinished`).
+
+## The keyboard in the picker (0.12.0)
+
+- `CountryPicker`: `onScreenKeyboard` (default false) uses `OnScreenKeyboard` on
+  coarse pointers. Its height is repeated in `--mgk-dock`
+  (`src/styles/keyboard.css`): change them together. The
+  gallery shows it at `?keyboard`.

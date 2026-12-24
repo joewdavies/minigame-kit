@@ -312,3 +312,59 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(recent).toHaveScreenshot(`${theme}-recent-games.png`);
   });
 }
+
+test('the picker with our keyboard fits a small phone', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Only on touch screens');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await prepare(page, { day: DAY, theme: 'light' });
+  await page.goto('./?keyboard');
+  const input = page.getByRole('combobox', { name: 'Country' });
+  const dock = page.locator('.mgk-keyboard-dock');
+  await expect(dock).toHaveCount(0);
+  await input.tap();
+  for (const key of 'PERU') {
+    await page.getByRole('button', { name: key, exact: true }).tap();
+  }
+  await expect(input).toHaveValue('peru');
+  await settle(page);
+
+  const box = async (locator: ReturnType<Page['locator']>) => {
+    await expect(locator).toBeInViewport({ ratio: 1 });
+    return (await locator.boundingBox())!;
+  };
+  const clues = await box(page.getByText('Railway lines'));
+  const option = await box(page.getByRole('option', { name: 'Peru' }));
+  const field = await box(input);
+  const keys = await box(dock);
+  expect(clues.y + clues.height).toBeLessThanOrEqual(option.y);
+  expect(option.y + option.height).toBeLessThanOrEqual(field.y);
+  expect(field.y + field.height).toBeLessThanOrEqual(keys.y);
+  expect(await violations(page)).toEqual([]);
+
+  // A toast covers neither the keys nor the suggestions.
+  await page.getByRole('button', { name: 'X', exact: true }).tap();
+  await page.getByRole('button', { name: 'Guess', exact: true }).tap();
+  const toast = page.locator('.mantine-Notification-root');
+  await toast.waitFor();
+  await settle(page);
+  const message = await box(toast);
+  expect(message.y + message.height).toBeLessThanOrEqual(option.y);
+  await expect(dock).toBeVisible();
+
+  await page.getByRole('button', { name: 'Backspace' }).tap();
+  await page.getByRole('option', { name: 'Peru' }).tap();
+  await page.getByRole('button', { name: 'Guess', exact: true }).tap();
+  await expect(dock).toHaveCount(0);
+
+  // A tap elsewhere closes the keyboard and still does its job.
+  await input.tap();
+  await page.getByRole('button', { name: 'Roll suggestion' }).tap();
+  await expect(input).not.toHaveValue('');
+  await expect(dock).toBeVisible();
+  await page.getByRole('button', { name: 'Help & About' }).tap();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(dock).toHaveCount(0);
+});

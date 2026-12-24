@@ -94,6 +94,7 @@ function Gallery() {
         setValue={setValue}
         guesses={[]}
         onGuess={() => setValue('')}
+        onScreenKeyboard={location.search === '?keyboard'}
       />
       <GuessList
         slots={[...examples, null]}

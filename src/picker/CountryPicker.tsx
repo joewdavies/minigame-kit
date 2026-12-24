@@ -1,9 +1,12 @@
 import { ActionIcon, Autocomplete, Button, Flex, Tooltip } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { notifications } from '@mantine/notifications';
 import { IconDice5Filled, IconSearch } from '@tabler/icons-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Country, getCountryName } from '../countries/countries';
 import { useLanguage } from '../i18n/LanguageProvider';
+import { OnScreenKeyboard } from '../keyboard/OnScreenKeyboard';
 import { durations } from '../tokens';
 import { COUNTRY_ALIASES } from './aliases';
 import {
@@ -24,6 +27,8 @@ export type CountryPickerProps = {
   onGuess: (name: string) => void;
   /** The dice settled on a country. */
   onRoll?: () => void;
+  /** On a touch screen, the kit's keyboard in place of the phone's own. */
+  onScreenKeyboard?: boolean;
 };
 
 function findCountryByName(
@@ -63,6 +68,7 @@ export function CountryPicker({
   guesses,
   onGuess,
   onRoll,
+  onScreenKeyboard = false,
 }: CountryPickerProps) {
   const btnRef = useRef<HTMLButtonElement>(null);
   const autoCompleteRef = useRef<HTMLInputElement>(null);
@@ -71,6 +77,42 @@ export function CountryPicker({
   const flickTimeoutRef = useRef<number | null>(null);
   const { t, language } = useLanguage();
   const [listOpen, setListOpen] = useState(false);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const coarse = useMediaQuery('(pointer: coarse)', false, {
+    getInitialValueInEffect: false,
+  });
+  const touch = onScreenKeyboard && coarse;
+  /** The keyboard in use while the input has the focus. */
+  const [keyboard, setKeyboard] = useState<'ours' | 'system'>();
+  const ours = touch && keyboard === 'ours';
+
+  // Just above the keyboard, so that the clues have the rest of the screen.
+  useEffect(() => {
+    if (ours) rowRef.current?.scrollIntoView({ block: 'end' });
+  }, [ours]);
+
+  // New suggestions start at the best match.
+  useEffect(() => {
+    const list = rowRef.current?.querySelector('[role="listbox"]');
+    if (touch && list) list.scrollLeft = 0;
+  }, [touch, value]);
+
+  /** Our keyboard types at the caret, as a real one does. */
+  function type(text: string, erase = 0) {
+    const input = autoCompleteRef.current!;
+    const end = input.selectionEnd!;
+    let start = input.selectionStart!;
+    if (start === end) start = Math.max(0, start - erase);
+    input.setRangeText(text, start, end, 'end');
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  function askSystemKeyboard() {
+    // Focused anew: a phone only opens its keyboard on focus.
+    autoCompleteRef.current!.blur();
+    flushSync(() => setKeyboard('system'));
+    autoCompleteRef.current!.focus();
+  }
 
   // Mantine says whether the list is open only in a data attribute, and
   // overwrites an aria-expanded passed as a prop.
@@ -303,6 +345,9 @@ export function CountryPicker({
   return (
     <>
       <Flex
+        ref={rowRef}
+        className={touch ? 'mgk-picker-touch' : undefined}
+        data-typing={(touch && !!keyboard) || undefined}
         gap={10}
         align={'center'}
         justify={'center'}
@@ -327,7 +372,25 @@ export function CountryPicker({
           // The list itself scrolls, not the box around it: the list is what the
           // combobox points at, so keyboard and screen reader users reach it.
           // 190 + the box's padding and border keeps it 200px high.
-          styles={{ options: { maxHeight: 190, overflowY: 'auto' } }}
+          styles={
+            touch
+              ? undefined
+              : { options: { maxHeight: 190, overflowY: 'auto' } }
+          }
+          {...(touch && {
+            inputMode: keyboard === 'system' ? 'text' : 'none',
+            autoCorrect: 'off',
+            spellCheck: false,
+            onFocus: () => setKeyboard((now) => now ?? 'ours'),
+            onBlur: () => setKeyboard(undefined),
+            // Upwards: the keyboard is below.
+            comboboxProps: {
+              position: 'top-start',
+              offset: 4,
+              middlewares: { flip: false, shift: false },
+              withinPortal: false,
+            },
+          })}
           flex={2}
           inputSize="md"
           leftSection={<IconSearch size={18} />}
@@ -367,10 +430,27 @@ export function CountryPicker({
           }
         />
 
-        <Button size="md" ref={btnRef} onClick={handleCountrySubmit}>
+        <Button
+          size="md"
+          ref={btnRef}
+          onClick={handleCountrySubmit}
+          // The keyboard stays open when the guess is not valid.
+          onMouseDown={touch ? (e) => e.preventDefault() : undefined}
+        >
           {t('Guess')}
         </Button>
       </Flex>
+      {ours && (
+        <div className="mgk-keyboard-dock">
+          <OnScreenKeyboard
+            haptics
+            onKey={(key) => type(key)}
+            onBackspace={() => type('', 1)}
+            onEnter={handleCountrySubmit}
+            onSystemKeyboard={askSystemKeyboard}
+          />
+        </div>
+      )}
     </>
   );
 }

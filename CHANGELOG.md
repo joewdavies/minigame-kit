@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+Optional; nothing changes for a game that does not use it.
+
+- `CountryPicker`: `onScreenKeyboard` (default `false`). On a touch screen the
+  input opens `OnScreenKeyboard`, with vibration, at the bottom of the screen in
+  place of the phone's own, and the suggestions are one row above the input.
+
 ## 0.11.1
 
 - Optional: `OnScreenKeyboard` takes `haptics` (default `false`): a 10 ms
