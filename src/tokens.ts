@@ -14,6 +14,9 @@ export const durations = {
   tooltipDelay: 100,
   /** Messages for screen readers this close together are read as one. */
   announce: 100,
+  /** A key held on the on-screen keyboard: the wait, then each repeat. */
+  keyRepeatDelay: 450,
+  keyRepeat: 60,
   diceToast: 1800,
   countdownTick: 1000,
   clueTransition: 300,

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.2
+
+- `CountryPicker` with `onScreenKeyboard`: the usual list of suggestions, above
+  the input, in place of the row of names. Names that start with the text come
+  first, then those with a word that does, then the rest; typos are last.
+  Without the option nothing changes.
+- `OnScreenKeyboard`: backspace repeats while it is held.
+
 ## 0.12.1
 
 - Fix: `GameMap` no longer stays blank after the browser was away for a while.

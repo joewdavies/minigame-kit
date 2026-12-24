@@ -324,40 +324,83 @@ test('the picker with our keyboard fits a small phone', async ({
   const input = page.getByRole('combobox', { name: 'Country' });
   const dock = page.locator('.mgk-keyboard-dock');
   await expect(dock).toHaveCount(0);
+  const box = async (locator: ReturnType<Page['locator']>) => {
+    await expect(locator).toBeInViewport({ ratio: 1 });
+    return (await locator.boundingBox())!;
+  };
+  const before = await box(input);
   await input.tap();
+  await settle(page);
+  const field = await box(input);
+  // Nothing moves: the list is over the clues.
+  expect(field).toEqual(before);
+  const list = page.getByRole('listbox');
+  const suggestions = await box(list);
+  expect(suggestions.y + suggestions.height).toBeLessThanOrEqual(field.y);
+  expect(field.y + field.height).toBeLessThanOrEqual((await box(dock)).y);
+
+  // A finger scrolls the list: nothing is picked and all stays open.
+  const cdp = await page.context().newCDPSession(page);
+  const finger = (type: 'touchStart' | 'touchMove' | 'touchEnd', y?: number) =>
+    cdp.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: y === undefined ? [] : [{ x: field.x + field.width / 2, y }],
+    });
+  const from = suggestions.y + suggestions.height - 20;
+  await finger('touchStart', from);
+  for (let i = 1; i <= 10; i++) await finger('touchMove', from - i * 10);
+  await finger('touchEnd');
+  // While the list still glides, a tap would only stop it.
+  await settle(page);
+  expect(await list.evaluate((el) => el.scrollTop)).toBeGreaterThan(50);
+  await expect(input).toBeFocused();
+  await expect(input).toHaveValue('');
+  await expect(dock).toBeVisible();
+
   for (const key of 'PERU') {
     await page.getByRole('button', { name: key, exact: true }).tap();
   }
   await expect(input).toHaveValue('peru');
   await settle(page);
-
-  const box = async (locator: ReturnType<Page['locator']>) => {
-    await expect(locator).toBeInViewport({ ratio: 1 });
-    return (await locator.boundingBox())!;
-  };
-  const clues = await box(page.getByText('Railway lines'));
   const option = await box(page.getByRole('option', { name: 'Peru' }));
-  const field = await box(input);
-  const keys = await box(dock);
-  expect(clues.y + clues.height).toBeLessThanOrEqual(option.y);
   expect(option.y + option.height).toBeLessThanOrEqual(field.y);
-  expect(field.y + field.height).toBeLessThanOrEqual(keys.y);
   expect(await violations(page)).toEqual([]);
 
-  // A toast covers neither the keys nor the suggestions.
+  // A toast covers neither the keys, the input nor the suggestions.
   await page.getByRole('button', { name: 'X', exact: true }).tap();
   await page.getByRole('button', { name: 'Guess', exact: true }).tap();
   const toast = page.locator('.mantine-Notification-root');
   await toast.waitFor();
   await settle(page);
   const message = await box(toast);
-  expect(message.y + message.height).toBeLessThanOrEqual(option.y);
+  expect(message.y).toBeGreaterThanOrEqual(field.y + field.height);
+  expect(message.y + message.height).toBeLessThanOrEqual((await box(dock)).y);
   await expect(dock).toBeVisible();
 
   await page.getByRole('button', { name: 'Backspace' }).tap();
   await page.getByRole('option', { name: 'Peru' }).tap();
   await page.getByRole('button', { name: 'Guess', exact: true }).tap();
   await expect(dock).toHaveCount(0);
+
+  // Holding backspace erases on.
+  await input.tap();
+  for (const key of 'PERU') {
+    await page.getByRole('button', { name: key, exact: true }).tap();
+  }
+  const erase = await box(page.getByRole('button', { name: 'Backspace' }));
+  const touchPoints = [
+    { x: erase.x + erase.width / 2, y: erase.y + erase.height / 2 },
+  ];
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints,
+  });
+  await expect(input).toHaveValue('');
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchEnd',
+    touchPoints: [],
+  });
+  await expect(input).toBeFocused();
 
   // A tap elsewhere closes the keyboard and still does its job.
   await input.tap();
@@ -367,4 +410,21 @@ test('the picker with our keyboard fits a small phone', async ({
   await page.getByRole('button', { name: 'Help & About' }).tap();
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(dock).toHaveCount(0);
+});
+
+test('an input low on the page moves to just above our keyboard', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Only on touch screens');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await prepare(page, { day: DAY, theme: 'light' });
+  await page.goto('./?keyboard');
+  await page.addStyleTag({ content: 'main { padding-top: 280px; }' });
+  const input = page.getByRole('combobox', { name: 'Country' });
+  await input.tap();
+  await settle(page);
+  const field = (await input.boundingBox())!;
+  const keys = (await page.locator('.mgk-keyboard-dock').boundingBox())!;
+  expect(Math.round(keys.y - field.y - field.height)).toBe(8);
 });

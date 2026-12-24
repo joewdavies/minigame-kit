@@ -14,7 +14,7 @@ import {
   cleanupDiceRollTimer,
   DICE_ANIMATION_DURATION,
 } from './dice';
-import { fuzzyCountryFilter, normalize } from './filter';
+import { fuzzyCountryFilter, normalize, rankedCountryFilter } from './filter';
 import useFocusOnKey from './useFocusOnKey';
 
 export type CountryPickerProps = {
@@ -30,6 +30,10 @@ export type CountryPickerProps = {
   /** On a touch screen, the kit's keyboard in place of the phone's own. */
   onScreenKeyboard?: boolean;
 };
+
+// The keys are outside the list too: only losing the focus closes it. Passed on
+// to Mantine's Popover, though the types of Combobox leave it out.
+const stayOpen = { closeOnClickOutside: false };
 
 function findCountryByName(
   countries: Country[],
@@ -78,6 +82,7 @@ export function CountryPicker({
   const { t, language } = useLanguage();
   const [listOpen, setListOpen] = useState(false);
   const rowRef = useRef<HTMLDivElement>(null);
+  const dockRef = useRef<HTMLDivElement>(null);
   const coarse = useMediaQuery('(pointer: coarse)', false, {
     getInitialValueInEffect: false,
   });
@@ -86,15 +91,29 @@ export function CountryPicker({
   const [keyboard, setKeyboard] = useState<'ours' | 'system'>();
   const ours = touch && keyboard === 'ours';
 
-  // Just above the keyboard, so that the clues have the rest of the screen.
+  // Above the keyboard, with the clues and the suggestions over it.
   useEffect(() => {
-    if (ours) rowRef.current?.scrollIntoView({ block: 'end' });
+    if (!ours) return;
+    // A frame later: until the list has its place it can be wider than the page,
+    // and a phone then reports another height of the screen.
+    const frame = requestAnimationFrame(() => {
+      const row = rowRef.current;
+      const dock = dockRef.current;
+      if (!row || !dock) return;
+      row.scrollIntoView({ block: 'end' });
+      // Toasts go between the input and the keys if one fits.
+      const room =
+        dock.getBoundingClientRect().top - row.getBoundingClientRect().bottom;
+      dock.toggleAttribute('data-room', room > 100);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [ours]);
 
   // New suggestions start at the best match.
   useEffect(() => {
-    const list = rowRef.current?.querySelector('[role="listbox"]');
-    if (touch && list) list.scrollLeft = 0;
+    if (!touch) return;
+    const id = autoCompleteRef.current?.getAttribute('aria-controls');
+    if (id) document.getElementById(id)?.scrollTo?.(0, 0);
   }, [touch, value]);
 
   /** Our keyboard types at the caret, as a real one does. */
@@ -347,7 +366,6 @@ export function CountryPicker({
       <Flex
         ref={rowRef}
         className={touch ? 'mgk-picker-touch' : undefined}
-        data-typing={(touch && !!keyboard) || undefined}
         gap={10}
         align={'center'}
         justify={'center'}
@@ -372,11 +390,14 @@ export function CountryPicker({
           // The list itself scrolls, not the box around it: the list is what the
           // combobox points at, so keyboard and screen reader users reach it.
           // 190 + the box's padding and border keeps it 200px high.
-          styles={
-            touch
-              ? undefined
-              : { options: { maxHeight: 190, overflowY: 'auto' } }
-          }
+          styles={{
+            options: {
+              maxHeight: touch ? 'var(--mgk-list-height, 190px)' : 190,
+              overflowY: 'auto',
+              // At its end, the list must not go on to scroll the page.
+              overscrollBehavior: touch ? 'contain' : undefined,
+            },
+          }}
           {...(touch && {
             inputMode: keyboard === 'system' ? 'text' : 'none',
             autoCorrect: 'off',
@@ -385,17 +406,26 @@ export function CountryPicker({
             onBlur: () => setKeyboard(undefined),
             // Upwards: the keyboard is below.
             comboboxProps: {
-              position: 'top-start',
-              offset: 4,
-              middlewares: { flip: false, shift: false },
-              withinPortal: false,
+              position: 'top',
+              ...stayOpen,
+              middlewares: {
+                flip: false,
+                size: {
+                  // Lower where the top of the screen is near.
+                  apply: ({ availableHeight, elements }) =>
+                    elements.floating.style.setProperty(
+                      '--mgk-list-height',
+                      `${Math.min(190, availableHeight - 14)}px`,
+                    ),
+                },
+              },
             },
           })}
           flex={2}
           inputSize="md"
           leftSection={<IconSearch size={18} />}
           // key bit: custom filter that is accent/alias aware
-          filter={fuzzyCountryFilter}
+          filter={touch ? rankedCountryFilter : fuzzyCountryFilter}
           // (Optional) show more hits
           limit={200}
           rightSectionWidth={44} // reserve space for the dice icon
@@ -441,7 +471,7 @@ export function CountryPicker({
         </Button>
       </Flex>
       {ours && (
-        <div className="mgk-keyboard-dock">
+        <div ref={dockRef} className="mgk-keyboard-dock">
           <OnScreenKeyboard
             haptics
             onKey={(key) => type(key)}
