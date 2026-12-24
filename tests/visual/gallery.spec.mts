@@ -411,3 +411,20 @@ test('the picker with our keyboard fits a small phone', async ({
   await expect(page.getByRole('dialog')).toBeVisible();
   await expect(dock).toHaveCount(0);
 });
+
+test('an input low on the page moves to just above our keyboard', async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, 'Only on touch screens');
+  await page.setViewportSize({ width: 360, height: 640 });
+  await prepare(page, { day: DAY, theme: 'light' });
+  await page.goto('./?keyboard');
+  await page.addStyleTag({ content: 'main { padding-top: 280px; }' });
+  const input = page.getByRole('combobox', { name: 'Country' });
+  await input.tap();
+  await settle(page);
+  const field = (await input.boundingBox())!;
+  const keys = (await page.locator('.mgk-keyboard-dock').boundingBox())!;
+  expect(Math.round(keys.y - field.y - field.height)).toBe(8);
+});

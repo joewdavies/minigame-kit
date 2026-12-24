@@ -93,14 +93,20 @@ export function CountryPicker({
 
   // Above the keyboard, with the clues and the suggestions over it.
   useEffect(() => {
-    const row = rowRef.current;
-    const dock = dockRef.current;
-    if (!ours || !row || !dock) return;
-    row.scrollIntoView({ block: 'end' });
-    // Toasts go between the input and the keys if one fits.
-    const room =
-      dock.getBoundingClientRect().top - row.getBoundingClientRect().bottom;
-    dock.toggleAttribute('data-room', room > 100);
+    if (!ours) return;
+    // A frame later: until the list has its place it can be wider than the page,
+    // and a phone then reports another height of the screen.
+    const frame = requestAnimationFrame(() => {
+      const row = rowRef.current;
+      const dock = dockRef.current;
+      if (!row || !dock) return;
+      row.scrollIntoView({ block: 'end' });
+      // Toasts go between the input and the keys if one fits.
+      const room =
+        dock.getBoundingClientRect().top - row.getBoundingClientRect().bottom;
+      dock.toggleAttribute('data-room', room > 100);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [ours]);
 
   // New suggestions start at the best match.
