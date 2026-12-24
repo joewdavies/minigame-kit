@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, test, vi } from 'vitest';
 import { LanguageProvider } from '../../src/i18n/LanguageProvider';
 import type { Language } from '../../src/i18n/types';
+import { durations } from '../../src/tokens';
 import {
   OnScreenKeyboard,
   type OnScreenKeyboardProps,
@@ -11,6 +12,7 @@ import {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   localStorage.clear();
 });
 
@@ -86,4 +88,42 @@ test('vibrates on each key press only with haptics', async () => {
   const on = show({ haptics: true });
   await press('L');
   expect(on.onKey).toHaveBeenCalledOnce();
+});
+
+const hidden = () => document.dispatchEvent(new Event('visibilitychange'));
+
+test.each([
+  ['release', (key: HTMLElement) => fireEvent.pointerUp(key)],
+  ['cancel', (key: HTMLElement) => fireEvent.pointerCancel(key)],
+  ['leaving the key', (key: HTMLElement) => fireEvent.pointerLeave(key)],
+  ['a hidden tab', hidden],
+  ['unmounting', cleanup],
+])('backspace repeats while it is held, until %s', (_, end) => {
+  vi.useFakeTimers();
+  const vibrate = vi.fn();
+  Object.assign(navigator, { vibrate });
+  const { onBackspace } = show({ haptics: true });
+  const key = screen.getByRole('button', { name: 'Backspace' });
+  fireEvent.pointerDown(key, { button: 0 });
+  expect(onBackspace).toHaveBeenCalledTimes(1);
+  vi.advanceTimersByTime(durations.keyRepeatDelay - 1);
+  expect(onBackspace).toHaveBeenCalledTimes(1);
+  vi.advanceTimersByTime(1 + 3 * durations.keyRepeat);
+  expect(onBackspace).toHaveBeenCalledTimes(4);
+  end(key);
+  vi.advanceTimersByTime(5000);
+  expect(onBackspace).toHaveBeenCalledTimes(4);
+  expect(vibrate).toHaveBeenCalledOnce();
+  Reflect.deleteProperty(navigator, 'vibrate');
+});
+
+test('backspace erases once for a tap and once for a real key', async () => {
+  const { onBackspace } = show();
+  await press('Backspace');
+  expect(onBackspace).toHaveBeenCalledTimes(1);
+  screen.getByRole('button', { name: 'Backspace' }).focus();
+  await userEvent.keyboard('{Enter}');
+  expect(onBackspace).toHaveBeenCalledTimes(2);
+  await userEvent.keyboard(' ');
+  expect(onBackspace).toHaveBeenCalledTimes(3);
 });

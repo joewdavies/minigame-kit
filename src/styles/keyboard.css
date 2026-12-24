@@ -40,6 +40,11 @@
   flex-grow: 1.5;
 }
 
+/* A finger that drifts while it holds must not start to scroll the page. */
+.mgk-keyboard button.hold {
+  touch-action: none;
+}
+
 .mgk-keyboard button.space {
   flex-grow: 5;
   font-size: 14px;
@@ -68,11 +73,18 @@
   --mgk-dock: calc(181px + max(8px, env(safe-area-inset-bottom, 0px)));
 }
 
-/* The input can be anywhere above the keys: only the top is clear of it. */
+/* Toasts clear the keys, the input and its suggestions: they go under the input
+   when there is room (data-room), else to the top. */
 :root:has(.mgk-keyboard-dock)
   .mantine-Notifications-root[data-position='bottom-center'] {
   top: max(var(--mantine-spacing-md), env(safe-area-inset-top, 0px));
   bottom: auto;
+}
+
+:root:has(.mgk-keyboard-dock[data-room])
+  .mantine-Notifications-root[data-position='bottom-center'] {
+  top: auto;
+  bottom: calc(var(--mgk-dock) + 8px);
 }
 
 /* Room to scroll the input above the keys. */
@@ -80,41 +92,6 @@
   padding-bottom: var(--mgk-dock);
 }
 
-/* Suggestions in one row above the input, as wide as the picker. */
 .mgk-picker-touch {
-  container-type: inline-size;
   scroll-margin-bottom: calc(var(--mgk-dock, 0px) + 8px);
-}
-
-.mgk-picker-touch[data-typing] {
-  margin-top: 48px;
-}
-
-.mgk-picker-touch .mantine-Autocomplete-dropdown {
-  width: 100cqw !important;
-  padding: 0;
-  background: none;
-  border: 0;
-}
-
-.mgk-picker-touch .mantine-Autocomplete-options {
-  display: flex;
-  gap: 4px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.mgk-picker-touch .mantine-Autocomplete-option {
-  display: flex;
-  flex: none;
-  align-items: center;
-  min-height: 44px;
-  white-space: nowrap;
-  background: var(--mantine-color-default);
-  border: 1px solid var(--mantine-color-default-border);
-}
-
-.mgk-picker-touch .mantine-Autocomplete-option[data-combobox-selected] {
-  color: var(--mantine-primary-color-contrast);
-  background: var(--mantine-primary-color-filled);
 }

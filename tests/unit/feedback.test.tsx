@@ -155,6 +155,36 @@ test('our keyboard types at the caret, guesses and closes', async () => {
   expect(keys()).toBeNull();
 });
 
+const suggestions = async (typed: string, option: boolean) => {
+  touch = true;
+  render(wrap(<Picker onGuess={() => {}} onScreenKeyboard={option} />));
+  await userEvent.type(
+    screen.getByRole('combobox', { name: 'Country' }),
+    typed,
+  );
+  return screen.getAllByRole('option').map((option) => option.textContent);
+};
+
+test.each([
+  ['ger', ['Germany', 'Algeria', 'Niger', 'Nigeria']],
+  ['fra', ['France']],
+  // The start of the name, then of a word in it.
+  ['gui', ['Guinea', 'Guinea-Bissau', 'Equatorial Guinea', 'Papua New Guinea']],
+  ['uk', ['United Kingdom', 'Ukraine']],
+])('with our keyboard "%s" suggests the best first', async (typed, first) => {
+  const all = await suggestions(typed, true);
+  expect(all.slice(0, first.length)).toEqual(first);
+  cleanup();
+  // The same countries, only in another order.
+  expect((await suggestions(typed, false)).sort()).toEqual(all.sort());
+});
+
+test('without our keyboard the order of the suggestions is unchanged', async () => {
+  const all = await suggestions('ger', false);
+  expect(all[0]).toBe('Algeria');
+  expect(all.indexOf('Germany')).toBeGreaterThan(1);
+});
+
 test('accents are not needed on our keyboard', async () => {
   touch = true;
   const onGuess = vi.fn();

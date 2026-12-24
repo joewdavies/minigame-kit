@@ -152,8 +152,8 @@ are Tabler arrows (`DirectionArrow`, with a spoken name). Emoji only come from
   the feedback.
 - **Always at the bottom centre** (`GameProviders` sets it; never pass
   `position`), clear of the header and game area. They stay above the phone's
-  home bar and above the on-screen keyboard. The one exception: while the kit's
-  own keyboard is open they show at the top, clear of the input.
+  home bar and above the on-screen keyboard. While the kit's own keyboard is open
+  they show between the input and the keys, or at the top where that does not fit.
 - **Anything only seen must also be heard:** use `announce()`. The kit announces
   each guess when its reveal ends (name, distance, direction, proximity) and a
   win.
@@ -168,10 +168,12 @@ Every game has these, in this form.
   clue and its `n / 6` badge moves on. Bad input gives a red toast. On touch
   screens the keyboard closes after a valid guess.
 - **Typing on a touch screen:** with `CountryPicker`'s `onScreenKeyboard`, the
-  kit's keyboard opens at the bottom of the screen, over the page. The input
-  moves to just above it, with one row of suggestions on top, so the clues keep
-  the rest. A key opens the phone's own keyboard for other scripts. Computers
-  are unchanged.
+  kit's keyboard opens at the bottom of the screen, over the page. If the
+  keys would cover the input, the page scrolls to put it just above them. The
+  usual list of suggestions opens above the input, over the clues, and moves
+  nothing; names that start with the text come first. Backspace repeats while it
+  is held. A key opens the phone's own keyboard for other scripts. Computers are
+  unchanged.
 - **Game over:** after the last reveal (and, on a loss, a toast), the page goes
   to its top, with no prompt:
   1. one compact result card: small flag (if won) beside a small "You won!" or

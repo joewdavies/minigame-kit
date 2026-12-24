@@ -100,3 +100,27 @@ export function fuzzyCountryFilter({ options, search, limit }: any) {
   const exact = (item: any) => (item.terms?.includes(whole) ? 0 : 1);
   return filtered.sort((a: any, b: any) => exact(a) - exact(b)).slice(0, limit);
 }
+
+/**
+ * The same matches, best first, for a list that shows only a few at a time:
+ * names that start with the text, then names with a word that does, then names
+ * and then aliases that contain it, then typos. A whole name or alias is first.
+ */
+export function rankedCountryFilter(input: any) {
+  const words = (s: string) => normalize(s.replace(/[-'’]/g, ' '));
+  const search = words(input.search);
+  const rank = (item: any) => {
+    const name = words(item.value);
+    if (item.terms.includes(normalize(input.search))) return 0;
+    if (name.startsWith(search)) return 1;
+    if (name.includes(` ${search}`)) return 2;
+    if (name.includes(search)) return 3;
+    return item.terms.some((term: string) => term.includes(search)) ? 4 : 5;
+  };
+  // All of them: a limit before the sort could cut off the best.
+  const matches: any[] = fuzzyCountryFilter({ ...input, limit: Infinity });
+  return (search ? matches.sort((a, b) => rank(a) - rank(b)) : matches).slice(
+    0,
+    input.limit,
+  );
+}
