@@ -5,6 +5,7 @@
 - Fix: `EndDialog` no longer clips a button label on a phone ("Ergebnis
   teilen"). The two buttons stay equal halves while they fit, and else one is
   wider or they stack.
+- Hople is in the bundled list of games (from 24 December).
 
 ## 0.12.2
 

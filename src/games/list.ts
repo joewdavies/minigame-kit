@@ -1,6 +1,7 @@
 // The family's games, and how far today's puzzle of each has got. They share one
 // origin, so each can read what the others have saved.
 import crossworldIcon from '../assets/games/crossworld.png';
+import hopleIcon from '../assets/games/hople.png';
 import peakleIcon from '../assets/games/peakle.png';
 import statleIcon from '../assets/games/statle.png';
 import trainleIcon from '../assets/games/trainle.png';
@@ -83,6 +84,21 @@ export const bundledGames: ListedGame[] = [
     icon: crossworldIcon,
     storageKey: 'crossworld',
     launchDate: '2026-12-20',
+    maxGuesses: 6,
+  },
+  {
+    id: 'hople',
+    name: 'Hople',
+    tagline: {
+      en: 'Hop from city to city to reach the destination.',
+      es: 'Salta de ciudad en ciudad hasta el destino.',
+      fr: "Sautez de ville en ville jusqu'à la destination.",
+      de: 'Hüpfe von Stadt zu Stadt bis zum Ziel.',
+    },
+    url: '/hople/',
+    icon: hopleIcon,
+    storageKey: 'hople',
+    launchDate: '2026-12-24',
     maxGuesses: 6,
   },
 ];
