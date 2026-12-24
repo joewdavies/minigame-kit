@@ -24,6 +24,10 @@ export { CountryPicker, type CountryPickerProps } from './picker/CountryPicker';
 export { fuzzyCountryFilter, normalize } from './picker/filter';
 export * from './picker/dice';
 export { default as useFocusOnKey } from './picker/useFocusOnKey';
+export {
+  OnScreenKeyboard,
+  type OnScreenKeyboardProps,
+} from './keyboard/OnScreenKeyboard';
 
 export { GuessList, type GuessSlot } from './guesses/GuessList';
 export { GuessRow, type GuessView } from './guesses/GuessRow';

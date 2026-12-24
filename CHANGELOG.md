@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0
+
+Optional; nothing changes for a game that does not use it.
+
+- `OnScreenKeyboard`: a compact keyboard (172px high) in place of the phone's
+  own: letters in the language's layout, space, backspace, enter and, with
+  `onSystemKeyboard`, a key that asks for the phone's keyboard.
+
 ## 0.10.3
 
 - A game no longer shows a blank page where the browser blocks localStorage or

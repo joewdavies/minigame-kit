@@ -122,6 +122,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | `CountryList`                          | The names under a world map, in the player's language                                                                  |
 | `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                                                            |
 | `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                                                             |
+| `OnScreenKeyboard`                     | Compact keys (172px high) in place of the phone's; the input has `inputMode="none"` until `onSystemKeyboard` is used   |
 | `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone        |
 | `useMapCrosshair`, `Crosshair`         | Keyboard and screen-reader pointing on a game's own map                                                                |
 | `GameMap`                              | A game's own map on a canvas: pan, pinch, double tap, buttons, full screen, keys; `--mgk-map-*` colours                |
