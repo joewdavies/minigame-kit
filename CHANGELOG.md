@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.1
+
+- Optional: `OnScreenKeyboard` takes `haptics` (default `false`): a 10 ms
+  vibration on each key press, where the browser can (iOS cannot).
+- Fix: `OnScreenKeyboard` is full width (up to 440px) in a column flex layout
+  too, where it shrank.
+
 ## 0.11.0
 
 Optional; nothing changes for a game that does not use it.

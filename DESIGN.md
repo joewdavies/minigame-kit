@@ -111,27 +111,27 @@ under `:root[data-mantine-color-scheme='dark']`.
 
 ## Components
 
-| Component                              | What it is                                                                                                             |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `GameProviders`                        | Root: theme, language, Christmas, toasts. Takes `GameConfig`.                                                          |
-| `GameLayout`                           | The one screen: header, prompt (only while `playing`), content, snow                                                   |
-| `Header`                               | Help & About, Stats · logo · Language, Theme. Nothing else.                                                            |
-| `HelpAbout`, `HowToPlay`               | The only explanation, opened by the `?` button                                                                         |
-| `StatsModal`                           | Played, win rate, streaks, world map, distribution, recent games, backup                                               |
-| `@joewdavies/minigame-kit/world-map`   | The map alone; loaded only when statistics open, so not in the main export                                             |
-| `CountryList`                          | The names under a world map, in the player's language                                                                  |
-| `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                                                            |
-| `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                                                             |
-| `OnScreenKeyboard`                     | Compact keys (172px high) in place of the phone's; the input has `inputMode="none"` until `onSystemKeyboard` is used   |
-| `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone        |
-| `useMapCrosshair`, `Crosshair`         | Keyboard and screen-reader pointing on a game's own map                                                                |
-| `GameMap`                              | A game's own map on a canvas: pan, pinch, double tap, buttons, full screen, keys; `--mgk-map-*` colours                |
-| `EndDialog`                            | The popup when a round ends, after the confetti: answer, score, the other games, Share                                 |
-| `GameResultSection`, `AnswerCard`      | Celebration; one result card (flag, result, score, answer as headline, optional `detail`, Wikipedia), Share, countdown |
-| `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                                                              |
-| `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight (reload, or `atMidnight: 'notify'`)                        |
-| `useDailyRound`                        | The same for any state (not only guesses): `useDailyGame` is built on it                                               |
-| `createHistoryService`, `useUserStats` | History, streaks and statistics                                                                                        |
+| Component                              | What it is                                                                                                                               |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `GameProviders`                        | Root: theme, language, Christmas, toasts. Takes `GameConfig`.                                                                            |
+| `GameLayout`                           | The one screen: header, prompt (only while `playing`), content, snow                                                                     |
+| `Header`                               | Help & About, Stats · logo · Language, Theme. Nothing else.                                                                              |
+| `HelpAbout`, `HowToPlay`               | The only explanation, opened by the `?` button                                                                                           |
+| `StatsModal`                           | Played, win rate, streaks, world map, distribution, recent games, backup                                                                 |
+| `@joewdavies/minigame-kit/world-map`   | The map alone; loaded only when statistics open, so not in the main export                                                               |
+| `CountryList`                          | The names under a world map, in the player's language                                                                                    |
+| `ClueCard`, `ClueRow`                  | Clues while playing, "Factsheet" afterwards                                                                                              |
+| `CountryPicker`                        | Combobox, aliases, typos, dice, `/` to focus, error toasts                                                                               |
+| `OnScreenKeyboard`                     | Compact keys (172px high) in place of the phone's; the input has `inputMode="none"` until `onSystemKeyboard` is used; `haptics` vibrates |
+| `GuessList`, `GuessRow`                | Guess, distance, direction, proximity; reveal; optional expandable details; `directionOnly` for direction alone                          |
+| `useMapCrosshair`, `Crosshair`         | Keyboard and screen-reader pointing on a game's own map                                                                                  |
+| `GameMap`                              | A game's own map on a canvas: pan, pinch, double tap, buttons, full screen, keys; `--mgk-map-*` colours                                  |
+| `EndDialog`                            | The popup when a round ends, after the confetti: answer, score, the other games, Share                                                   |
+| `GameResultSection`, `AnswerCard`      | Celebration; one result card (flag, result, score, answer as headline, optional `detail`, Wikipedia), Share, countdown                   |
+| `ResultShare`, `ShareButton`           | Share sheet on phones, else clipboard, else a copy dialog                                                                                |
+| `useDailyGame`                         | Saving, resuming, recording, toasts, scrolling and midnight (reload, or `atMidnight: 'notify'`)                                          |
+| `useDailyRound`                        | The same for any state (not only guesses): `useDailyGame` is built on it                                                                 |
+| `createHistoryService`, `useUserStats` | History, streaks and statistics                                                                                                          |
 
 Helpers: `todayKeyLocal`, `daysSince`, `msUntilLocalReset`, `seeded`,
 `getCompassDirection`, `formatDistanceKm`, `buildShareText`, `countries`,

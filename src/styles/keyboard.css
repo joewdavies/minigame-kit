@@ -2,6 +2,7 @@
 .mgk-keyboard {
   display: grid;
   gap: 4px;
+  width: 100%;
   max-width: 440px;
   margin-inline: auto;
   user-select: none;

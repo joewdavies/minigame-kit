@@ -22,6 +22,8 @@ export type OnScreenKeyboardProps = {
   onEnter: () => void;
   /** Adds a key that asks for the phone's own keyboard, for other scripts. */
   onSystemKeyboard?: () => void;
+  /** A short vibration on each key press, where the browser can (not iOS). */
+  haptics?: boolean;
 };
 
 // Mouse events too: browsers differ on which of the two moves the focus.
@@ -37,6 +39,7 @@ export function OnScreenKeyboard({
   onBackspace,
   onEnter,
   onSystemKeyboard,
+  haptics = false,
 }: OnScreenKeyboardProps) {
   const { t, language } = useLanguage();
   const key = (
@@ -51,7 +54,10 @@ export function OnScreenKeyboard({
       tabIndex={-1}
       className={className}
       aria-label={label}
-      onClick={onClick}
+      onClick={() => {
+        if (haptics) navigator.vibrate?.(10);
+        onClick();
+      }}
     >
       {content}
     </button>
