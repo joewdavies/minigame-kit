@@ -1,0 +1,51 @@
+/* Four rows of 40px and their gaps: 172px. */
+.mgk-keyboard {
+  display: grid;
+  gap: 4px;
+  max-width: 440px;
+  margin-inline: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mgk-keyboard > div {
+  display: flex;
+  gap: 4px;
+}
+
+.mgk-keyboard button {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--mantine-color-text);
+  background: var(--mgk-key);
+  border: 0;
+  border-radius: 6px;
+  touch-action: manipulation;
+}
+
+.mgk-keyboard button:active {
+  background: var(--mgk-key-active);
+}
+
+.mgk-keyboard button.wide {
+  flex-grow: 1.5;
+}
+
+.mgk-keyboard button.space {
+  flex-grow: 5;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.mgk-keyboard svg {
+  width: 20px;
+  height: 20px;
+}

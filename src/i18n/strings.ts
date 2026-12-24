@@ -3,6 +3,11 @@ import type { Language } from './types';
 
 export const kitStrings: Record<Language, Record<string, string>> = {
   en: {
+    Keyboard: 'Keyboard',
+    Space: 'Space',
+    Backspace: 'Backspace',
+    Enter: 'Enter',
+    'System keyboard': 'System keyboard',
     Continue: 'Continue',
     Done: 'Done',
     'More daily games': 'More daily games',
@@ -44,6 +49,11 @@ export const kitStrings: Record<Language, Record<string, string>> = {
       'This is not a valid {game} history backup.',
   },
   es: {
+    Keyboard: 'Teclado',
+    Space: 'Espacio',
+    Backspace: 'Retroceso',
+    Enter: 'Intro',
+    'System keyboard': 'Teclado del sistema',
     'Zoom in': 'Acercar',
     'Zoom out': 'Alejar',
     'Full screen': 'Pantalla completa',
@@ -196,6 +206,11 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} intentos: {wins} victorias',
   },
   fr: {
+    Keyboard: 'Clavier',
+    Space: 'Espace',
+    Backspace: 'Retour arrière',
+    Enter: 'Entrée',
+    'System keyboard': 'Clavier du système',
     'Zoom in': 'Zoom avant',
     'Zoom out': 'Zoom arrière',
     'Full screen': 'Plein écran',
@@ -348,6 +363,11 @@ export const kitStrings: Record<Language, Record<string, string>> = {
     '{guesses} guesses: {wins} wins': '{guesses} essais : {wins} victoires',
   },
   de: {
+    Keyboard: 'Tastatur',
+    Space: 'Leertaste',
+    Backspace: 'Rücktaste',
+    Enter: 'Eingabe',
+    'System keyboard': 'Systemtastatur',
     'Zoom in': 'Vergrößern',
     'Zoom out': 'Verkleinern',
     'Full screen': 'Vollbild',
