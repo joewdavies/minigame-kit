@@ -263,6 +263,75 @@ test('a new size never draws the old, emptied picture', () => {
   expect(Math.min(...widths)).toBeGreaterThan(0);
 });
 
+// A phone's GPU goes while the browser is away: both canvases are emptied and
+// draw nothing until each is given back, at times after the return.
+test.each(['visibilitychange', 'pageshow', 'focus', 'resume'])(
+  'the map comes back after a lost canvas and %s',
+  (name) => {
+    type State = { lost: boolean; inked: boolean };
+    const states = new Map<HTMLCanvasElement, State>();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(
+      function (this: HTMLCanvasElement) {
+        const state = { lost: false, inked: false };
+        states.set(this, state);
+        const calls: Record<string, unknown> = {
+          clearRect: () => (state.inked = false),
+          fillRect: () => (state.inked ||= !state.lost),
+          drawImage: (from: HTMLCanvasElement) =>
+            (state.inked ||= !state.lost && states.get(from)!.inked),
+        };
+        return new Proxy(calls, {
+          get: (_, key: string) => calls[key] ?? (() => {}),
+          set: () => true,
+        }) as never;
+      },
+    );
+    const { canvas, wait } = map({
+      paint: (context) => context.fillRect(0, 0, 1, 1),
+      over: undefined,
+    });
+    const screenState = states.get(canvas as HTMLCanvasElement)!;
+    const lose = () => {
+      const all = [...states];
+      for (const [, state] of all)
+        Object.assign(state, { lost: true, inked: false });
+      return all;
+    };
+    const giveBack = (all: [HTMLCanvasElement, State][]) => {
+      // The one on screen first, its picture later.
+      for (const [element, state] of all) {
+        state.lost = false;
+        act(() => void element.dispatchEvent(new Event('contextrestored')));
+        wait();
+      }
+    };
+    const back = () =>
+      act(() => {
+        const target = ['pageshow', 'focus'].includes(name) ? window : document;
+        target.dispatchEvent(new Event(name));
+      });
+
+    // Given back after the return.
+    let all = lose();
+    back();
+    wait();
+    giveBack(all);
+    expect(screenState.inked).toBe(true);
+
+    // Noticed only after the return.
+    back();
+    wait();
+    all = lose();
+    giveBack(all);
+    expect(screenState.inked).toBe(true);
+
+    // Emptied without a word.
+    lose().forEach(([, state]) => (state.lost = false));
+    back();
+    expect(screenState.inked).toBe(true);
+  },
+);
+
 test('names that keep fading do not hold off the sharp map', () => {
   const paint = vi.fn();
   const { wait } = map({ paint, over: () => true });
