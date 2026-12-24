@@ -237,15 +237,26 @@ export function GameMap({
     const high = Math.ceil(height * MARGIN * ratio);
     const margin = { x: wide / ratio, y: high / ratio };
     const context = element.getContext('2d')!;
-    const picture = document.createElement('canvas');
-    const pictureContext = picture.getContext('2d')!;
+    let picture: HTMLCanvasElement;
+    let pictureContext: CanvasRenderingContext2D;
     const resize = () => {
       element.width = Math.round(width * ratio);
       element.height = Math.round(height * ratio);
       picture.width = element.width + 2 * wide;
       picture.height = element.height + 2 * high;
     };
-    resize();
+    /** A new canvas for the picture: an old one can stay lost, or come back late. */
+    const takePicture = () => {
+      if (picture) {
+        picture.removeEventListener('contextrestored', restore);
+        // Safari counts a canvas's memory until it is collected.
+        picture.width = picture.height = 0;
+      }
+      picture = document.createElement('canvas');
+      picture.addEventListener('contextrestored', restore);
+      pictureContext = picture.getContext('2d')!;
+      resize();
+    };
     /** The view the picture was drawn for, and when. */
     let drawn: { view: MapView; at: number } | null = null;
     let frame = 0;
@@ -332,14 +343,12 @@ export function GameMap({
       }
       schedule();
     };
-    render();
-
     // Phones throw away the pixels of a canvas in a background tab. Setting the
     // size makes a new one; draw again shortly after, as the first can be lost.
     let again: number | undefined;
     const renew = () => {
       if (document.visibilityState === 'hidden') return;
-      resize();
+      takePicture();
       drawn = null;
       cancelAnimationFrame(frame);
       render();
@@ -351,17 +360,21 @@ export function GameMap({
     };
     const events = ['focus', 'pageshow'] as const;
     events.forEach((name) => window.addEventListener(name, restore));
-    document.addEventListener('visibilitychange', restore);
+    // `resume`: Chrome had frozen the page.
+    const pageEvents = ['visibilitychange', 'resume'] as const;
+    pageEvents.forEach((name) => document.addEventListener(name, restore));
     element.addEventListener('contextrestored', restore);
+    takePicture();
+    render();
     return () => {
       done = true;
       cancelAnimationFrame(frame);
       window.clearTimeout(settle);
       window.clearTimeout(again);
-      // Safari counts a canvas's memory until it is collected.
+      picture.removeEventListener('contextrestored', restore);
       picture.width = picture.height = 0;
       events.forEach((name) => window.removeEventListener(name, restore));
-      document.removeEventListener('visibilitychange', restore);
+      pageEvents.forEach((name) => document.removeEventListener(name, restore));
       element.removeEventListener('contextrestored', restore);
     };
   }, [paint, over, width, height]);

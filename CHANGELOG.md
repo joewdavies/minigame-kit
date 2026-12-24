@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.1
+
+- Fix: `GameMap` no longer stays blank after the browser was away for a while.
+  Its picture of the map is a new canvas after each return, is drawn again when
+  the browser gives the canvas back, and Chrome's `resume` is listened for.
+
 ## 0.12.0
 
 Optional; nothing changes for a game that does not use it.
