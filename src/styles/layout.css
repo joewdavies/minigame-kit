@@ -42,7 +42,15 @@ a {
   display: inline-block;
 }
 
-/* The end popup: both buttons a finger wide, whatever the game passes in. */
+/* The end popup: two equal halves, and one above the other when a label would
+   not fit: clipped words are worse than a second row. */
+.mgk-end-actions > * {
+  /* Not 0: the padding of the two differs, and would make the halves unequal. */
+  flex: 1 1 40%;
+  min-width: max-content;
+}
+
+/* Both buttons a finger wide, whatever the game passes in. */
 .mgk-end-actions .mantine-Button-root {
   min-height: 44px;
 }

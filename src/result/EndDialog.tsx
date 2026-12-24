@@ -3,7 +3,6 @@ import {
   Flex,
   Image,
   Modal,
-  SimpleGrid,
   Text,
   type ModalProps,
 } from '@mantine/core';
@@ -113,16 +112,12 @@ export function EndDialog({
           </Flex>
         )}
         <MoreDailyGames />
-        <SimpleGrid
-          cols={2}
-          spacing="var(--mgk-gap)"
-          className="mgk-end-actions"
-        >
+        <Flex wrap="wrap" gap="var(--mgk-gap)" className="mgk-end-actions">
           <Button variant="default" px="xs" onClick={close}>
             {t('See result')}
           </Button>
           {share}
-        </SimpleGrid>
+        </Flex>
       </Flex>
     </Modal>
   );

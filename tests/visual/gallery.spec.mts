@@ -428,3 +428,35 @@ test('an input low on the page moves to just above our keyboard', async ({
   const keys = (await page.locator('.mgk-keyboard-dock').boundingBox())!;
   expect(Math.round(keys.y - field.y - field.height)).toBe(8);
 });
+
+for (const language of ['en', 'es', 'fr', 'de']) {
+  test(`${language}: the end popup's buttons show their whole labels`, async ({
+    page,
+  }) => {
+    await page.addInitScript(
+      (value) => localStorage.setItem('gallery-lang', value),
+      language,
+    );
+    await prepare(page, { day: DAY, theme: 'light' });
+    for (const width of [320, 360, 412]) {
+      await page.setViewportSize({ width, height: 640 });
+      await page.goto('./?dialog');
+      const buttons = page.locator('.mgk-end-actions button');
+      await expect(buttons).toHaveCount(2);
+      await settle(page);
+      const clipped = await buttons
+        .locator('.mantine-Button-label')
+        .evaluateAll((labels) =>
+          labels.filter((label) => label.scrollWidth > label.clientWidth),
+        );
+      expect(clipped).toEqual([]);
+      if (language === 'en' && width === 412) {
+        const [first, second] = await buttons.evaluateAll((all) =>
+          all.map((button) => button.getBoundingClientRect().toJSON()),
+        );
+        expect(second.y).toBe(first.y);
+        expect(second.width).toBeCloseTo(first.width, 0);
+      }
+    }
+  });
+}

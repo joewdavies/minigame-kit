@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.3
+
+- Fix: `EndDialog` no longer clips a button label on a phone ("Ergebnis
+  teilen"). The two buttons stay equal halves while they fit, and else one is
+  wider or they stack.
+
 ## 0.12.2
 
 - `CountryPicker` with `onScreenKeyboard`: the usual list of suggestions, above
