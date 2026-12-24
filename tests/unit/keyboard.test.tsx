@@ -69,3 +69,21 @@ test.each([
   expect(letters.sort().join('')).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZ');
   expect(names()).toContain(space);
 });
+
+test('vibrates on each key press only with haptics', async () => {
+  const vibrate = vi.fn();
+  Object.assign(navigator, { vibrate });
+  show();
+  await press('L');
+  expect(vibrate).not.toHaveBeenCalled();
+  cleanup();
+  show({ haptics: true });
+  for (const name of ['L', 'Space', 'Backspace', 'Enter']) await press(name);
+  expect(vibrate.mock.calls).toEqual([[10], [10], [10], [10]]);
+  // iOS has no vibrate: the key still works.
+  Reflect.deleteProperty(navigator, 'vibrate');
+  cleanup();
+  const on = show({ haptics: true });
+  await press('L');
+  expect(on.onKey).toHaveBeenCalledOnce();
+});
