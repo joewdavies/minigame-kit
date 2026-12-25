@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.13.0
+
+Optional; nothing changes for a game that does not use it.
+
+- `GameLayout`: `about`, a few paragraphs on what the game is, below the first
+  screen, with links to the other games. The game keeps the first screen to
+  itself, so the section is never pushed down in view (a layout shift). The
+  screenshot helper leaves it out of the pictures.
+
 ## 0.12.3
 
 - Fix: `EndDialog` no longer clips a button label on a phone ("Ergebnis

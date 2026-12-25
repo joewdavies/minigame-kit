@@ -114,7 +114,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | Component                              | What it is                                                                                                                               |
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `GameProviders`                        | Root: theme, language, Christmas, toasts. Takes `GameConfig`.                                                                            |
-| `GameLayout`                           | The one screen: header, prompt (only while `playing`), content, snow                                                                     |
+| `GameLayout`                           | The one screen: header, prompt (only while `playing`), content, snow; with `about`, a section on the game below the first screen         |
 | `Header`                               | Help & About, Stats · logo · Language, Theme. Nothing else.                                                                              |
 | `HelpAbout`, `HowToPlay`               | The only explanation, opened by the `?` button                                                                                           |
 | `StatsModal`                           | Played, win rate, streaks, world map, distribution, recent games, backup                                                                 |
