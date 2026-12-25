@@ -79,3 +79,8 @@ All optional; the defaults are the old behaviour and are tested.
   coarse pointers. Its height is repeated in `--mgk-dock`
   (`src/styles/keyboard.css`): change them together. The
   gallery shows it at `?keyboard`.
+
+## The About section (0.13.0)
+
+- `GameLayout`: `about` (default none), paragraphs on the game below the first
+  screen, with links to the other games. `shot` hides the section.
