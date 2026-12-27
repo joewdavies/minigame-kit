@@ -1,13 +1,14 @@
-import { Flex, Title, Image } from '@mantine/core';
+import { Flex, Image, Text, Title } from '@mantine/core';
 import santaHat from '../assets/santa-hat.png';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { useGameConfig } from '../game/config';
 
 export function Logo() {
   const { christmas } = useChristmas();
-  const { name, logo } = useGameConfig();
+  const { name, logo, edition, byline } = useGameConfig();
+  const main = edition ? name.slice(0, -edition.length) : name;
 
-  return (
+  const title = (
     <Flex
       align={'center'}
       gap={4}
@@ -32,7 +33,12 @@ export function Logo() {
         style={{ pointerEvents: 'none', opacity: 0.8 }}
       />
       <Title fw={700} order={3} c="var(--mantine-white)">
-        {name.toUpperCase()}
+        {main.toUpperCase()}
+        {edition && (
+          <Text span inherit fw={400} c="dimmed">
+            {edition.toUpperCase()}
+          </Text>
+        )}
       </Title>
       {christmas && (
         <Image
@@ -49,6 +55,13 @@ export function Logo() {
           }}
         />
       )}
+    </Flex>
+  );
+  if (!byline) return title;
+  return (
+    <Flex direction="column" align="center">
+      {title}
+      <Text className="mgk-byline">{byline}</Text>
     </Flex>
   );
 }

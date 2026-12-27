@@ -7,6 +7,13 @@ export type GameConfig = {
   id: string;
   /** "Statle" */
   name: string;
+  /** The end of `name` that the logo shows lighter: "UK" of "Hople UK". */
+  edition?: string;
+  /**
+   * Handwritten under the logo: "by Joseph Davies". The font has only the
+   * letters of the credits (layout.css).
+   */
+  byline?: string;
   maxGuesses: number;
   /** The day of puzzle #1, "YYYY-MM-DD". Never move it. */
   firstPuzzle: string;

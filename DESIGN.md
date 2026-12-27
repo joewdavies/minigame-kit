@@ -252,7 +252,8 @@ An entry missing a field is left out.
 
 How:
 
-- The header is `--mgk-header-height` (56px): 36px icon buttons, a 22px logo.
+- The header is `--mgk-header-height` (56px): 36px icon buttons, a 22px logo,
+  and under it, still within the 56px, the optional `byline`.
 - At most one line between header and game, and only during play. No taglines or
   greetings: the countdown says when the next puzzle comes, and at Christmas the
   hat and snow carry the season.

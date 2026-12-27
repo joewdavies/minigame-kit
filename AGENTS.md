@@ -80,6 +80,12 @@ All optional; the defaults are the old behaviour and are tested.
   (`src/styles/keyboard.css`): change them together. The
   gallery shows it at `?keyboard`.
 
+## The logo (0.14.0)
+
+- `GameConfig`: `byline` (default none), under the logo in the credits' font,
+  which has only their letters. `edition` (default none), the end of `name` that
+  is lighter in the logo.
+
 ## The About section (0.13.0)
 
 - `GameLayout`: `about` (default none), paragraphs on the game below the first

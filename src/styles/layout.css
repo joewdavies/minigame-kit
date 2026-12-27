@@ -72,6 +72,16 @@ a {
   text-wrap: balance;
 }
 
+/* Under the logo: it fits in the header's height. */
+.mgk-byline {
+  margin-top: -6px;
+  color: var(--mantine-color-dimmed);
+  font-family: 'Caveat Credits', cursive;
+  font-size: 1.125rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
 /* With an About section below: the game fills the first screen, less the page's
    padding and the on-screen keyboard's. */
 .mgk-first-screen {

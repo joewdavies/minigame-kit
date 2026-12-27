@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.0
+
+Optional; nothing changes for a game that does not use it.
+
+- `GameConfig`: `byline`, handwritten under the logo ("by Joseph Davies"). The
+  header keeps its height.
+- `GameConfig`: `edition`, the end of `name` that the logo shows lighter ("UK" of
+  "Hople UK").
+
 ## 0.13.0
 
 Optional; nothing changes for a game that does not use it.
