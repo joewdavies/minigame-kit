@@ -3,7 +3,12 @@ import santaHat from '../assets/santa-hat.png';
 import { useChristmas } from '../christmas/ChristmasProvider';
 import { useGameConfig } from '../game/config';
 
-export function Logo() {
+type Props = {
+  /** See `Header`. */
+  switcher?: React.ReactNode;
+};
+
+export function Logo({ switcher }: Props) {
   const { christmas } = useChristmas();
   const { name, logo, edition, byline } = useGameConfig();
   const main = edition ? name.slice(0, -edition.length) : name;
@@ -40,6 +45,7 @@ export function Logo() {
           </Text>
         )}
       </Title>
+      {switcher}
       {christmas && (
         <Image
           src={logo.santaHat ?? santaHat}

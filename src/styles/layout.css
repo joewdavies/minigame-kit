@@ -82,6 +82,29 @@ a {
   white-space: nowrap;
 }
 
+/* The logo and byline are its target: a finger high, where the chevron is not. */
+.mgk-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--mantine-color-dimmed);
+}
+
+.mgk-switcher::after {
+  content: '';
+  position: absolute;
+  inset: -4px -6px -14px;
+  border-radius: var(--mantine-radius-default);
+}
+
+.mgk-switcher:focus-visible {
+  outline: none;
+}
+
+.mgk-switcher:focus-visible::after {
+  outline: 2px solid var(--mantine-primary-color-filled);
+}
+
 /* With an About section below: the game fills the first screen, less the page's
    padding and the on-screen keyboard's. */
 .mgk-first-screen {

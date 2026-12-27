@@ -115,7 +115,7 @@ under `:root[data-mantine-color-scheme='dark']`.
 | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
 | `GameProviders`                        | Root: theme, language, Christmas, toasts. Takes `GameConfig`.                                                                            |
 | `GameLayout`                           | The one screen: header, prompt (only while `playing`), content, snow; with `about`, a section on the game below the first screen         |
-| `Header`                               | Help & About, Stats · logo · Language, Theme. Nothing else.                                                                              |
+| `Header`                               | Help & About, Stats · logo · Language, Theme. Nothing else, but for a `switcher` of editions in the title.                               |
 | `HelpAbout`, `HowToPlay`               | The only explanation, opened by the `?` button                                                                                           |
 | `StatsModal`                           | Played, win rate, streaks, world map, distribution, recent games, backup                                                                 |
 | `@joewdavies/minigame-kit/world-map`   | The map alone; loaded only when statistics open, so not in the main export                                                               |

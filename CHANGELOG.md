@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0
+
+Optional; nothing changes for a game that does not use it.
+
+- `Header`: `switcher`, a button beside the title that opens the choice of
+  editions. With the class `mgk-switcher` the whole logo is its target.
+
 ## 0.14.0
 
 Optional; nothing changes for a game that does not use it.

@@ -18,7 +18,7 @@ beforeAll(() => {
 });
 afterEach(cleanup);
 
-const show = (more: Partial<GameConfig>) =>
+const show = (more: Partial<GameConfig>, switcher?: React.ReactNode) =>
   render(
     <MantineProvider>
       <LanguageProvider game="demo">
@@ -26,7 +26,7 @@ const show = (more: Partial<GameConfig>) =>
           value={{ name: 'Demo', logo: {}, ...more } as GameConfig}
         >
           <ChristmasProvider game="demo">
-            <Logo />
+            <Logo switcher={switcher} />
           </ChristmasProvider>
         </GameConfigContext.Provider>
       </LanguageProvider>
@@ -52,4 +52,10 @@ test('a byline stands under the logo', () => {
   expect(screen.getByText('by Joseph Davies').className).toContain(
     'mgk-byline',
   );
+});
+
+test('a switcher stands beside the title, not in its name', () => {
+  show({ name: 'Demo UK', edition: 'UK' }, <button>Change</button>);
+  screen.getByRole('heading', { name: 'DEMO UK' });
+  screen.getByRole('button', { name: 'Change' });
 });

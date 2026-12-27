@@ -19,10 +19,15 @@ type Props = {
   help: React.ReactNode;
   /** The statistics button and modal. */
   stats: React.ReactNode;
+  /**
+   * Beside the title, a button that opens the choice of editions. With the class
+   * `mgk-switcher` the whole logo is its target.
+   */
+  switcher?: React.ReactNode;
 };
 
 /** Help, stats · logo · language, theme. No other items. */
-export function Header({ help, stats }: Props) {
+export function Header({ help, stats, switcher }: Props) {
   const { language, languages: offered, setLanguage, t } = useLanguage();
   const { id } = useGameConfig();
 
@@ -40,7 +45,7 @@ export function Header({ help, stats }: Props) {
         {help}
         {stats}
       </Flex>
-      <Logo />
+      <Logo switcher={switcher} />
       <Flex gap={6} justify="flex-end">
         {offered.length > 1 && (
           <Menu position="bottom-end" withinPortal>

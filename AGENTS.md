@@ -85,6 +85,8 @@ All optional; the defaults are the old behaviour and are tested.
 - `GameConfig`: `byline` (default none), under the logo in the credits' font,
   which has only their letters. `edition` (default none), the end of `name` that
   is lighter in the logo.
+- `Header`: `switcher` (default none, 0.15.0), the button that changes the edition,
+  beside the title. `mgk-switcher` makes the whole logo its target.
 
 ## The About section (0.13.0)
 
