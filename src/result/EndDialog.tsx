@@ -27,6 +27,7 @@ export function EndDialog({
   flag,
   score,
   title,
+  next,
   share,
   modal,
 }: {
@@ -43,6 +44,8 @@ export function EndDialog({
   score?: ReactNode;
   /** In place of "You won!" or "Game over". */
   title?: ReactNode;
+  /** What to play next in this game, above the other games. */
+  next?: ReactNode;
   /** The game's share button. */
   share: ReactNode;
   modal?: Partial<ModalProps>;
@@ -111,6 +114,7 @@ export function EndDialog({
             <Text fw={700}>{score}</Text>
           </Flex>
         )}
+        {next}
         <MoreDailyGames />
         <Flex wrap="wrap" gap="var(--mgk-gap)" className="mgk-end-actions">
           <Button variant="default" px="xs" onClick={close}>

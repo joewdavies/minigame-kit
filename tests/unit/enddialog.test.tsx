@@ -76,6 +76,16 @@ test('it opens when the round ends, with the answer, the games and Share', async
   expect(screen.getByRole('button', { name: 'Share result' })).toBeTruthy();
 });
 
+test('what to play next comes before the other games', async () => {
+  const { end } = dialog({ next: <a href="?in=uk">Play the UK version</a> });
+  end();
+  const next = await screen.findByRole('link', { name: 'Play the UK version' });
+  const games = screen.getByRole('heading', { name: 'More daily games' });
+  expect(
+    next.compareDocumentPosition(games) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+});
+
 test('a lost round says so', async () => {
   dialog({ gameStatus: 'lost' }).end();
   expect(await screen.findByRole('dialog', { name: 'Game over' })).toBeTruthy();

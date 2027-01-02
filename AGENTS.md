@@ -87,6 +87,7 @@ All optional; the defaults are the old behaviour and are tested.
   is lighter in the logo.
 - `Header`: `switcher` (default none, 0.15.0), the button that changes the edition,
   beside the title. `mgk-switcher` makes the whole logo its target.
+- `EndDialog`: `next` (default none, 0.16.0), above the other games.
 
 ## The About section (0.13.0)
 

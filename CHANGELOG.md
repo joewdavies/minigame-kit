@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.0
+
+Optional; nothing changes for a game that does not use it.
+
+- `EndDialog`: `next`, what to play next in the same game, above the other games.
+- `mgk-switcher` looks like a button: a border, and room for a word.
+
 ## 0.15.0
 
 Optional; nothing changes for a game that does not use it.
